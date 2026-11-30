@@ -627,7 +627,7 @@ class VaultCredentialEntry(BaseModel):
 
 
 class VaultSourceStatus(BaseModel):
-    # ready | no_session | unconfigured | offline | denied | error
+    # ready | needs_pin | no_session | unconfigured | offline | denied | error
     state: str
     message: str = ""
     entries: list[VaultCredentialEntry] = Field(default_factory=list)
@@ -681,6 +681,25 @@ async def get_vault_key_source() -> VaultSourceStatus:
 @router.post("/api-keys/vault/refresh", response_model=VaultSourceStatus)
 async def refresh_vault_key_source() -> VaultSourceStatus:
     """Re-read the Vault and re-activate the keys it supplies, right now."""
+    return await _vault_source_status(refresh=True)
+
+
+class VaultPinRequest(BaseModel):
+    pin: str = Field(min_length=1, max_length=64)
+
+
+@router.post("/api-keys/vault/pin", response_model=VaultSourceStatus)
+async def enter_vault_pin(req: VaultPinRequest) -> VaultSourceStatus:
+    """The person's Vault PIN, typed once here, lets this engine read their Vault
+    API keys from now on (``credential_vault.engine_key``; aidream DECISIONS 71).
+    The PIN goes to AI Matrx once and is never stored."""
+    from app.services.credential_vault import engine_key
+    from app.services.credential_vault.client import VaultUnavailable
+
+    try:
+        await engine_key.enroll(req.pin)
+    except VaultUnavailable as exc:
+        return VaultSourceStatus(state=exc.state, message=exc.message)
     return await _vault_source_status(refresh=True)
 
 

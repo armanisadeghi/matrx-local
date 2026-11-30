@@ -1,6 +1,6 @@
 """HTTP client for aidream's Credential Vault (``/api/vault/*``).
 
-Four calls, nothing more:
+Four calls (plus this engine's own Vault key, ``engine_key.py``):
 
   * ``list_user_items()``        GET  /api/vault/items?principal_type=user
   * ``get_item(item_id)``        GET  /api/vault/items/{id}
@@ -50,9 +50,13 @@ logger = get_logger()
 #                   organization membership (or the lookup could not be made),
 #                   so the required ``X-Organization-Id`` header cannot be
 #                   sent and there is nothing for the person to click
+# ``needs_pin``   — the Vault answers, but this computer has not been let in yet:
+#                   API keys are ``revealable`` and open only after the person
+#                   types their Vault PIN here once (``engine_key.enroll``)
 # ``error``       — any other non-2xx
 VaultState = Literal[
     "ready",
+    "needs_pin",
     "no_session",
     "unconfigured",
     "offline",
@@ -252,13 +256,23 @@ async def resolve(refs: list[VaultRef]) -> dict[str, str]:
     """
     if not refs:
         return {}
+    from app.services.credential_vault.engine_key import HEADER_GRANT, step_up_grant
+
     jwt = await _session_jwt()
     client = _client()
     headers = await _org_headers(jwt)
+    # A ``revealable`` field (every API key) opens only with this engine's own
+    # grant (engine_key.py, aidream DECISIONS 71); without one, only ``visible``
+    # fields come back and the Vault panel asks for the PIN.
+    grant = await step_up_grant(jwt, headers)
     payload = {"refs": [{"item_id": r.item_id, "field_key": r.field_key} for r in refs]}
     try:
         data = await client.post(
-            "/vault/resolve", payload, jwt=jwt, timeout=30.0, headers=headers
+            "/vault/resolve",
+            payload,
+            jwt=jwt,
+            timeout=30.0,
+            headers={**headers, HEADER_GRANT: grant} if grant else headers,
         )
     except VaultUnavailable:
         raise

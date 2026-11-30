@@ -119,12 +119,19 @@ Vault-supplied key.
 - **MXL-D-073** — the LIVE `api_key_provider` catalog is missing its `brave`
   row (12 live vs 13 compiled), so a Brave key stored in the vault as
   `BRAVE_SEARCH_API_KEY` still will not match until that row is added.
-- **Recent-auth ceiling.** aidream refuses a `revealable` resolve when
-  `REVEAL_RECENT_AUTH_MAX_SESSION_AGE_SECONDS` is set and the session is older
-  (the launch value in the plan is 900s). A desktop app cannot silently
-  re-authenticate, so at launch this tier would go quiet for long-lived
-  sessions and the fallback WARN would fire on every refresh. Needs a product
-  decision — see `.matrx/ARMAN_TASKS.md`.
+- **The engine's own Vault key** (`engine_key.py`, aidream DECISIONS 71,
+  2026-11-30). Since 2026-11-29 aidream opens a `revealable` field (every API
+  key) only for a Vault PIN grant, and this engine has nobody to type one; the
+  resolve was refused and Vault keys silently stopped. Now: the person types
+  their PIN once in Settings → API keys → Vault (`POST
+  /settings/api-keys/vault/pin`; state `needs_pin` until then). The engine
+  confirms it with its own session, registers a P-256 key
+  (`/vault/step-up/devices`), and from then on signs a server challenge for a
+  grant that opens `/vault/resolve` only, with nobody there. The private key
+  is stored encrypted (`secret_store.protect`) in
+  `DATA_DIR/vault_engine_key.json` (0600); the PIN is never stored. Removing
+  "Matrx Local" in the Vault's device list, or a new sign-in here, asks the PIN
+  once more. Tests: `tests/unit/test_credential_vault_engine_key.py`.
 
 ## Change log
 

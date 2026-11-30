@@ -352,7 +352,8 @@ A how-to skill that disagrees with this rulebook is wrong: fix it to match, and 
 
 *(Agent-added 2026-11-21, pending his review: how, not whether; nothing here needs permission that did not before.)* Many sessions push to the same `main`. Work lands safely like this, on any machine:
 
-1. Be on `main`, never a local branch or a detached HEAD. On the Mac's shared checkout, push with
+1. Be on `main`, never a local branch or a detached HEAD; a cloud session stays on the branch the cloud started it on,
+   which follows main by itself. Every branch anyone pushes is merged into main automatically, whether or not its author merges it. Only a `no-auto-merge/` branch Arman approved in `.github/no-auto-merge` stays off main, and nobody creates one or adds a line there without his approval. On the Mac's shared checkout, push with
    `bash scripts/push_paths.sh -m "<message>" <files>` instead of step 3; step 3 is for a clone only you use.
 2. Commit the exact paths you changed (`git add <path>…`), never `git add -A`, and never `git stash`, `git reset` or `git checkout -- .` over work you did not make.
 3. `git pull --no-rebase origin main`, then `git push origin HEAD:main`. Rejected because main moved: pull and push again. Never force-push main.

@@ -26,7 +26,8 @@ description: The standing order for local git state in every AI Matrx repo — z
    files. If a file you need vanished, find the stash commit (`git log --all -- <path>`, "index on main")
    and restore it with `git show <sha>:<path>`, never `git stash pop`. A `git` wrapper now refuses these in the shared
    checkout ([The git guard](#the-git-guard-rule-2-is-enforced-in-the-checkout-itself)).
-3. **No local worktrees and no local branches, ever; remote branches are fine**. Edit the
+3. **No local worktrees, and no local branch except the one a cloud session starts on; remote branches are fine, and
+   every one is merged.** Every branch anyone pushes is merged into main automatically, whether or not its author merges it. Only a `no-auto-merge/` branch Arman approved in `.github/no-auto-merge` stays off main, and nobody creates one or adds a line there without his approval. ([Branches](/policies/shared-checkout.md#branches-every-pushed-branch-is-merged)). Edit the
    single shared checkout on main. To protect a live feature, build the replacement beside it and swap. Never
    request your own PR, branch or worktree, and never spend output complaining about other agents editing
    the tree.

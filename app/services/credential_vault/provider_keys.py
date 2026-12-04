@@ -321,19 +321,6 @@ async def fetch_provider_snapshot(
         return VaultProviderSnapshot(
             state=exc.state, message=exc.message, candidates=tuple(candidates)
         )
-    from app.services.credential_vault import engine_key
-
-    if engine_key.status() == "needs_pin" and any(
-        c.resolvable and c.handling == "revealable" for c in candidates
-    ):
-        # API keys are revealable: they open only after the person's PIN, typed
-        # here once (engine_key.enroll). A WAITING state with its one action.
-        return VaultProviderSnapshot(
-            state="needs_pin",
-            message="Enter your Vault PIN to let Matrx Local use the API keys in your Vault.",
-            candidates=tuple(candidates),
-            values=values,
-        )
     return VaultProviderSnapshot(
         state="ready", candidates=tuple(candidates), values=values
     )

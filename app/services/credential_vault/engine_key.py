@@ -1,21 +1,20 @@
 """This engine's own key for the Vault: how Matrx Local reads the person's API keys with nobody at a keyboard.
 
-Since 2026-11-29 the Vault opens a ``revealable`` field (every API key) only for a PIN confirmation
-(aidream DECISIONS 52). This engine runs in the background, so it has no PIN to type. Its standing
-door (aidream DECISIONS 71, ``aidream/services/user_secrets/step_up.py``):
+The Vault opens a ``revealable`` field (every API key) only for a step-up grant (aidream DECISIONS 52).
+This engine runs in the background with nobody at a keyboard. Its standing door (aidream DECISIONS 71,
+``aidream/services/user_secrets/step_up.py``):
 
-1. **Once**, the person types their Vault PIN in Matrx Local (Settings → API keys → Vault). The
-   engine confirms it at ``POST /vault/step-up/pin/confirm`` with ITS OWN session and registers this
-   computer's P-256 public key at ``POST /vault/step-up/devices`` carrying that grant
-   (:func:`enroll`). The server registers an engine key only with a PIN grant from Matrx Local's own
-   OAuth client; a sign-in alone never counts.
-2. **Every resolve after that**, the engine signs a fresh server challenge with the key and gets a
-   grant (``/vault/step-up/challenge`` → ``/vault/step-up``) that opens ``/vault/resolve`` and
-   nothing else (:func:`step_up_grant`). Nobody is asked anything.
+1. **On its own**, the first time a resolve needs it, the engine registers this computer's P-256 public
+   key at ``POST /vault/step-up/devices`` on Matrx Local's live sign-in (:func:`enroll`). No PIN: the
+   PIN is only for showing a secret to a person (owner ruling 2026-12-04, aidream DECISIONS 100).
+2. **Every resolve**, the engine signs a fresh server challenge with the key and gets a grant
+   (``/vault/step-up/challenge`` → ``/vault/step-up``) that opens ``/vault/resolve`` and nothing else
+   (:func:`step_up_grant`). Nobody is asked anything.
 
 The private key never leaves this computer: it is stored encrypted at rest (``secret_store.protect``,
 keychain-held data key) in ``DATA_DIR/vault_engine_key.json`` (0600). The person removes it in the
-Vault's device list ("Matrx Local"); a new sign-in on this computer asks the PIN once more.
+Vault's device list ("Matrx Local"); a new sign-in here re-binds the same key, and a removed key is
+replaced by a new one, on their own.
 """
 
 from __future__ import annotations
@@ -68,8 +67,8 @@ def _load() -> dict[str, Any] | None:
     try:
         stored = json.loads(path.read_text())
         pem = unprotect(stored.get("pem"))
-    except Exception as exc:  # noqa: BLE001 — an unreadable key is a missing key: the PIN is asked again
-        logger.warning("[vault-engine-key] key file unreadable (%s); the PIN will be asked again", type(exc).__name__)
+    except Exception as exc:  # noqa: BLE001 — an unreadable key is a missing key: a new one registers
+        logger.warning("[vault-engine-key] key file unreadable (%s); a new key will register", type(exc).__name__)
         return None
     if not pem:
         return None
@@ -120,76 +119,97 @@ def _sign(pem: str, message: bytes) -> str:
 
 
 def status() -> str:
-    """``ready`` when this engine holds a registered key, else ``needs_pin``."""
-    return "ready" if _load() is not None else "needs_pin"
+    """``ready`` when this engine holds a registered key, else ``not_set_up`` (it sets itself up at the next resolve)."""
+    return "ready" if _load() is not None else "not_set_up"
 
 
-async def enroll(pin: str) -> dict[str, Any]:
-    """The person's PIN, typed once in Matrx Local, lets this engine use their Vault keys from now on."""
+async def enroll(jwt_value: str | None = None, headers: dict[str, str] | None = None) -> dict[str, Any]:
+    """Register (or re-bind to this sign-in) this computer's key on Matrx Local's live sign-in. No PIN
+    (aidream DECISIONS 100). Raises ``VaultUnavailable`` with the server's state when it refuses; a key the
+    Vault will never take back (removed there) is forgotten, so the next try registers a new one."""
     from app.services.credential_vault.client import _client, _org_headers, _session_jwt, _translate, VaultUnavailable
 
-    jwt_value = await _session_jwt()
+    jwt_value = jwt_value or await _session_jwt()
     client = _client()
-    headers = await _org_headers(jwt_value)
-    try:
-        confirmed = await client.post("/vault/step-up/pin/confirm", {"pin": pin}, jwt=jwt_value, timeout=30.0, headers=headers)
-    except Exception as exc:  # noqa: BLE001
-        raise _pin_refusal(exc) or _translate(exc) from exc
-    grant = confirmed.get("grant") if isinstance(confirmed, dict) else None
-    if not isinstance(grant, str):
-        raise VaultUnavailable("error", "The Vault did not confirm the PIN.")
+    headers = headers if headers is not None else await _org_headers(jwt_value)
     record = _load()
     if record is None:
         pem, jwk = _new_key()
     else:
         pem, jwk = record["pem"], record["public_key_jwk"]
     try:
-        reg = await client.post(
-            "/vault/step-up/devices",
-            {"public_key_jwk": jwk, "label": "Matrx Local"},
-            jwt=jwt_value,
-            timeout=30.0,
-            headers={**headers, HEADER_GRANT: grant},
-        )
+        reg = await client.post("/vault/step-up/devices", {"public_key_jwk": jwk, "label": "Matrx Local"}, jwt=jwt_value, timeout=30.0, headers=headers)
     except Exception as exc:  # noqa: BLE001
-        raise _pin_refusal(exc) or _translate(exc) from exc
+        if record is not None and _error_code(exc) == "key_taken":
+            forget()
+        raise _translate(exc) from exc
     thumbprint = reg.get("key_thumbprint") if isinstance(reg, dict) else None
     if not isinstance(thumbprint, str):
         raise VaultUnavailable("error", "The Vault did not register this computer.")
     _save({"pem": pem, "public_key_jwk": jwk, "key_thumbprint": thumbprint, "user_id": _claims(jwt_value).get("sub")})
     _grant_cache.clear()
+    logger.info("[vault-engine-key] this computer's key is registered (%s)", thumbprint[:12])
     return {"state": "ready", "key_thumbprint": thumbprint}
 
 
-def _pin_refusal(exc: Exception) -> Exception | None:
-    """The server's own words for a wrong PIN or a wait, as a renderable state."""
+def _error_code(exc: Exception) -> str | None:
     from app.services.aidream.client import AIDreamError
-    from app.services.credential_vault.client import VaultUnavailable
 
-    if isinstance(exc, AIDreamError) and exc.status in (403, 409, 429) and isinstance(exc.body, dict):
-        detail = exc.body.get("detail") if isinstance(exc.body.get("detail"), dict) else exc.body
-        words = detail.get("user_message") or detail.get("message") if isinstance(detail, dict) else None
-        if isinstance(words, str) and words:
-            return VaultUnavailable("needs_pin", words)
-    return None
+    if not isinstance(exc, AIDreamError) or not isinstance(exc.body, dict):
+        return None
+    detail = exc.body.get("detail") if isinstance(exc.body.get("detail"), dict) else exc.body
+    code = (detail.get("error") or detail.get("code")) if isinstance(detail, dict) else None
+    return code if isinstance(code, str) else None
 
 
 async def step_up_grant(jwt_value: str, headers: dict[str, str]) -> str | None:
-    """A grant that opens ``/vault/resolve`` for this session, minted by this engine's key; None when this
-    computer has no usable key (the caller's resolve then gets only ``visible`` fields, and the panel asks
-    for the PIN)."""
+    """A grant that opens ``/vault/resolve`` for this session, minted by this engine's key. With no key yet,
+    or one the Vault refused (removed, or a new sign-in here), the key registers first with nobody asked
+    anything (:func:`enroll`). None only when the Vault refuses even that (recorded; the caller's resolve
+    then gets only ``visible`` fields)."""
+    claims = _claims(jwt_value)
+    user_id, session_id = claims.get("sub"), claims.get("session_id")
+    if not user_id or not session_id:
+        return None
+    record = _load()
+    if record is not None and record.get("user_id") not in (None, user_id):
+        forget()  # another person's key on this computer is never used
+    if _load() is None and not await _enroll_quietly(jwt_value, headers):
+        return None
+    grant, refused = await _signed_grant(jwt_value, headers)
+    if refused and await _enroll_quietly(jwt_value, headers):
+        grant, _refused = await _signed_grant(jwt_value, headers)
+    return grant
+
+
+async def _enroll_quietly(jwt_value: str, headers: dict[str, str]) -> bool:
+    """:func:`enroll`, once more with a new key when the Vault would not take the kept one back."""
+    from app.services.credential_vault.client import VaultUnavailable
+
+    for _attempt in range(2):
+        had_key = _load() is not None
+        try:
+            await enroll(jwt_value, headers)
+            return True
+        except VaultUnavailable as exc:
+            logger.warning("[vault-engine-key] could not register this computer's key: %s (%s)", exc.state, exc)
+            if not had_key or _load() is not None:
+                return False
+    return False
+
+
+async def _signed_grant(jwt_value: str, headers: dict[str, str]) -> tuple[str | None, bool]:
+    """(grant, refused): the kept key's grant; ``refused`` when the Vault no longer takes this key for this sign-in."""
     from app.services.credential_vault.client import _client
 
     record = _load()
     if record is None:
-        return None
+        return None, False
     claims = _claims(jwt_value)
     user_id, session_id = claims.get("sub"), claims.get("session_id")
-    if not user_id or not session_id or record.get("user_id") not in (None, user_id):
-        return None
     cached = _grant_cache.get(session_id)
     if cached and cached["until"] > time.time():
-        return cached["grant"]
+        return cached["grant"], False
     client = _client()
     thumbprint = record["key_thumbprint"]
     try:
@@ -207,14 +227,14 @@ async def step_up_grant(jwt_value: str, headers: dict[str, str]) -> str | None:
         from app.services.aidream.client import AIDreamError
 
         if isinstance(exc, AIDreamError) and exc.status in (401, 403, 404):
-            # Removed in the Vault, or this computer signed in again: the PIN is asked once more.
-            logger.warning("[vault-engine-key] the Vault refused this computer's key (HTTP %s); asking for the PIN again", exc.status)
-            forget()
-        else:
-            logger.warning("[vault-engine-key] could not step up: %s", type(exc).__name__)
-        return None
+            # Removed in the Vault, or this computer signed in again: the key registers again on its own.
+            logger.warning("[vault-engine-key] the Vault refused this computer's key (HTTP %s); registering it again", exc.status)
+            _grant_cache.clear()
+            return None, True
+        logger.warning("[vault-engine-key] could not step up: %s", type(exc).__name__)
+        return None, False
     grant, expires_in = out.get("grant"), out.get("expires_in")
     if not isinstance(grant, str):
-        return None
+        return None, False
     _grant_cache[session_id] = {"grant": grant, "until": time.time() + max(0, int(expires_in or 0) - _GRANT_SKEW_SECONDS)}
-    return grant
+    return grant, False

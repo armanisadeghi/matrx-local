@@ -50,13 +50,9 @@ logger = get_logger()
 #                   organization membership (or the lookup could not be made),
 #                   so the required ``X-Organization-Id`` header cannot be
 #                   sent and there is nothing for the person to click
-# ``needs_pin``   — the Vault answers, but this computer has not been let in yet:
-#                   API keys are ``revealable`` and open only after the person
-#                   types their Vault PIN here once (``engine_key.enroll``)
 # ``error``       — any other non-2xx
 VaultState = Literal[
     "ready",
-    "needs_pin",
     "no_session",
     "unconfigured",
     "offline",
@@ -262,8 +258,8 @@ async def resolve(refs: list[VaultRef]) -> dict[str, str]:
     client = _client()
     headers = await _org_headers(jwt)
     # A ``revealable`` field (every API key) opens only with this engine's own
-    # grant (engine_key.py, aidream DECISIONS 71); without one, only ``visible``
-    # fields come back and the Vault panel asks for the PIN.
+    # grant (engine_key.py, aidream DECISIONS 71), which registers itself on this
+    # sign-in with no PIN (DECISIONS 100); without one, only ``visible`` fields come back.
     grant = await step_up_grant(jwt, headers)
     payload = {"refs": [{"item_id": r.item_id, "field_key": r.field_key} for r in refs]}
     try:

@@ -1,13 +1,13 @@
-"""Matrx Local's engine reads the person's Vault API keys again (aidream DECISIONS 71).
+"""Matrx Local's engine reads the person's Vault API keys with no PIN (aidream DECISIONS 71, 100).
 
-Since the Vault opened ``revealable`` fields (every API key) only for a PIN grant, the engine's
-``/vault/resolve`` came back refused: it has nobody to type a PIN. The door: the person types the PIN
-here once, the engine registers its own key with that grant, and every later resolve carries a grant
-the engine mints by signing a server challenge, with nobody there.
+The Vault opens ``revealable`` fields (every API key) only for a step-up grant. The engine registers its
+own key on Matrx Local's live sign-in, with nobody asked anything (owner ruling 2026-12-04: the PIN is
+only for showing a secret), and every resolve carries a grant it mints by signing a server challenge.
 
-The fake server below checks exactly what aidream checks: the PIN grant on registration, the P1363
-signature over ``prefix / challenge / person / session`` (``aidream step_up.step_up_message``), and the
-grant header on the resolve of a revealable field.
+The fake server below checks what aidream checks: a live sign-in on registration (no PIN grant), a removed
+key never taken back, the P1363 signature over ``prefix / challenge / person / session``
+(``aidream step_up.step_up_message``), the session the key is bound to, and the grant header on the
+resolve of a revealable field.
 """
 
 from __future__ import annotations
@@ -30,7 +30,6 @@ from app.services.credential_vault.client import VaultRef, VaultUnavailable
 
 USER = "0000a9e7-0000-0000-4000-00000000000a"
 SESSION = "0000a9e7-0000-0000-4000-0000000000aa"
-PIN = "482913"
 REF = VaultRef(item_id="item-1", field_key="api_key")
 
 
@@ -53,6 +52,10 @@ class FakeVault:
         self.grants: set[str] = set()
         self.step_ups = 0
         self.removed = False
+        self.session_ended = False
+        self.bound_session = SESSION
+        self.registrations: list[dict[str, str]] = []
+        self.pin_confirms = 0
 
     def _refuse(self, status: int, code: str) -> AIDreamError:
         return AIDreamError(status, code, body={"detail": {"code": code, "user_message": code}})
@@ -61,17 +64,22 @@ class FakeVault:
         headers = headers or {}
         grant = headers.get("X-Matrx-Step-Up")
         if path == "/vault/step-up/pin/confirm":
-            if payload["pin"] != PIN:
-                raise self._refuse(403, "That PIN is not right.")
-            return {"grant": "pin-grant", "expires_in": 1800}
+            self.pin_confirms += 1
+            raise AssertionError("the engine never sends a PIN")
         if path == "/vault/step-up/devices":
-            if grant != "pin-grant":
-                raise self._refuse(403, "pin_required")
-            self.jwk = payload["public_key_jwk"]
-            return {"device_id": "dev-1", "key_thumbprint": "thumb-1"}
+            assert grant is None  # no PIN grant: the live sign-in is the whole proof (DECISIONS 100)
+            if self.session_ended:
+                raise self._refuse(401, "session_ended")
+            if self.removed and payload["public_key_jwk"] == self.jwk:
+                raise AIDreamError(403, "key_taken", body={"detail": {"error": "key_taken", "message": "This key cannot be used here."}})
+            self.registrations.append(payload["public_key_jwk"])
+            self.jwk, self.removed, self.bound_session = payload["public_key_jwk"], False, SESSION
+            return {"device_id": f"dev-{len(self.registrations)}", "key_thumbprint": "thumb-1"}
         if path == "/vault/step-up/challenge":
             if self.jwk is None or self.removed or payload["key_thumbprint"] != "thumb-1":
                 raise self._refuse(404, "unknown_key")
+            if self.bound_session != SESSION:
+                raise self._refuse(403, "session_changed")
             return {"challenge": "challenge-1", "expires_in": 120}
         if path == "/vault/step-up":
             assert self.jwk is not None
@@ -112,37 +120,42 @@ def vault(monkeypatch, tmp_path):
     return fake
 
 
-def test_before_the_pin_an_api_key_does_not_resolve_and_the_panel_asks_for_it(vault):
-    assert engine_key.status() == "needs_pin"
-    with pytest.raises(VaultUnavailable):
-        asyncio.run(vault_client.resolve([REF]))
-
-
-def test_after_one_pin_the_engine_resolves_api_keys_with_nobody_there(vault, tmp_path):
-    asyncio.run(engine_key.enroll(PIN))
-    assert engine_key.status() == "ready"
-    stored = (tmp_path / "vault_engine_key.json").read_text()
-    assert PIN not in stored  # the PIN is never kept
-    assert (tmp_path / "vault_engine_key.json").stat().st_mode & 0o077 == 0
+def test_the_first_resolve_registers_the_engine_with_no_pin_and_reads_the_api_key(vault, tmp_path):
+    """The regression (DECISIONS 100): Matrx Local used to stop at "Enter your Vault PIN"; now it just works."""
+    assert engine_key.status() == "not_set_up"
     assert asyncio.run(vault_client.resolve([REF])) == {REF.resolve_key: "sk-test-made-up"}
+    assert engine_key.status() == "ready"
+    assert vault.pin_confirms == 0 and len(vault.registrations) == 1
+    assert (tmp_path / "vault_engine_key.json").stat().st_mode & 0o077 == 0
     # A later resolve reuses the live grant; a fresh process (no cache) signs a new challenge itself.
     asyncio.run(vault_client.resolve([REF]))
     assert vault.step_ups == 1
     engine_key._grant_cache.clear()
     assert asyncio.run(vault_client.resolve([REF])) == {REF.resolve_key: "sk-test-made-up"}
     assert vault.step_ups == 2
+    assert len(vault.registrations) == 1
 
 
-def test_a_wrong_pin_is_the_servers_words_and_registers_nothing(vault):
-    with pytest.raises(VaultUnavailable) as e:
-        asyncio.run(engine_key.enroll("000000"))
-    assert e.value.state == "needs_pin" and "not right" in e.value.message
-    assert engine_key.status() == "needs_pin"
-
-
-def test_a_key_removed_in_the_vault_asks_for_the_pin_again(vault):
-    asyncio.run(engine_key.enroll(PIN))
-    vault.removed = True
+def test_an_ended_sign_in_registers_nothing_and_resolves_no_api_key(vault):
+    vault.session_ended = True
     with pytest.raises(VaultUnavailable):
         asyncio.run(vault_client.resolve([REF]))
-    assert engine_key.status() == "needs_pin"
+    assert engine_key.status() == "not_set_up"
+
+
+def test_a_new_sign_in_here_re_binds_the_same_key_on_its_own(vault):
+    asyncio.run(vault_client.resolve([REF]))
+    first = vault.registrations[0]
+    engine_key._grant_cache.clear()
+    vault.bound_session = "0000a9e7-0000-0000-4000-0000000000bb"  # the key was bound to an earlier sign-in
+    assert asyncio.run(vault_client.resolve([REF])) == {REF.resolve_key: "sk-test-made-up"}
+    assert vault.registrations == [first, first]  # re-bound, not replaced
+
+
+def test_a_key_removed_in_the_vault_is_replaced_by_a_new_one_on_its_own(vault):
+    asyncio.run(vault_client.resolve([REF]))
+    first = vault.registrations[0]
+    engine_key._grant_cache.clear()
+    vault.removed = True
+    assert asyncio.run(vault_client.resolve([REF])) == {REF.resolve_key: "sk-test-made-up"}
+    assert len(vault.registrations) == 2 and vault.registrations[1] != first

@@ -204,7 +204,6 @@ interface VaultCredentialEntry {
 interface VaultSourceStatus {
   state:
     | "ready"
-    | "needs_pin"
     | "no_session"
     | "unconfigured"
     | "offline"
@@ -403,8 +402,6 @@ export function Settings({
   // Credential Vault as a second key source (additive — the local store above
   // is untouched and stays the offline path).
   const [vaultSource, setVaultSource] = useState<VaultSourceStatus | null>(null);
-  const [vaultPin, setVaultPin] = useState("");
-  const [vaultPinBusy, setVaultPinBusy] = useState(false);
   const [vaultRefreshing, setVaultRefreshing] = useState(false);
   const [vaultImporting, setVaultImporting] = useState<Record<string, boolean>>(
     {},
@@ -1057,28 +1054,6 @@ export function Settings({
       setVaultRefreshing(false);
     }
   }, [loadApiKeyStatus]);
-
-  /** The person's Vault PIN, typed once, lets this engine read their Vault API
-   *  keys from then on (engine_key.py). The engine never stores the PIN. */
-  const handleVaultPin = useCallback(async () => {
-    setVaultPinBusy(true);
-    setVaultMessage(null);
-    try {
-      const data = (await engine.post("/settings/api-keys/vault/pin", {
-        pin: vaultPin,
-      })) as VaultSourceStatus;
-      setVaultSource(data);
-      setVaultPin("");
-      if (data.state === "ready") await loadApiKeyStatus();
-    } catch (err) {
-      setVaultMessage({
-        ok: false,
-        text: err instanceof Error ? err.message : "The PIN was not accepted",
-      });
-    } finally {
-      setVaultPinBusy(false);
-    }
-  }, [vaultPin, loadApiKeyStatus]);
 
   /** Copy one Vault credential down into the local store so it keeps working
    *  offline and without a session. */
@@ -2395,39 +2370,6 @@ export function Settings({
                         Choose organization
                       </Button>
                     </div>
-                  ) : vaultSource.state === "needs_pin" ? (
-                    /* WAITING ON THE PIN, once per sign-in on this computer. */
-                    <form
-                      className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3 py-2"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        void handleVaultPin();
-                      }}
-                    >
-                      <span className="text-xs text-muted-foreground">
-                        {vaultSource.message}
-                      </span>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <Input
-                          type="password"
-                          inputMode="numeric"
-                          autoComplete="off"
-                          aria-label="Vault PIN"
-                          placeholder="PIN"
-                          className="h-7 w-24 text-xs"
-                          value={vaultPin}
-                          onChange={(e) => setVaultPin(e.target.value)}
-                        />
-                        <Button
-                          type="submit"
-                          size="sm"
-                          className="h-7 px-2 text-xs"
-                          disabled={vaultPinBusy || vaultPin.length < 4}
-                        >
-                          {vaultPinBusy ? "Checking" : "Continue"}
-                        </Button>
-                      </div>
-                    </form>
                   ) : vaultSource.state !== "ready" ? (
                     <div className="flex items-start gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
                       <CloudOff className="matrx-line-icon-sm h-3.5 w-3.5 mt-0.5" />

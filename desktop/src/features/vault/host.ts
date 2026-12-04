@@ -6,8 +6,8 @@
  * - `userState` / `platformDoor`: the ONE token-only Supabase client (`lib/supabase.ts`).
  * - `identity`: "Confirm it's you" with the person's Vault PIN (the one way the server takes for a
  *   reveal, aidream DECISIONS 52/83): `confirmVaultPin` trades it at `/vault/step-up/pin/confirm`
- *   for a 30-minute grant that `api` sends as `X-Matrx-Step-Up` on every Vault call. The browser
- *   sign-in stays as the second offer. This process holds no refresh token and `supabase.auth`
+ *   for a 30-minute grant that `api` sends as `X-Matrx-Step-Up` on every Vault call. No browser
+ *   offer: a fresh sign-in opens no Vault gate. This process holds no refresh token and `supabase.auth`
  *   throws by construction (D17), so the password and email-code paths cannot exist here.
  *   Stopgap until Matrx Local builds `apps/shared/vault` from source and gets its PIN dialog.
  * - `nativeImport`: the Tauri passkey importer (`native_vault_file_import`); the file chooser,
@@ -21,7 +21,7 @@
 import { createApi, type Api } from "@ai-matrx/api";
 import type { IdentityAccount, VaultHostCapabilities, VaultIdentity } from "@ai-matrx/vault";
 import { getAppRuntimeConfig } from "@/lib/app-config";
-import { forgetToken, getSession, getToken, signIn, subscribeSession, type SessionSnapshot } from "@/lib/custodian";
+import { forgetToken, getSession, getToken } from "@/lib/custodian";
 import { nativeVaultFileImport } from "@/lib/native-vault-file-import";
 import { subscribeNativeVaultHostEvents } from "@/lib/native-vault-auth";
 import { ACTIVE_ORGANIZATION_CHANGE_EVENT, getActiveOrganizationSnapshot } from "@/lib/org/active-org";
@@ -155,74 +155,30 @@ function claimsOf(token: string | null): TokenClaims {
   }
 }
 
-/** How long a browser sign-in may take before the dialog stops waiting for it. */
-const FRESH_SIGN_IN_WAIT_MS = 5 * 60_000;
-const SAME_PERSON = "That signed in a different account. Use the account this vault belongs to.";
-
-/**
- * Resolves once the daemon holds a token for `userId` issued after `issuedAfter`. The cached token
- * is dropped only when the daemon's session actually moved (`since`), so other requests in this
- * window are never starved while the person is in the browser.
- */
-function waitForFreshToken(userId: string, issuedAfter: number, sinceBefore: string | null): Promise<void> {
-  return new Promise<void>((resolve, reject) => {
-    let settled = false;
-    const finish = (error?: Error) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      clearInterval(poll);
-      off();
-      if (error) reject(error);
-      else resolve();
-    };
-    const check = async (snapshot?: SessionSnapshot) => {
-      const now = snapshot ?? (await getSession());
-      if (settled || !now.signed_in || now.since === sinceBefore) return;
-      forgetToken();
-      const claims = claimsOf(await getToken());
-      if (!claims.sub) return;
-      if (claims.sub !== userId) finish(new Error(SAME_PERSON));
-      else if ((claims.iat ?? 0) > issuedAfter) finish();
-    };
-    const off = subscribeSession((snapshot) => void check(snapshot));
-    // A slow poll covers a re-grant the event stream never names.
-    const poll = setInterval(() => void check(), 3_000);
-    const timer = setTimeout(() => finish(new Error("The browser sign-in did not finish. Try again.")), FRESH_SIGN_IN_WAIT_MS);
-  });
-}
-
-/** The browser sign-in (the dialog labels it "Continue with Browser"). */
-const BROWSER = "browser";
-/** The Vault PIN, offered first (the dialog labels a provider by its name: "Continue with Vault PIN"). */
+/** The Vault PIN, the one way to confirm (the dialog labels a provider by its name: "Continue with Vault PIN").
+ *  No browser offer: a fresh sign-in opens no Vault gate (aidream `enforce_recent_auth_max_age`, DECISIONS 52). */
 export const VAULT_PIN = "Vault PIN";
+const USE_PIN = "Use your Vault PIN instead.";
 
 export const desktopVaultIdentity: VaultIdentity = {
   async account(): Promise<IdentityAccount> {
     const session = await getSession();
     if (!session.signed_in) throw new Error("You are signed out. Sign in again.");
     // `email: null` keeps the email-code offer off: this process cannot hold the session it makes.
-    return { email: null, providers: [VAULT_PIN, BROWSER], hasPassword: false };
+    return { email: null, providers: [VAULT_PIN], hasPassword: false };
   },
   async withProvider(provider) {
-    if (provider === VAULT_PIN) return (await askVaultPin()) ? ("confirmed" as const) : undefined;
-    const claims = claimsOf(await getToken());
-    if (!claims.sub) throw new Error("You are signed out. Sign in again.");
-    const before = await getSession();
-    const fresh = waitForFreshToken(claims.sub, claims.iat ?? 0, before.since);
-    await signIn();
-    await fresh;
-    // Confirmed in place: the gate closes and reruns the refused call (else it asks forever).
-    return "confirmed" as const;
+    if (provider !== VAULT_PIN) throw new Error(USE_PIN);
+    return (await askVaultPin()) ? ("confirmed" as const) : undefined;
   },
   withPassword() {
-    return Promise.reject(new Error("Confirm in your browser instead."));
+    return Promise.reject(new Error(USE_PIN));
   },
   sendEmailCode() {
-    return Promise.reject(new Error("Confirm in your browser instead."));
+    return Promise.reject(new Error(USE_PIN));
   },
   withEmailCode() {
-    return Promise.reject(new Error("Confirm in your browser instead."));
+    return Promise.reject(new Error(USE_PIN));
   },
 };
 

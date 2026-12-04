@@ -118,17 +118,17 @@ describe("Confirm it's you with the Vault PIN (reveal on @ai-matrx/vault 0.1.55)
     const send = () => api.call<{ value: string }>(reveal as never, { path: { item_id: "item-1" }, body: { field_key: "api_key" } });
 
     await expect(send()).rejects.toBeTruthy(); // no grant yet: the server asks for "Confirm it's you"
-    expect((await desktopVaultIdentity.account()).providers[0]).toBe(VAULT_PIN);
+    expect((await desktopVaultIdentity.account()).providers).toEqual([VAULT_PIN]); // no browser dead end
 
     const asks: Array<Parameters<Parameters<typeof subscribePinPrompt>[0]>[0]> = [];
     const off = subscribePinPrompt((request) => asks.push(request));
     const confirmed = desktopVaultIdentity.withProvider(VAULT_PIN);
-    const box = asks.at(-1)!;
+    const box = asks[asks.length - 1]!;
     await expect(box.confirm("1111")).rejects.toThrow("That PIN is not right.");
     await box.confirm("4826");
     box.close(true);
     await expect(confirmed).resolves.toBe("confirmed");
-    expect(asks.at(-1)).toBeNull(); // the box closed
+    expect(asks[asks.length - 1]).toBeNull(); // the box closed
 
     await expect(send()).resolves.toEqual({ value: "sk-test-made-up" });
     off();
@@ -138,7 +138,7 @@ describe("Confirm it's you with the Vault PIN (reveal on @ai-matrx/vault 0.1.55)
     const asks: Array<Parameters<Parameters<typeof subscribePinPrompt>[0]>[0]> = [];
     const off = subscribePinPrompt((request) => asks.push(request));
     const confirmed = desktopVaultIdentity.withProvider(VAULT_PIN);
-    asks.at(-1)!.close(false);
+    asks[asks.length - 1]!.close(false);
     await expect(confirmed).resolves.toBeUndefined();
     off();
   });

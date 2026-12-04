@@ -21,6 +21,7 @@ import {
   desktopVaultIdentity,
   nativeProviderStatusOf,
 } from "@/features/vault/host";
+import { VaultPinPrompt } from "@/features/vault/VaultPinPrompt";
 
 const VAULT_PATH = "/vault";
 
@@ -104,6 +105,7 @@ export function DesktopVault() {
         location={vaultLocation}
         onLocationChange={(next, how) => navigate(hrefOf(next), { replace: how === "replace" })}
       />
+      <VaultPinPrompt />
     </div>
   );
 }

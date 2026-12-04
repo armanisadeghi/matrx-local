@@ -127,8 +127,11 @@ Vault-supplied key.
   for showing a secret to a person); every resolve then signs a server
   challenge for a grant that opens `/vault/resolve` only. A new sign-in here
   re-binds the same key; a key removed in the Vault's device list ("Matrx
-  Local") is replaced by a new one; an ended sign-in registers nothing (logged,
-  only `visible` fields resolve). The private key is stored encrypted
+  Local") is replaced by a new one; an ended sign-in registers nothing. The
+  engine keeps the Vault's last refusal for that sign-in (`refusal_for`), and
+  `fetch_provider_snapshot` then returns that state, never `ready`, with the
+  person's next step ("Sign out of Matrx Local and sign in again."), so the
+  Settings card shows why Vault keys are not used; a later success clears it. The private key is stored encrypted
   (`secret_store.protect`) in `DATA_DIR/vault_engine_key.json` (0600). Tests:
   `tests/unit/test_credential_vault_engine_key.py`.
 

@@ -292,6 +292,22 @@ async def _resolve_values(
     }
 
 
+async def _engine_refusal(
+    candidates: list[VaultProviderCandidate],
+) -> VaultUnavailable | None:
+    """The Vault's last refusal of this engine's key on this sign-in, when any
+    candidate is a ``revealable`` field (those open only with the engine's grant)."""
+    if not any(c.handling == "revealable" and c.resolvable for c in candidates):
+        return None
+    from app.services.credential_vault.client import _session_jwt
+    from app.services.credential_vault.engine_key import refusal_for
+
+    try:
+        return refusal_for(await _session_jwt())
+    except VaultUnavailable as exc:
+        return exc
+
+
 async def fetch_provider_snapshot(
     *, resolve_providers: set[str] | None = None
 ) -> VaultProviderSnapshot:
@@ -320,6 +336,16 @@ async def fetch_provider_snapshot(
     except VaultUnavailable as exc:
         return VaultProviderSnapshot(
             state=exc.state, message=exc.message, candidates=tuple(candidates)
+        )
+    refusal = await _engine_refusal(candidates)
+    if refusal is not None:
+        # Never "ready" while the Vault refuses this engine's key: its API keys
+        # would be listed but silently unused (matrx-local law 4).
+        return VaultProviderSnapshot(
+            state=refusal.state,
+            message=refusal.message,
+            candidates=tuple(candidates),
+            values=values,
         )
     return VaultProviderSnapshot(
         state="ready", candidates=tuple(candidates), values=values

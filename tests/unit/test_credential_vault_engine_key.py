@@ -60,6 +60,12 @@ class FakeVault:
     def _refuse(self, status: int, code: str) -> AIDreamError:
         return AIDreamError(status, code, body={"detail": {"code": code, "user_message": code}})
 
+    async def get(self, path: str, *, jwt: str | None = None, headers: dict[str, str] | None = None) -> Any:
+        assert path.startswith("/vault/items")
+        field = {"field_key": REF.field_key, "handling": "revealable", "env_key": "ANTHROPIC_API_KEY", "is_active": True}
+        item = {"id": REF.item_id, "display_name": "Anthropic", "provider_key": "anthropic", "fields": [field], "capabilities": {"can_reveal": True}}
+        return {"items": [item]}
+
     async def post(self, path: str, payload: dict[str, Any], *, jwt: str | None = None, timeout: float = 0, headers: dict[str, str] | None = None) -> Any:
         headers = headers or {}
         grant = headers.get("X-Matrx-Step-Up")
@@ -117,6 +123,7 @@ def vault(monkeypatch, tmp_path):
     monkeypatch.setattr(vault_client, "_org_headers", org)
     monkeypatch.setattr(vault_client, "_client", lambda: fake)
     engine_key._grant_cache.clear()
+    engine_key._last_refusal.clear()
     return fake
 
 
@@ -159,3 +166,21 @@ def test_a_key_removed_in_the_vault_is_replaced_by_a_new_one_on_its_own(vault):
     vault.removed = True
     assert asyncio.run(vault_client.resolve([REF])) == {REF.resolve_key: "sk-test-made-up"}
     assert len(vault.registrations) == 2 and vault.registrations[1] != first
+
+
+def test_an_ended_sign_in_never_leaves_the_settings_card_at_ready(vault):
+    """F2: a refused key registration used to leave the card "ready" while every Vault API key went unused."""
+    from app.services.credential_vault.provider_keys import fetch_provider_snapshot
+
+    vault.session_ended = True
+    snap = asyncio.run(fetch_provider_snapshot())
+    assert snap.state != "ready" and snap.values == {}
+    assert "Matrx Local could not use your Vault keys" in snap.message and "sign in again" in snap.message
+    # The card's cheap listing (no resolve) still shows the refusal, not "ready".
+    listed = asyncio.run(fetch_provider_snapshot(resolve_providers=set()))
+    assert listed.state == snap.state and listed.message == snap.message
+    # Once the Vault takes the key, the card is ready again with the value.
+    vault.session_ended = False
+    snap = asyncio.run(fetch_provider_snapshot())
+    assert snap.state == "ready" and snap.values == {"anthropic": "sk-test-made-up"}
+    assert asyncio.run(fetch_provider_snapshot(resolve_providers=set())).state == "ready"

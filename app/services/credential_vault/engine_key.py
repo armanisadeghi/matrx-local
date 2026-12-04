@@ -37,6 +37,53 @@ _KEY_FILE = "vault_engine_key.json"
 _GRANT_SKEW_SECONDS = 60
 
 _grant_cache: dict[str, Any] = {}
+#: The Vault's last refusal of this engine's key on a sign-in: {"session_id", "state", "message"}. Kept so the
+#: Settings card says why Vault keys are not used instead of "ready" (nothing fails silently); cleared on success.
+_last_refusal: dict[str, Any] = {}
+
+#: What the person does next, by refusal state.
+_NEXT_STEP = {
+    "offline": "Check your internet connection; Matrx Local tries again on its own.",
+    "unconfigured": "Restart Matrx Local; if it keeps happening, reinstall it.",
+    "organization_required": "Choose an organization at the top of Matrx Local.",
+}
+_DEFAULT_NEXT_STEP = "Sign out of Matrx Local and sign in again."
+
+
+def _remember_refusal(jwt_value: str, state: str, words: str) -> None:
+    words = words.strip().rstrip(".")
+    lead = "Matrx Local could not use your Vault keys" + (f": {words}." if words else ".")
+    _last_refusal.clear()
+    _last_refusal.update(
+        session_id=_claims(jwt_value).get("session_id"),
+        state=state,
+        message=f"{lead} {_NEXT_STEP.get(state, _DEFAULT_NEXT_STEP)}",
+    )
+
+
+def refusal_for(jwt_value: str) -> Any:
+    """The Vault's last refusal of this engine on THIS sign-in, as a ``VaultUnavailable``; None when it was not refused."""
+    from app.services.credential_vault.client import VaultUnavailable
+
+    if not _last_refusal or _last_refusal.get("session_id") != _claims(jwt_value).get("session_id"):
+        return None
+    return VaultUnavailable(_last_refusal["state"], _last_refusal["message"])
+
+
+def _server_words(exc: BaseException) -> str:
+    """The server's own sentence for a refusal (``user_message`` / ``message``), else ''."""
+    from app.services.aidream.client import AIDreamError
+
+    cause = exc if isinstance(exc, AIDreamError) else exc.__cause__
+    body = getattr(cause, "body", None)
+    if not isinstance(body, dict):
+        return ""
+    detail = body.get("detail") if isinstance(body.get("detail"), dict) else body
+    for key in ("user_message", "message"):
+        words = detail.get(key) if isinstance(detail, dict) else None
+        if isinstance(words, str) and words.strip() and words.strip() != _error_code(cause):
+            return words
+    return ""
 
 
 def _key_path() -> Path:
@@ -148,6 +195,7 @@ async def enroll(jwt_value: str | None = None, headers: dict[str, str] | None = 
         raise VaultUnavailable("error", "The Vault did not register this computer.")
     _save({"pem": pem, "public_key_jwk": jwk, "key_thumbprint": thumbprint, "user_id": _claims(jwt_value).get("sub")})
     _grant_cache.clear()
+    _last_refusal.clear()
     logger.info("[vault-engine-key] this computer's key is registered (%s)", thumbprint[:12])
     return {"state": "ready", "key_thumbprint": thumbprint}
 
@@ -170,6 +218,7 @@ async def step_up_grant(jwt_value: str, headers: dict[str, str]) -> str | None:
     claims = _claims(jwt_value)
     user_id, session_id = claims.get("sub"), claims.get("session_id")
     if not user_id or not session_id:
+        _remember_refusal(jwt_value, "denied", "this sign-in is older than the Vault's sign-in check")
         return None
     record = _load()
     if record is not None and record.get("user_id") not in (None, user_id):
@@ -194,6 +243,7 @@ async def _enroll_quietly(jwt_value: str, headers: dict[str, str]) -> bool:
         except VaultUnavailable as exc:
             logger.warning("[vault-engine-key] could not register this computer's key: %s (%s)", exc.state, exc)
             if not had_key or _load() is not None:
+                _remember_refusal(jwt_value, exc.state, _server_words(exc))
                 return False
     return False
 
@@ -236,5 +286,6 @@ async def _signed_grant(jwt_value: str, headers: dict[str, str]) -> tuple[str | 
     grant, expires_in = out.get("grant"), out.get("expires_in")
     if not isinstance(grant, str):
         return None, False
+    _last_refusal.clear()
     _grant_cache[session_id] = {"grant": grant, "until": time.time() + max(0, int(expires_in or 0) - _GRANT_SKEW_SECONDS)}
     return grant, False

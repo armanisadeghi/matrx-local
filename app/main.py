@@ -269,6 +269,8 @@ def _is_sensitive_log_key(key: object) -> bool:
         for marker in (
             "token", "secret", "password", "passwd", "credential",
             "apikey", "authorization", "cookie",
+            # Sec-WebSocket-Protocol carries the browser bearer (bearer.<token>).
+            "websocketprotocol",
         )
     )
 
@@ -2494,19 +2496,14 @@ async def websocket_endpoint(websocket: WebSocket):
     url = _sanitize_url(websocket.url)
     logger.info(f"WebSocket connecting: {url}")
 
-    # Accept the token from the Authorization header OR the ?token= query
-    # param (browsers can't set headers on a WS upgrade; non-browser clients
-    # and the desktop test panel use the header). Mirrors extension_auth's
-    # _extract_bearer_ws precedence.
-    _auth_hdr = websocket.headers.get("authorization", "")
-    if _auth_hdr.lower().startswith("bearer "):
-        token = _auth_hdr[7:].strip() or None
-    else:
-        token = websocket.query_params.get("token")
+    # The token comes from the Authorization header (non-browser clients) or
+    # the `bearer.<token>` subprotocol entry beside `matrx.v1` (browsers can't
+    # set headers on a WS upgrade). Never ?token= — see app/api/bearer.py.
+    from app.api.bearer import bearer_from_websocket
+
+    token = bearer_from_websocket(websocket)
     if not token:
-        logger.warning(
-            f"WebSocket rejected - missing token: {url} | Headers: {dict(websocket.headers)}"
-        )
+        logger.warning(f"WebSocket rejected - missing token: {url}")
         await websocket.close(code=1008, reason="Missing auth token")
         return
 
@@ -2568,8 +2565,7 @@ async def websocket_endpoint(websocket: WebSocket):
             close = classify_ws_close(e.code, getattr(e, "reason", None))
             getattr(logger, close.level)(f"WebSocket {close.summary}: {url}")
         else:
-            logger.error(
-                f"WebSocket error: {e} | {url} | Headers: {dict(websocket.headers)}"
-            )
+            # Never log headers: Authorization / Sec-WebSocket-Protocol carry the bearer.
+            logger.error(f"WebSocket error: {e} | {url}")
     finally:
         await websocket_manager.disconnect(websocket)

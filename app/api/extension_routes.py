@@ -14,9 +14,9 @@ This keeps extension session state isolated from the primary UI session
 manager — each side can evolve without breaking the other.
 
 Auth: same Bearer-token gate as `/extension/rpc`. Browsers can't set
-custom headers on a WS upgrade, so the token comes via `?token=` query
-param (consistent with the existing `/ws` endpoint and `AuthMiddleware`
-fallback). Loopback-only enforcement is upstream.
+custom headers on a WS upgrade, so the token rides in the
+`bearer.<token>` subprotocol entry beside `matrx.v1` (never `?token=`;
+see app/api/bearer.py). Loopback-only enforcement is upstream.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, WebSocket
 from pydantic import BaseModel, Field
 from starlette.websockets import WebSocketDisconnect
 
+from app.api.bearer import ws_accept_subprotocol
 from app.api.extension_auth import (
     ExtensionPrincipal,
     validate_extension_principal,
@@ -258,8 +259,9 @@ async def extension_websocket(websocket: WebSocket) -> None:
 
     Lifecycle:
 
-      1. Validate the Bearer token from `?token=` (browsers cannot set
-         Authorization headers on a WS upgrade). The token's Supabase
+      1. Validate the Bearer token from the `bearer.<token>` subprotocol
+         entry (browsers cannot set Authorization headers on a WS
+         upgrade) or the Authorization header. The token's Supabase
          JWT signature + expiry are verified inline before `accept()` —
          missing / invalid / expired tokens close with 1008. When the
          engine is running without a JWT secret AND without
@@ -287,7 +289,7 @@ async def extension_websocket(websocket: WebSocket) -> None:
         return
     token = principal.raw_token
 
-    await websocket.accept()
+    await websocket.accept(subprotocol=ws_accept_subprotocol(websocket))
     session = register_session(websocket, user_token=token)
     # Track connection start so disconnect can record total duration as a
     # "latency" — gives the metrics page a useful "how long are sessions

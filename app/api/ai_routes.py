@@ -286,10 +286,9 @@ class AIContextMiddleware:
 
         request = Request(scope, receive)
 
-        auth = request.headers.get("authorization", "")
-        bearer = auth[7:].strip() if auth.lower().startswith("bearer ") else None
-        if not bearer:
-            bearer = (request.query_params.get("token") or "").strip() or None
+        from app.api.bearer import bearer_from_headers
+
+        bearer = bearer_from_headers(request.headers)
 
         client_request_id = (request.headers.get("x-request-id") or "").strip()
         try:

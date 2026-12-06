@@ -23,6 +23,7 @@ from app.api.remote_auth import (
     is_instance_owner,
     verify_supabase_token_result,
 )
+from app.api.bearer import bearer_from_headers
 from app.services.pairing import matches_pair_token
 from app.services.catalogs.models import KNOWN_KINDS as _CATALOG_KINDS
 from app.services.local_browser_transport import private_path, protected_private_path
@@ -259,14 +260,10 @@ class AuthMiddleware(BaseHTTPMiddleware):
         if _is_local_bootstrap(path) and not via_tunnel:
             return await call_next(request)
 
-        # Extract Bearer token — prefer Authorization header, fall back to
-        # ?token query param (required for EventSource / SSE connections that
-        # cannot set custom request headers).
-        auth = request.headers.get("authorization", "")
-        if auth.lower().startswith("bearer "):
-            token = auth[7:].strip()
-        else:
-            token = (request.query_params.get("token") or "").strip() or None
+        # The bearer comes only from the Authorization header — never a
+        # ?token= query param (a URL credential leaks into logs; CASA 2.1.1).
+        # SSE clients stream with fetch + headers. See app/api/bearer.py.
+        token = bearer_from_headers(request.headers)
 
         if not token:
             # Rate-limited: a signed-out desktop poller made this exact line
@@ -275,7 +272,7 @@ class AuthMiddleware(BaseHTTPMiddleware):
                 "auth",
                 "http",
                 path,
-                "missing_bearer_token_or_token_query",
+                "missing_bearer_token",
                 method=request.method,
                 detail=f"tunnel={via_tunnel}",
             )

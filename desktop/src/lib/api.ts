@@ -22,6 +22,9 @@ import {
   type OperationArgs,
   type OperationDescriptor,
 } from "@ai-matrx/api";
+import { engineWsProtocols } from "./engine-ws-auth";
+import { engineApiAt, followEngineSse } from "./engine-client";
+import { streamMediaRuntime as streamMediaRuntimeOp } from "@ai-matrx/api/media";
 import { formatDurationMs } from "@ai-matrx/kit/format";
 import {
   downloadModelWithProgress,
@@ -35,6 +38,7 @@ import {
   installTranscription,
   runInstall,
   saveWakeWordSettings as saveWakeWordSettingsOp,
+  streamInstallProgress as streamCapabilityInstallOp,
   streamLogs as streamSetupLogs,
 } from "@ai-matrx/api/apps";
 import {
@@ -1729,7 +1733,7 @@ class EngineAPI {
     return this.authHeaders();
   }
 
-  /** Expose the current access token for SSE/EventSource connections that need ?token=. */
+  /** The current access token (for a client built at a given origin, e.g. `engineApiAt`). */
   async getAccessToken(): Promise<string | null> {
     return this.resolveAccessToken();
   }
@@ -2322,16 +2326,14 @@ class EngineAPI {
       }
     }
 
-    // WebSocket does not support arbitrary headers in the browser.
-    // The server validates auth via a `?token=` query parameter instead.
+    // A browser WebSocket cannot set headers: the token rides in the
+    // subprotocol list, never in the URL (engine-ws-auth.ts).
     const token = await this.resolveAccessToken();
     if (!context.isCurrent() || origin !== this.baseUrl) throw new Error("Engine transition is no longer current.");
-    const url = token
-      ? `${this.wsUrl}?token=${encodeURIComponent(token)}`
-      : this.wsUrl;
+    const url = this.wsUrl;
 
     return new Promise((resolve, reject) => {
-      this.ws = new WebSocket(url);
+      this.ws = new WebSocket(url, engineWsProtocols(token));
 
       this.ws.onopen = () => {
         if (!context.isCurrent() || origin !== this.baseUrl || this.websocketContext !== context) {
@@ -4281,55 +4283,46 @@ class EngineAPI {
     capabilityId: string,
     onEvent: (e: CapabilityInstallStatus) => void,
   ): () => void {
-    let closed = false;
-    let es: EventSource | null = null;
+    if (!this.baseUrl) return () => {};
     let sawTerminal = false;
-
-    const connect = async () => {
-      if (!this.baseUrl) return;
-      const token = await this.getAccessToken();
-      const qs = new URLSearchParams({ capability_id: capabilityId });
-      if (token) qs.set("token", token);
-      const url = `${this.baseUrl}/capabilities/install/stream?${qs}`;
-      es = new EventSource(url);
-      es.onmessage = (ev) => {
-        if (closed) return;
-        try {
-          const data = JSON.parse(ev.data) as CapabilityInstallStatus;
-          if (data.status === "complete" || data.status === "error") {
-            sawTerminal = true;
+    // Generated SSE operation: the bearer rides in the Authorization header,
+    // never in the URL (CASA 2.1.1).
+    let close = () => {};
+    close = followEngineSse(
+      (signal) =>
+        streamCapabilityInstallOp(
+          this.api,
+          { query: { capability_id: capabilityId } },
+          { signal, totalTimeoutMs: null },
+        ),
+      {
+        onMessage: (raw) => {
+          try {
+            const data = JSON.parse(raw) as CapabilityInstallStatus;
+            const terminal = data.status === "complete" || data.status === "error";
+            if (terminal) sawTerminal = true;
+            onEvent(data);
+            if (terminal) close();
+          } catch {
+            // ignore parse errors
           }
-          onEvent(data);
-          if (data.status === "complete" || data.status === "error") {
-            es?.close();
-          }
-        } catch {
-          // ignore parse errors
-        }
-      };
-      es.onerror = () => {
-        if (closed) return;
-        es?.close();
-        if (!sawTerminal) {
+        },
+        onDrop: () => {
+          if (sawTerminal) return;
+          const message =
+            "Lost connection to the engine during installation. Check Engine Monitor, then try again.";
           onEvent({
             status: "error",
             capability_id: capabilityId,
             stage: "error",
             percent: 0,
-            message:
-              "Lost connection to the engine during installation. Check Engine Monitor, then try again.",
-            error:
-              "Lost connection to the engine during installation. Check Engine Monitor, then try again.",
+            message,
+            error: message,
           });
-        }
-      };
-    };
-
-    void connect();
-    return () => {
-      closed = true;
-      es?.close();
-    };
+        },
+      },
+    );
+    return () => close();
   }
 
   async getSystemResources(): Promise<DeviceProbeResult> {
@@ -4787,10 +4780,8 @@ class EngineAPI {
     const connect = async () => {
       const token = this._getAccessToken ? await this._getAccessToken() : null;
       if (closed) return;
-      const url = token
-        ? `${this.wsUrl!.replace(/\/ws$/, "")}/extension/bridge-events?token=${encodeURIComponent(token)}`
-        : `${this.wsUrl!.replace(/\/ws$/, "")}/extension/bridge-events`;
-      socket = new WebSocket(url);
+      const url = `${this.wsUrl!.replace(/\/ws$/, "")}/extension/bridge-events`;
+      socket = new WebSocket(url, engineWsProtocols(token));
       socket.onopen = () => {
         if (!closed) onOpen?.();
       };
@@ -7020,36 +7011,41 @@ export function streamMediaRuntimeStatus(
   onDisconnect: () => void,
 ): () => void {
   let closed = false;
-  let es: EventSource | null = null;
+  let close = () => {};
 
   void (async () => {
     const token = await getToken();
     if (closed) return;
-    const url = token
-      ? `${imageGenUrl(baseUrl, "/runtime/stream")}?token=${encodeURIComponent(token)}`
-      : imageGenUrl(baseUrl, "/runtime/stream");
-    es = new EventSource(url);
-    es.onmessage = (event) => {
-      if (closed) return;
-      try {
-        onEvent(JSON.parse(event.data) as MediaRuntimeStatus);
-      } catch {
-        // A malformed event cannot mutate runtime state. The next event or the
-        // polling fallback remains authoritative.
-      }
-    };
-    es.onerror = () => {
-      if (closed) return;
-      es?.close();
-      onDisconnect();
-    };
+    // Generated SSE operation: the bearer rides in the Authorization header,
+    // never in the URL (CASA 2.1.1).
+    close = followEngineSse(
+      (signal) =>
+        streamMediaRuntimeOp(engineApiAt(baseUrl, token), undefined, {
+          signal,
+          totalTimeoutMs: null,
+        }),
+      {
+        onMessage: (raw) => {
+          if (closed) return;
+          try {
+            onEvent(JSON.parse(raw) as MediaRuntimeStatus);
+          } catch {
+            // A malformed event cannot mutate runtime state. The next event or the
+            // polling fallback remains authoritative.
+          }
+        },
+        onDrop: () => {
+          if (!closed) onDisconnect();
+        },
+      },
+    );
   })().catch(() => {
     if (!closed) onDisconnect();
   });
 
   return () => {
     closed = true;
-    es?.close();
+    close();
   };
 }
 

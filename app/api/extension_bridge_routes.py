@@ -660,7 +660,8 @@ async def bridge_events_websocket(websocket: WebSocket) -> None:
 
     Auth: full Supabase JWT signature + expiry verification via
     `validate_extension_principal_ws`. Browsers can't set headers on a
-    WS upgrade so the token comes via `?token=`. Engine in degraded
+    WS upgrade so the token rides in the `bearer.<token>` subprotocol
+    entry (never `?token=`; app/api/bearer.py). Engine in degraded
     mode (no JWT secret + no SUPABASE_URL) falls back to
     Bearer-presence; same posture as `/extension/ws`. Every event
     matches the shape produced by `publish_event(...)`.
@@ -681,7 +682,9 @@ async def bridge_events_websocket(websocket: WebSocket) -> None:
         return
 
     try:
-        await websocket.accept()
+        from app.api.bearer import ws_accept_subprotocol
+
+        await websocket.accept(subprotocol=ws_accept_subprotocol(websocket))
     except (RuntimeError, WebSocketDisconnect) as exc:
         # A final transport-close race can occur between cancelling the
         # disconnect watcher and sending the ASGI accept message.  The client

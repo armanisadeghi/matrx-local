@@ -24,8 +24,8 @@ import { formatConsoleArguments } from "@/lib/log-serialization";
 import { enqueueDurableClientError } from "@/lib/error-outbox";
 import { MatrxApiError } from "@ai-matrx/api";
 import { streamLogs as streamSetupLogs } from "@ai-matrx/api/apps";
-import { getAccessLogs } from "@ai-matrx/api/computer";
-import { engineApiAt } from "@/lib/engine-client";
+import { getAccessLogs, streamAccessLog, streamSystemLog } from "@ai-matrx/api/computer";
+import { engineApiAt, followEngineSse } from "@/lib/engine-client";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -738,7 +738,7 @@ async function startSyslogStream(
   getToken: () => Promise<string | null>,
 ): Promise<() => void> {
   let active = true;
-  let esRef: EventSource | null = null;
+  let closeStream: (() => void) | null = null;
   const backoff = makeBackoff();
   let noTokenWarned = false;
 
@@ -762,35 +762,35 @@ async function startSyslogStream(
     }
     // Token obtained — reset the no-token warning so it shows again if session lapses.
     noTokenWarned = false;
-    const url = `${engineUrl}/logs/stream?token=${encodeURIComponent(token)}`;
-    const es = new EventSource(url);
-    esRef = es;
-
-    es.onmessage = (evt) => {
-      if (_state.paused) return;
-      const raw = stripAnsi(evt.data);
-      emitEngineLog("syslog", raw);
-    };
-
-    es.onerror = () => {
-      es.close();
-      esRef = null;
-      if (!active) return;
-      const delay = backoff.next();
-      setTimeout(connect, delay);
-    };
-
-    es.onopen = () => {
-      backoff.reset();
-    };
+    // Generated SSE operation: the bearer rides in the Authorization header,
+    // never in the URL (CASA 2.1.1).
+    closeStream = followEngineSse(
+      (signal) =>
+        streamSystemLog(engineApiAt(engineUrl, token), undefined, {
+          signal,
+          totalTimeoutMs: null,
+        }),
+      {
+        onMessage: (data) => {
+          if (_state.paused) return;
+          emitEngineLog("syslog", stripAnsi(data));
+        },
+        onOpen: () => backoff.reset(),
+        onDrop: () => {
+          closeStream = null;
+          if (!active) return;
+          setTimeout(connect, backoff.next());
+        },
+      },
+    );
   };
 
   connect();
 
   return () => {
     active = false;
-    esRef?.close();
-    esRef = null;
+    closeStream?.();
+    closeStream = null;
   };
 }
 
@@ -831,7 +831,7 @@ async function startAccessStream(
   getToken: () => Promise<string | null>,
 ): Promise<() => void> {
   let active = true;
-  let esRef: EventSource | null = null;
+  let closeStream: (() => void) | null = null;
   const backoff = makeBackoff();
 
   // Fetch historical snapshot first
@@ -870,14 +870,25 @@ async function startAccessStream(
       setTimeout(connect, 10_000);
       return;
     }
-    const url = `${engineUrl}/logs/access/stream?token=${encodeURIComponent(tok)}`;
-    const es = new EventSource(url);
-    esRef = es;
-
-    es.onmessage = (evt) => {
+    // Generated SSE operation: the bearer rides in the Authorization header,
+    // never in the URL (CASA 2.1.1).
+    closeStream = followEngineSse(
+      (signal) =>
+        streamAccessLog(engineApiAt(engineUrl, tok), undefined, {
+          signal,
+          totalTimeoutMs: null,
+        }),
+      {
+        onOpen: () => backoff.reset(),
+        onDrop: () => {
+          closeStream = null;
+          if (!active) return;
+          setTimeout(connect, backoff.next());
+        },
+        onMessage: (data) => {
       if (_state.paused) return;
       try {
-        const entry: AccessEntry = JSON.parse(evt.data);
+        const entry: AccessEntry = JSON.parse(data);
         _accessBuffer.push(entry);
         if (_accessBuffer.length > MAX_ACCESS_BUFFERED) {
           _accessBuffer.splice(0, _accessBuffer.length - MAX_ACCESS_BUFFERED);
@@ -887,26 +898,17 @@ async function startAccessStream(
       } catch {
         /* skip malformed */
       }
-    };
-
-    es.onerror = () => {
-      es.close();
-      esRef = null;
-      if (!active) return;
-      setTimeout(connect, backoff.next());
-    };
-
-    es.onopen = () => {
-      backoff.reset();
-    };
+        },
+      },
+    );
   };
 
   connect();
 
   return () => {
     active = false;
-    esRef?.close();
-    esRef = null;
+    closeStream?.();
+    closeStream = null;
   };
 }
 

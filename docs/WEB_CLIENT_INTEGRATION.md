@@ -78,10 +78,9 @@ const resp = await fetch('http://127.0.0.1:22140/tools/invoke', {
 });
 ```
 
-For **SSE/EventSource** connections (which can't set headers), pass the token as a query param:
-```
-http://127.0.0.1:22140/logs/stream?token=<jwt>
-```
+A token in the URL is never accepted (`?token=` is refused with 401; CASA AL1 2.1.1).
+- **SSE:** stream with `fetch` and the `Authorization` header (the generated `@ai-matrx/api` SSE operations do this), not `EventSource`.
+- **WebSocket** (browsers can't set upgrade headers): offer the subprotocols `["matrx.v1", "bearer.<jwt>"]`; the engine echoes `matrx.v1`.
 
 ---
 

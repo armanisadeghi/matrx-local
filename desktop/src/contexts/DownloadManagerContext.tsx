@@ -31,6 +31,8 @@ import {
 import type { ReactNode } from "react";
 import { isTauri } from "@/lib/sidecar";
 import { engine } from "@/lib/api";
+import { followEngineSse } from "@/lib/engine-client";
+import { downloadStream } from "@ai-matrx/api/files";
 import { emitClientLog } from "@/hooks/use-unified-log";
 import type { DownloadEntry, EnqueueOptions } from "@/lib/downloads/types";
 import { DOWNLOAD_LOG_SOURCE } from "@/lib/downloads/types";
@@ -146,7 +148,7 @@ export function DownloadManagerProvider({ children }: { children: ReactNode }) {
     new Map(),
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const sseRef = useRef<EventSource | null>(null);
+  const sseRef = useRef<(() => void) | null>(null);
 
   // Speed tracker scoped inside the provider (not module-level) to avoid
   // stale data surviving remounts.
@@ -306,46 +308,41 @@ export function DownloadManagerProvider({ children }: { children: ReactNode }) {
   }, [handleEvent]);
 
   // ── SSE stream from Python engine ──────────────────────────────────────
+  // Generated SSE operation: the bearer rides in the Authorization header,
+  // never in the URL (CASA 2.1.1).
   useEffect(() => {
-    let es: EventSource | null = null;
+    let closeStream: (() => void) | null = null;
     let retryTimeout: ReturnType<typeof setTimeout> | null = null;
     let retryDelay = 2000;
     let cancelled = false;
 
-    const connect = async () => {
-      const engineUrl = engine.engineUrl;
-      if (!engineUrl) {
+    const connect = () => {
+      if (!engine.engineUrl) {
         retryTimeout = setTimeout(connect, 3000);
         return;
       }
 
-      const token = await engine.getAccessToken();
-      const url = token
-        ? `${engineUrl}/downloads/stream?token=${encodeURIComponent(token)}`
-        : `${engineUrl}/downloads/stream`;
-
-      es = new EventSource(url);
-      sseRef.current = es;
-
-      es.onmessage = (evt) => {
-        try {
-          const payload = JSON.parse(evt.data);
-          handleEvent(payload, "python");
-          retryDelay = 2000;
-        } catch {
-          // Ignore malformed events
-        }
-      };
-
-      es.onerror = () => {
-        es?.close();
-        es = null;
-        sseRef.current = null;
-        if (!cancelled) {
-          retryTimeout = setTimeout(connect, Math.min(retryDelay, 30000));
-          retryDelay = Math.min(retryDelay * 2, 30000);
-        }
-      };
+      closeStream = followEngineSse(
+        (signal) => downloadStream(engine.api, undefined, { signal, totalTimeoutMs: null }),
+        {
+          onMessage: (data) => {
+            try {
+              handleEvent(JSON.parse(data), "python");
+              retryDelay = 2000;
+            } catch {
+              // Ignore malformed events
+            }
+          },
+          onDrop: () => {
+            closeStream = null;
+            if (!cancelled) {
+              retryTimeout = setTimeout(connect, Math.min(retryDelay, 30000));
+              retryDelay = Math.min(retryDelay * 2, 30000);
+            }
+          },
+        },
+      );
+      sseRef.current = closeStream;
     };
 
     retryTimeout = setTimeout(connect, 1000);
@@ -353,7 +350,7 @@ export function DownloadManagerProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
       if (retryTimeout) clearTimeout(retryTimeout);
-      es?.close();
+      closeStream?.();
       sseRef.current = null;
     };
   }, [handleEvent]);

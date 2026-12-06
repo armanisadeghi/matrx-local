@@ -55,7 +55,9 @@ class WebSocketManager:
             await self._send(conn, snapshot)
 
     async def connect(self, websocket: WebSocket, via_tunnel: bool = False) -> Connection:
-        await websocket.accept()
+        from app.api.bearer import ws_accept_subprotocol
+
+        await websocket.accept(subprotocol=ws_accept_subprotocol(websocket))
         session = ToolSession()
         conn = Connection(websocket, session, via_tunnel=via_tunnel)
         self.connections[id(websocket)] = conn

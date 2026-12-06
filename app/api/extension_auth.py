@@ -56,6 +56,7 @@ from typing import Optional
 from fastapi import HTTPException, Request, WebSocket
 
 from app.api.auth_rejection_log import log_rejection
+from app.api.bearer import bearer_from_headers, bearer_from_websocket
 from app.api.remote_auth import supabase_jwks_url
 from app.common.system_logger import get_logger
 
@@ -176,35 +177,15 @@ class ExtensionPrincipal:
 
 
 def _extract_bearer(request: Request) -> Optional[str]:
-    """Extract a Bearer token from ``Authorization`` header or ``?token=``."""
-    auth = request.headers.get("authorization", "")
-    if auth.lower().startswith("bearer "):
-        candidate = auth[7:].strip()
-        if candidate:
-            return candidate
-    qp_token = request.query_params.get("token")
-    if isinstance(qp_token, str) and qp_token.strip():
-        return qp_token.strip()
-    return None
+    """The bearer from the ``Authorization`` header only (never ``?token=``)."""
+    return bearer_from_headers(request.headers)
 
 
 def _extract_bearer_ws(websocket: WebSocket) -> Optional[str]:
-    """Extract a Bearer token from a WebSocket upgrade request.
-
-    Same precedence as the HTTP path. Browsers cannot set custom headers on
-    a WS upgrade so the ``?token=`` query param is the canonical channel
-    for the extension; the header path stays available for non-browser
-    clients (curl, the desktop test panel).
-    """
-    auth = websocket.headers.get("authorization", "")
-    if auth.lower().startswith("bearer "):
-        candidate = auth[7:].strip()
-        if candidate:
-            return candidate
-    qp_token = websocket.query_params.get("token")
-    if isinstance(qp_token, str) and qp_token.strip():
-        return qp_token.strip()
-    return None
+    """The bearer from a WebSocket upgrade: the ``Authorization`` header, or
+    the ``bearer.<token>`` subprotocol entry browsers use (they cannot set
+    headers on an upgrade). Never ``?token=``. See app/api/bearer.py."""
+    return bearer_from_websocket(websocket)
 
 
 # ---------------------------------------------------------------------------

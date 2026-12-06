@@ -5,7 +5,7 @@ Browser → engine: POST /extension/rpc with the generic `tool` command hits
 the real dispatcher (SystemInfo).
 
 Engine → browser: a WebSocket client SIMULATES the extension — it connects
-to /extension/ws (pairing-token auth, `?token=` query param exactly like
+to /extension/ws (pairing-token auth in the `bearer.<token>` subprotocol, exactly like
 the offscreen document), receives the `hello` envelope, then services an
 `extension.invoke` pushed by the engine when we trigger
 `invoke_extension_tool` via POST /extension/invoke. This exercises the full
@@ -124,11 +124,11 @@ def test_pair_token_authenticates_rpc_and_ws(engine_url: str) -> None:
     assert r.status_code == 200, r.text[:200]
     assert r.json()["ok"] is True
 
-    # WS upgrade with the pair token in ?token= (browser posture).
+    # WS upgrade with the pair token in the bearer subprotocol (browser posture).
     from websockets.sync.client import connect as ws_connect
 
-    ws_url = f"ws://127.0.0.1:{TEST_PORT}/extension/ws?token={pair_token}"
-    with ws_connect(ws_url, open_timeout=10) as ws:
+    with ws_connect(_ws_url(), subprotocols=_ws_protocols(pair_token), open_timeout=10) as ws:
+        assert ws.subprotocol == "matrx.v1"
         hello = json.loads(ws.recv(timeout=10))
         assert hello["type"] == "hello"
         assert hello["session_id"]
@@ -235,14 +235,20 @@ def test_rpc_unknown_command_is_ok_false(ext_http: httpx.Client) -> None:
 # ---------------------------------------------------------------------------
 
 
-def _ws_url(token: str) -> str:
-    return f"ws://127.0.0.1:{TEST_PORT}/extension/ws?token={token}"
+def _ws_url() -> str:
+    return f"ws://127.0.0.1:{TEST_PORT}/extension/ws"
+
+
+def _ws_protocols(token: str) -> list:
+    # Browsers cannot set headers on a WS upgrade: the token rides in the
+    # bearer subprotocol beside matrx.v1, never in the URL (CASA 2.1.1).
+    return ["matrx.v1", f"bearer.{token}"]
 
 
 def test_ws_hello_and_ping_pong(ext_token: str) -> None:
     from websockets.sync.client import connect
 
-    with connect(_ws_url(ext_token), open_timeout=10) as ws:
+    with connect(_ws_url(), subprotocols=_ws_protocols(ext_token), open_timeout=10) as ws:
         hello = json.loads(ws.recv(timeout=10))
         assert hello["type"] == "hello"
         assert hello["session_id"]
@@ -268,7 +274,7 @@ def test_ws_reverse_invoke_round_trip(ext_token: str) -> None:
 
     invoke_response: Dict[str, Any] = {}
 
-    with connect(_ws_url(ext_token), open_timeout=10) as ws:
+    with connect(_ws_url(), subprotocols=_ws_protocols(ext_token), open_timeout=10) as ws:
         hello = json.loads(ws.recv(timeout=10))
         session_id = hello["session_id"]
 
@@ -333,7 +339,7 @@ def test_ws_reverse_invoke_error_propagates(ext_token: str) -> None:
 
     invoke_response: Dict[str, Any] = {}
 
-    with connect(_ws_url(ext_token), open_timeout=10) as ws:
+    with connect(_ws_url(), subprotocols=_ws_protocols(ext_token), open_timeout=10) as ws:
         hello = json.loads(ws.recv(timeout=10))
         session_id = hello["session_id"]
 

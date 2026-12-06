@@ -164,7 +164,8 @@ async def get_media_thumb(item_id: str) -> Response:
 @router.get("/file/{item_id}")
 async def get_media_file(item_id: str) -> Response:
     """The media bytes with the correct content-type — point <img>/<video>
-    tags here (append ?token= for auth when headers aren't available).
+    tags here (clients fetch with the Authorization header and hand the
+    tag a blob URL; a ?token= query credential is never accepted).
 
     THE canonical read path for any generated media id, wherever it now lives.
     Moving an item into the Private Vault deletes the plaintext file, but every

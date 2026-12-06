@@ -42,24 +42,21 @@ Returns last-N structured access log entries (snapshot).
 
 Server-Sent Events stream. Pushes a new JSON object every time a request completes.
 
-**Auth note:** `EventSource` cannot send `Authorization` headers. Pass your Bearer token as `?token=<jwt>`.
+**Auth note:** the bearer goes in the `Authorization` header only. A `?token=` query credential is refused (401) — it would land in logs and history (CASA AL1 2.1.1). `EventSource` cannot send headers, so stream with `fetch` (the generated `streamAccessLog` operation from `@ai-matrx/api/computer` does this):
 
 ```typescript
-const token = supabase.auth.getSession()?.access_token ?? "";
-const es = new EventSource(
-  `http://localhost:22140/logs/access/stream?token=${encodeURIComponent(token)}`,
-);
+import { streamAccessLog } from "@ai-matrx/api/computer";
 
-es.onmessage = (evt) => {
-  const entry = JSON.parse(evt.data);
+const stream = await streamAccessLog(engineApiAt(engineUrl, token), undefined, {
+  signal: abort.signal,
+  totalTimeoutMs: null,
+});
+for await (const frame of stream) {
+  if (frame.data === null || frame.event !== "message") continue;
+  const entry = JSON.parse(frame.data);
   // entry: { timestamp, method, path, query, origin, user_agent, status, duration_ms }
-  console.log(
-    `${entry.method} ${entry.path} → ${entry.status} (${entry.duration_ms}ms)`,
-  );
-};
-
-// Clean up
-es.close();
+  console.log(`${entry.method} ${entry.path} → ${entry.status} (${entry.duration_ms}ms)`);
+}
 ```
 
 Each SSE event delivers a keepalive comment (`: keepalive`) every 15 s when idle — safe to ignore.
@@ -70,7 +67,7 @@ Each SSE event delivers a keepalive comment (`: keepalive`) every 15 s when idle
 
 Raw system.log tail as SSE (plain text, one line per `data:` event). Useful for debugging server internals.
 
-Same `?token=` auth pattern as above.
+Same header-only auth as above (`streamSystemLog`).
 
 ---
 
@@ -126,7 +123,6 @@ export interface AccessEntry {
 export function useEngineActivity(engineUrl: string | null) {
   const { session } = useSession();
   const [entries, setEntries] = useState<AccessEntry[]>([]);
-  const esRef = useRef<EventSource | null>(null);
 
   // Load recent history
   useEffect(() => {
@@ -141,19 +137,22 @@ export function useEngineActivity(engineUrl: string | null) {
   // Live stream
   useEffect(() => {
     if (!engineUrl || !session?.access_token) return;
-    const url = `${engineUrl}/logs/access/stream?token=${encodeURIComponent(session.access_token)}`;
-    const es = new EventSource(url);
-    esRef.current = es;
-    es.onmessage = (evt) => {
-      try {
-        const entry: AccessEntry = JSON.parse(evt.data);
-        setEntries((prev) => [...prev.slice(-499), entry]);
-      } catch {}
-    };
-    return () => {
-      es.close();
-      esRef.current = null;
-    };
+    // Header auth only — never ?token= (see the auth note above).
+    const abort = new AbortController();
+    void (async () => {
+      const stream = await streamAccessLog(engineApiAt(engineUrl, session.access_token), undefined, {
+        signal: abort.signal,
+        totalTimeoutMs: null,
+      });
+      for await (const frame of stream) {
+        if (frame.data === null || frame.event !== "message") continue;
+        try {
+          const entry: AccessEntry = JSON.parse(frame.data);
+          setEntries((prev) => [...prev.slice(-499), entry]);
+        } catch {}
+      }
+    })();
+    return () => abort.abort();
   }, [engineUrl, session?.access_token]);
 
   return entries;
@@ -170,7 +169,7 @@ Then just render the entries however you like. The `origin` field tells you whic
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `app/common/access_log.py`                     | **NEW** — structured JSON logger with ring buffer + SSE subscriber support                          |
 | `app/api/routes.py`                            | Fixed `GET /logs` path bug; added `GET /logs/access`, `GET /logs/stream`, `GET /logs/access/stream` |
-| `app/api/auth.py`                              | Added `?token=` query-param fallback for SSE auth                                                   |
+| `app/api/auth.py`                              | Bearer from the Authorization header only (`?token=` refused)                                                   |
 | `app/main.py`                                  | Updated `log_requests` middleware to call `access_log.record()` with timing                         |
 | `desktop/src/pages/Activity.tsx`               | Replaced with two-tab real-time viewer                                                              |
 | `desktop/src/components/layout/AppSidebar.tsx` | Added **Activity** nav item                                                                         |

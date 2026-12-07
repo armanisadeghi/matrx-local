@@ -1,166 +1,21 @@
 {
   "$comment": [
-    "THE TWIN REGISTER \u2014 every capability whose logic has been COLLAPSED into an",
+    "THE TWIN REGISTER — every capability whose logic has been COLLAPSED into an",
     "@ai-matrx/* package. A local definition of one of these names in this repo is a",
     "re-grown twin: the exact failure the client-package campaign exists to kill",
     "(Arman: 'the logic of the packages is NEVER duplicated outside of the package').",
     "",
     "Add a row the same session you delete a twin. Never add an allowlist entry to",
-    "silence a NEW twin \u2014 an allowlist entry is only for a definition that is",
+    "silence a NEW twin — an allowlist entry is only for a definition that is",
     "PROVABLY not the same capability, and it must say why in `reason`.",
     "A WRAPPER is not a twin: a local function that BINDS the package function's options (unit, style, fallback) and delegates in a line or two is the sanctioned adapter, and needs no entry. A re-implemented BODY is a twin, always.",
     "",
-    "Register: common-docs /systems/architecture/frontend/projects/npm-package-extraction/DUPLICATION-CENSUS.md (common-docs).",
+    "Register: common-docs /projects/npm-package-extraction/DUPLICATION-CENSUS.md (common-docs).",
     "A SHAPE rule (`shapeWhy` + `shapeAllow` + `shapeCensus` on a row) catches the same capability under an UNREGISTERED name, or with no name at all. `shapeAllow` = provably NOT this capability, silent. `shapeCensus` = pre-existing bodies that ARE it and are not collapsed yet: loud every run, shrink-only, and a stale entry fails the guard."
   ],
-  "$catalogFloor": 216,
   "twins": [
     {
-      "name": "isUuidShape",
-      "package": "@ai-matrx/kit/uuid",
-      "why": "The LAX UUID-shape predicate ('id or slug?'). It moved out of @ai-matrx/associations/core into kit on 2026-09-07 (associations 0.8.0, C28) so a Next.js route handler could reach it without the association store. Four host copies were deleted 2026-09-07; two host re-export doors (features/scopes/{service/associationGuards,utils/slugify}) alias it as `isUuid` for ~20 historical callers.",
-      "shapeRule": "uuid",
-      "shapeWhy": "An anchored regex that validates a WHOLE string as one UUID is this capability whatever it is called, or with no name at all. The name lane read GREEN on isUuidShape and isRfc4122Uuid while 2026-09-30's census found 109 non-test matrx-frontend files carrying their own `/^[0-9a-f]{8}-\u2026$/i` under UUID, UUID_RE, UUID_TEXT, RECORD_ID, ENTITY_REF_ID, uuidRegex, or inline in `.test(`. Pattern and its proof: scripts/uuid-shape.mjs. It reads the pattern's STRUCTURE (every spelling of the hex class, `{8}` or repeated classes, `(?:\u2026{4}-){3}`, a wrapping group, regex literals and `new RegExp` strings) and names the CONTRACT in every finding: any-version case-insensitive = isUuidShape, version [1-5] + variant [89ab] = isRfc4122Uuid (one lane, both rows \u2014 strict stays strict), anything else = no kit export yet, which is a kit option and a census entry with that contract as its blocker, never a local copy. An extractor (no ^\u2026$ anchors, a g/m flag), a composite key or route anchored around a UUID, a SQL pattern in a SQL string and a test fixture can never match. `shapeCensus` below is debt, reported every run and ratcheted shrink-only.",
-      "allow": []
-    },
-    {
-      "name": "uniqueChannelTopic",
-      "package": "@ai-matrx/data",
-      "why": "Realtime channel topic minter. The host copy's module-level counter could hand out the same 'unique' topic twice across dual ESM/CJS graphs (data 0.6.3).",
-      "allow": []
-    },
-    {
-      "name": "isOwnEcho",
-      "package": "@ai-matrx/data",
-      "why": "Echo suppression. The notes middleware's ~60-line isOwnEcho (monotonic updated_at + equal-timestamp content match + same-actor-while-saving) was deleted in the 2026-09-07 adoption; manager.ledger.classify covers every leg. NOTE: features/files/redux/request-ledger.ts is a DIFFERENT mechanism (a server-stamped metadata.request_id under a documented wire contract) and is allowed.",
-      "allow": []
-    },
-    {
-      "name": "scheduleReconnect",
-      "package": "@ai-matrx/data",
-      "why": "Reconnect backoff. Four hand-rolled ladders (notes, marketing crawl activity, vision-interview room, transcript-studio) were deleted in the 2026-09-07 adoption; the package owns jittered backoff with the 30s stability reset.",
-      "allow": []
-    },
-    {
-      "name": "BACKOFF_RESET_AFTER_MS",
-      "package": "@ai-matrx/data",
-      "why": "The stability-reset constant. Resetting the attempt counter on SUBSCRIBED lets a flapping channel cycle at the 1s floor forever, firing a full catch-up each time \u2014 the package encodes the 30s rule once.",
-      "allow": []
-    },
-    {
-      "name": "RECONNECT_ALARM_ATTEMPT",
-      "package": "@ai-matrx/data",
-      "why": "Sustained-outage alarm threshold; the package exports RECONNECT_ALARM_ATTEMPTS and screams through its diagnostics sink. Deleted from the notes middleware 2026-09-07.",
-      "allow": []
-    },
-    {
-      "name": "attachRealtime",
-      "package": "@ai-matrx/data",
-      "why": "Per-hook refcounted channel attach. Four hand-copied maps (useAnnotations, usePages, useFileAnalysis, useExtractionJobs) collapsed into lib/realtime/sharedChannel.ts on 2026-09-07, whose exported door is `openShared` \u2014 the ONE sanctioned home for the app-shaped fan-in the package's room registry deliberately does not cover for pg-changes. This row exists so a fifth per-hook copy cannot come back.",
-      "allow": []
-    },
-    {
-      "name": "toMs",
-      "package": "@ai-matrx/data",
-      "why": "Realtime timestamp normalizer, deleted in the 2026-08-31 realtime adoption.",
-      "allow": []
-    },
-    {
-      "name": "isStaleEcho",
-      "package": "@ai-matrx/data",
-      "why": "Echo suppression. The package owns the shared write ledger; per-hook seenRef copies were deleted in the 2026-08-31 realtime adoption.",
-      "allow": []
-    },
-    {
-      "name": "guardedUpdate",
-      "package": "@ai-matrx/data/db",
-      "why": "utils/supabase/guardedUpdate.ts deleted in the 2026-08-29 data C9 adoption.",
-      "allow": []
-    },
-    {
-      "name": "readAllRows",
-      "package": "@ai-matrx/data/db",
-      "why": "lib/supabase/readAllRows.ts deleted in the 2026-08-29 data C9 adoption.",
-      "allow": []
-    },
-    {
-      "name": "mergeJsonColumn",
-      "package": "@ai-matrx/data/db",
-      "why": "lib/supabase/mergeJsonColumn.ts deleted in the 2026-08-29 data C9 adoption.",
-      "allow": []
-    },
-    {
-      "name": "fileNameFromUrl",
-      "package": "@ai-matrx/files/client",
-      "why": "Canonical file-name recognizer. The UniversalInlineFile copy was deleted 2026-08-31; the research mediaEmbed copy 2026-09-07.",
-      "allow": []
-    },
-    {
-      "name": "createMatrxNdjsonFramer",
-      "package": "@ai-matrx/api/stream",
-      "why": "The last hand-rolled NDJSON parser was routed through the package framer; a raw per-line JSON.parse silently lost chunk text on the compact envelope form.",
-      "allow": []
-    },
-    {
-      "name": "normalizeMatrxError",
-      "package": "@ai-matrx/api",
-      "why": "Agent transport error classification moved into the package in agents 0.6.0 (the worst C22 violation in the fleet).",
-      "allow": []
-    },
-    {
-      "name": "followRuntimeOperationToEnd",
-      "package": "@ai-matrx/api",
-      "why": "Reconnect stall/retry/cursor policy moved into the package in agents 0.6.0.",
-      "allow": []
-    },
-    {
-      "name": "treeContainsComponent",
-      "package": "@ai-matrx/kit/react-tree",
-      "why": "kit 0.5.0 absorbed the one public copy and fixed it (portal children were never scanned).",
-      "allow": []
-    },
-    {
-      "name": "computeTextDiff",
-      "package": "@ai-matrx/diff/text",
-      "why": "16 host diff files deleted in the diff 0.2.0 C9 swap (net -3,109 lines).",
-      "allow": []
-    },
-    {
-      "name": "markdownToPdfBlob",
-      "package": "@ai-matrx/print/markdown",
-      "why": "print 0.3.1 absorbed the three private markdown->print converters (~1,208 host lines deleted).",
-      "allow": []
-    },
-    {
-      "name": "registerSvgIcons",
-      "package": "@ai-matrx/icons",
-      "why": "Icon registry injection point; the host registry was collapsed into the package.",
-      "allow": []
-    },
-    {
-      "name": "isRfc4122Uuid",
-      "package": "@ai-matrx/kit/uuid",
-      "why": "The STRICT RFC-4122 predicate (version 1-5, variant 8/9/a/b) \u2014 the right question for a validation door on a public route, and it REJECTS what isUuidShape accepts (the nil UUID, v6/v7/v8). Eight host copies collapsed 2026-09-07: six invite/notify API doors plus the two voice readiness doors that had been ALLOWLISTED here because the package shipped only the lax predicate. Never swap one predicate for the other to make a test pass.",
-      "allow": []
-    },
-    {
-      "name": "isRfc9562Uuid",
-      "package": "@ai-matrx/kit/uuid",
-      "why": "The STRICT modern UUID predicate: version 1\u20138 + variant 8/9/a/b, the current RFC 9562 set (kit, 2026-09-30). The UUID collapse census found 8 sites (6 matrx-frontend, 2 matrx-extend) hand-writing `[1-8]` regexes because isRfc4122Uuid (1\u20135) rejects v6/v7/v8 and isUuidShape accepts nil and any version. A local body under this name is a re-grown copy.",
-      "allow": []
-    },
-    {
-      "name": "isLowercaseUuidShape",
-      "package": "@ai-matrx/kit/uuid",
-      "why": "UUID shape, LOWER-case only (kit, 2026-09-30): the canonical spelling a wire protocol compares by string equality. matrx-extend's local-browser protocol held three copies of the regex inside zod schemas; both peers (matrx-local, aidream) reject any other spelling. A local body under this name is a re-grown copy.",
-      "allow": []
-    },
-    {
       "name": "formatDurationMs",
-      "package": "@ai-matrx/kit/format",
-      "why": "THE UNIT LAW: the fleet's ~35 duration twins variously took milliseconds, seconds and minutes behind an identical `formatDuration(n)` signature, so kit ships formatDurationMs / formatDurationSeconds / formatDurationMinutes and NO bare `formatDuration`. Two host copies had already re-grown under this exact name (observational-memory format.ts, marketing crawl-session-panels.tsx) and were deleted 2026-09-07. A local `formatDuration` that BINDS unit+style+fallback and delegates is an adapter, not a twin; a local `formatDurationMs` is always a twin.",
-      "shapeWhy": "A millisecond count becoming a unit string is this capability whatever it is called. The name lane read GREEN on all four formatDuration* exports while aidream's dashboard carried SEVEN bodies under the private names fmtMs and fmtMsSummary, each with its own rounding, and 115 more files in this repo turned ms into `2.3s` / `1.5m` / `3m ago` inline. Pattern and its proof: scripts/duration-shape.mjs. Plain time arithmetic can never match \u2014 the rule requires a DIVISION, MODULO or THRESHOLD COMPARISON against a time base PAIRED with a duration unit label, so a timeout budget (30 * 1000), an API seconds field and a rate denominator all stay untouched. `shapeCensus` below is the pre-existing census, not an exemption: it is reported every run and is ratcheted shrink-only \u2014 a stale entry FAILS the guard.",
-      "allow": [],
       "shapeAllow": [
         {
           "file": "src/App.tsx",
@@ -170,7 +25,7 @@
       "shapeCensus": [
         {
           "file": "src/pages/Settings.tsx",
-          "reason": "IS a duration formatter, on a voice @ai-matrx/kit/format does not have. It prints ONE coarsest unit with a BARE SECONDS tier below a minute and NO seconds above it (45s -> 90m -> 5h -> 3d). `compact` always keeps a seconds tier under an hour (\"30m 00s\"), `coarse` never prints seconds at all (\"< 1 min\"), and no option reaches the shape in between. Collapsing it onto either style changes what a live screen reads, so the honest fix is a new kit style \u2014 a decision for the kit package's own program \u2014 not a silent re-voicing by the lane that taught this guard the seconds base. Loud and ratcheted: the moment kit grows that voice and this body goes, the entry FAILS as stale."
+          "reason": "IS a duration formatter, on a voice @ai-matrx/kit/format does not have. It prints ONE coarsest unit with a BARE SECONDS tier below a minute and NO seconds above it (45s -> 90m -> 5h -> 3d). `compact` always keeps a seconds tier under an hour (\"30m 00s\"), `coarse` never prints seconds at all (\"< 1 min\"), and no option reaches the shape in between. Collapsing it onto either style changes what a live screen reads, so the honest fix is a new kit style — a decision for the kit package's own program — not a silent re-voicing by the lane that taught this guard the seconds base. Loud and ratcheted: the moment kit grows that voice and this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/lib/coding-session-ui.ts",
@@ -180,194 +35,76 @@
     },
     {
       "name": "formatUsd",
-      "package": "@ai-matrx/kit/format",
-      "why": "THE honest money formatter (kit 0.12.0, 2026-09-12). `$${(cost ?? 0).toFixed(4)}` rendered \"$0.0000\" for a cost NOBODY MEASURED and a reader walked away believing the run was free; the same `?? 0` then went into a SUM, so an unmeasured cost was invisible inside an analytics total that rode into an agent payload. Unknown is an em-dash, a MEASURED zero is still \"$0.00\". Named Usd not Currency under the UNIT LAW: it prepends a literal `$` with no locale handling, and a EUR amount wearing a `$` is the same class of lie. Census: currency in ~85 files across four clients with zero package coverage before this.",
-      "shapeRule": "money",
-      "shapeWhy": "A number becoming a MONEY string is this capability whatever it is called. The NAME lane read formatUsd as adopted and clean while matrx-frontend's features/admin/spend/format.ts exported `usd` and `usdPrecise` bodies that NINE live Spend Dashboard and Spend Explorer components import, UsageTableClient.tsx exported `fmtCost` with ten call sites, features/hindsight/components/tokens.ts exported a third `fmtCost` IN A FILE THAT ALREADY IMPORTS KIT, and 22 more files built an Intl.NumberFormat with style:\"currency\" by hand. The bodies did not merely duplicate the package, they disagreed with it and with their own comments: `usdPrecise(0.000004)` returned \"$0.0000\" under a doc comment promising sub-cent visibility, and `fmtCost` rendered a $0.004 total_cost as \"$0.00\" in the VIEWER's locale, so a German admin read \"0,00 $\". Pattern and its proof: scripts/money-shape.mjs. A `$` in a regex or a shell string can never match \u2014 money is EXACTLY two dollars (one is the interpolation marker, three is LaTeX display math), a Postgres positional parameter interpolates a loop index and is excluded by name, and `/ 100` as a percentage step is excluded because the cents arm requires the dividend to NAME itself cents or millicents. `shapeCensus` below is the pre-existing census, not an exemption: it is reported every run and is ratcheted shrink-only \u2014 a stale entry FAILS the guard.",
-      "allow": [],
       "shapeCensus": [
         {
           "file": "src/components/coding-sessions/tabs/UsageTab.tsx",
-          "reason": "IS the money capability: a bare `value.toFixed(2)` behind a `$`, so a sub-cent per-call cost rounds away to a confident \"$0.00\" and a cost NOBODY MEASURED reads the same as a measured zero \u2014 exactly what formatUsd's adaptive digits and em-dash exist to stop. Not exempt: the collapse onto @ai-matrx/kit/format is pending and belongs to the desktop usage surface's own pass, because it changes what a live screen reads. Loud and ratcheted \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the money capability: a bare `value.toFixed(2)` behind a `$`, so a sub-cent per-call cost rounds away to a confident \"$0.00\" and a cost NOBODY MEASURED reads the same as a measured zero — exactly what formatUsd's adaptive digits and em-dash exist to stop. Not exempt: the collapse onto @ai-matrx/kit/format is pending and belongs to the desktop usage surface's own pass, because it changes what a live screen reads. Loud and ratcheted — the moment this body goes, the entry FAILS as stale."
         }
       ]
     },
     {
       "name": "formatCount",
-      "package": "@ai-matrx/kit/format",
-      "why": "Rides the formatUsd row's contract: locale-grouped integer, em-dash for unknown, \"0\" for a measured zero. There is deliberately no compact (\"1.2M\") voice yet \u2014 see features/admin/spend/explorer/labels.ts in the formatFileSize shapeAllow list, which is the collapse target waiting on one.",
-      "shapeRule": "count",
-      "shapeWhy": "An integer becoming a grouped or abbreviated display string is this capability whatever it is called. The name lane read GREEN while features/admin/spend/format.ts exported a `count` body on its own `new Intl.NumberFormat(\"en-US\")`, UsageTableClient.tsx kept `const fmtInt = new Intl.NumberFormat()` behind thirteen call sites, and the lint-debt and dead-ends consoles each spelled `report.totals.filesScanned.toLocaleString()` beside the word \"files\". Pattern and its proof: scripts/count-shape.mjs. A DATE rendered with toLocaleString can never match (the receiver test and the date-fields test are each proven failing), a count used only in a comparison renders nothing and is not reported, a currency formatter is the money lane's, and a BYTE abbreviation is byte-size-shape.mjs's \u2014 the suffix vocabulary's word boundary is what keeps \" KB\" and \" MB\" out. The compact voice the fleet's seven abbreviators wanted is `formatCount(n, { style: \"compact\" })` as of kit 0.14.0.",
-      "allow": [],
       "shapeCensus": [
         {
           "file": "src/components/coding-sessions/SessionArtifactsDialog.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/components/coding-sessions/tabs/SettingsTab.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/components/coding-sessions/tabs/UsageTab.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/components/media-gen/core/PromptMatrix/BatchConfirmDialog.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/components/media-gen/core/PromptMatrix/BatchPreviewDialog.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/components/media-gen/core/PromptMatrix/PromptMatrixPanel.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/lib/coding-sessions/index-state.ts",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/lib/llm/api.ts",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/lib/variation-batches/expand.ts",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/pages/Activity.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/pages/CodingSessions.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/pages/LocalModels.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/pages/Settings.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         },
         {
           "file": "src/pages/TextToSpeech.tsx",
-          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink \u2014 the moment this body goes, the entry FAILS as stale."
+          "reason": "IS the count capability: an integer turned into a grouped display string with `toLocaleString()` or a hand-built `new Intl.NumberFormat()`, rendered in the VIEWER's locale beside a noun. The lane was taught by the matrx-frontend census; these are matrx-local's own pre-existing bodies and the collapse onto @ai-matrx/kit/format's formatCount has not run in this repo yet. Not exempt, and not an allow: it is reported every run and may only shrink — the moment this body goes, the entry FAILS as stale."
         }
       ]
     },
     {
-      "name": "formatPercentFromFraction",
-      "package": "@ai-matrx/kit/format",
-      "why": "The percentage half of the honest-number contract (~149 files, zero package coverage before kit 0.12.0). The long name is the point: half the fleet's twins took a 0..1 fraction and half took a 0..100 percentage, a 100x error that renders plausibly, so the unit is in the name. Does NOT clamp \u2014 over 100% is usually a real signal.",
-      "allow": []
-    },
-    {
-      "name": "safeRatio",
-      "package": "@ai-matrx/kit/format",
-      "why": "The indeterminate-division guard behind formatPercentFromFraction. `0 / 0` is not zero, it is unknown, and this returns null for it rather than letting NaN reach the screen as \"NaN% used\".",
-      "allow": []
-    },
-    {
-      "name": "sumKnown",
-      "package": "@ai-matrx/kit/format",
-      "why": "THE function that closes the lying-screen class. `?? 0` was never typed in front of a formatter \u2014 it was typed in front of `+`, because a nullable number must become a number before it can be added. This returns { total, known, unknown } so a caller cannot present a total as complete without ignoring a field it was handed, and it is the only thing that separates \"all zero\" from \"nothing measured\".",
-      "allow": []
-    },
-    {
-      "name": "isKnownNumber",
-      "package": "@ai-matrx/kit/format",
-      "why": "The predicate that makes `?? 0` unnecessary: true only for a real, usable measurement, so a measured 0 passes and null/undefined/NaN/Infinity do not. Rides the formatUsd row.",
-      "allow": []
-    },
-    {
-      "name": "formatDurationSeconds",
-      "package": "@ai-matrx/kit/format",
-      "why": "Rides formatDurationMs. See that row.",
-      "allow": []
-    },
-    {
-      "name": "formatDurationMinutes",
-      "package": "@ai-matrx/kit/format",
-      "why": "Rides formatDurationMs. See that row.",
-      "allow": []
-    },
-    {
-      "name": "durationMsBetween",
-      "package": "@ai-matrx/kit/format",
-      "why": "The 'start, maybe-end, else now' elapsed-ms pattern six surfaces had each rebuilt (marketing MarketingUi, websites/crawler in aidream's dashboard, ...). Collapsed 2026-09-07.",
-      "allow": []
-    },
-    {
-      "name": "formatRelativeTime",
-      "package": "@ai-matrx/kit/format",
-      "why": "THE relative-timestamp formatter, unified 2026-09-07 from @ai-matrx/associations (the Intl voice) and @ai-matrx/diff (the dense '2m ago' voice) plus twelve matrx-frontend copies. Three styles behind one body: short / long / intl, plus fallback and fallbackToInput.",
-      "shapeRule": "relative-time",
-      "shapeWhy": "An epoch age becoming a relative string is this capability whatever it is called, and it is duplicated in TWO PIECES more often than in one \u2014 which is why the lane has two arms. features/admin/spend/format.ts's `staleness` rendered \"today\" for a FUTURE stamp (a negative delta floors below zero and the `days <= 0` branch says \"today\"), which is exactly the lie kit's short/long voices grew the future tense to stop; HowItsImprovingPanel.tsx's `whenDate` is the same body under another name; DeadEndsConsole.tsx and LintDebtConsole.tsx each split the body between an `ageInDays` helper at the top of the file and a \"scanned today\" / \"3 days ago\" render six hundred lines below; ProviderSyncDashboard.tsx computes `hoursSince` and then renders \"verified today\" for anything under a day, hiding the hours it just measured. Pattern and its proof: scripts/relative-time-shape.mjs. An age used only to pick a BRANCH formats nothing and can never match; a WINDOW between two given stamps is a duration, so only Date.now() and a no-argument new Date() count as the clock; a ticking countdown (\"in 30s\") is formatDurationMs's and the future prefix is deliberately not a voice; and a function that does ANY time-base division is never reported by arm B, so one body can never open in two register rows.",
-      "allow": []
-    },
-    {
-      "name": "parseTimestamp",
-      "package": "@ai-matrx/kit/format",
-      "why": "The Postgres correction: a zone-less `timestamp without time zone` is UTC, not the viewer's local time \u2014 the classic 'times are off by N hours' bug. It lived in @ai-matrx/diff and in matrx-frontend's utils/datetime.ts as byte-level twins until 2026-09-07.",
-      "allow": []
-    },
-    {
-      "name": "formatAbsoluteDate",
-      "package": "@ai-matrx/kit/format",
-      "why": "Rides parseTimestamp. Collapsed 2026-09-07.",
-      "allow": []
-    },
-    {
-      "name": "formatFileSize",
-      "package": "@ai-matrx/kit/format",
-      "why": "THE byte-size formatter. It was hiding inside @ai-matrx/media's UploadProgressList React component, so six matrx-frontend twins could only reach it by depending on the media React bundle to print a byte count. Moved to kit 2026-09-07 with the display decisions written down (binary units, short labels, one decimal below ten in a unit, whole bytes below 1 KB, em-dash for unknown/negative \u2014 NEVER a confident '0 B'). 2026-09-11: the name lane read GREEN while 134 byte-size bodies lived in 67 files under OTHER names \u2014 this row now also carries the SHAPE rule below, which is what actually closed the class.",
-      "shapeRule": "byte-size",
-      "shapeWhy": "A byte count becoming a unit string is this capability whatever it is called. The 2026-09-07 census predicted this gap ('the census method needs a shape pass') and the 2026-09-11 re-verification proved it: formatBytes, fmtBytes, humanSize, bytesHuman, formatSize, and ~60 bare inline JSX expressions that are not definitions at all and can never be caught by a name. A second review the same day proved the rule was blind to the DECIMAL (SI) family \u2014 1000 / 1e6 / 1_000_000 \u2014 and to a GB-input body that MULTIPLIES; five live twins were returning zero findings. Both are covered now. Pattern and its proof: scripts/byte-size-shape.mjs. A capacity constant can never match: the division arms require a DIVISION or THRESHOLD COMPARISON against a byte base, and the multiply arm requires BOTH a non-literal operand (so 80 * 1024 * 1024 is out) AND the unit label on the same line outside any comment (so `limitMb * 1024 * 1024; // 25 MB` is out). This repo has ~60 legitimate byte ceilings that must stay untouched.",
-      "allow": []
-    },
-    {
-      "name": "extractErrorMessage",
-      "package": "@ai-matrx/api/net",
-      "why": "THE caught-value-to-string extractor (PostgrestError, axios, and a FastAPI `detail` body \u2014 a string, or an object carrying `message`). Two host bodies were deleted 2026-09-11. utils/errors.ts held a near-byte copy of the package's, which meant the 2026-08-31 FastAPI `detail` fix had to be written TWICE, and it had already fallen behind on the package's nested-error lookup and its `fallback` parameter; it is now a one-line re-export door so this repo's ~100 `@/utils/errors` importers keep their path. features/agent-shortcuts/components/ShortcutForm.tsx held a STALE copy with no `detail` branch at all, so a server refusal that said exactly why was flattened into the caller's generic fallback on that form.",
-      "allow": []
-    },
-    {
-      "name": "getInitials",
-      "package": "@ai-matrx/kit/format",
-      "why": "THE avatar initials formatter, duplicated between @ai-matrx/meet and @ai-matrx/messaging and in six matrx-frontend surfaces. Recorded display decision: a multi-part name takes FIRST + LAST ('Ana Maria Rivera' is AR); the six host copies printed AM.",
-      "allow": []
-    },
-    {
-      "name": "avatarPaletteIndex",
-      "package": "@ai-matrx/kit/format",
-      "why": "The deterministic avatar tint, byte-identical in @ai-matrx/meet and @ai-matrx/messaging. A random color per render is a surprisingly loud bug, so there is exactly one hash.",
-      "allow": []
-    },
-    {
-      "name": "escapeHtml",
-      "package": "@ai-matrx/kit/html-escape",
-      "why": "TEN copies were live across the fleet and THEY DID NOT ESCAPE THE SAME CHARACTERS \u2014 three did & < > only, two added \", four added ' (two as &#39;, two as &#039;), and a tenth wore the name escapeHtmlAttr while escaping only & < \" into an HTML ATTRIBUTE. A string safe through one was an attribute break-out through another. kit ships ONE decided set: & < > \" ' \u2014 all five, always. It is not in @ai-matrx/print because an HTML escaper must not require jspdf + html2canvas.",
-      "allow": []
-    },
-    {
-      "name": "Select",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
-      "name": "SelectTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
       "name": "SelectContent",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
       "allow": [
         {
           "file": "src/components/ui/select.tsx",
@@ -376,632 +113,16 @@
       ]
     },
     {
-      "name": "SelectItem",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
-      "name": "SelectLabel",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
-      "name": "SelectSeparator",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
-      "name": "SelectScrollUpButton",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
-      "name": "SelectScrollDownButton",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
-      "name": "selectTriggerVariants",
-      "package": "@ai-matrx/design-system",
-      "why": "The Radix Select primitive family. matrx-frontend's 218-line fork (components/ui/select.tsx, ~398 import sites) was the ORIGIN of the package body \u2014 a verbatim port with the portal seam inverted \u2014 and was collapsed to a re-export door on 2026-09-07. Every behavior lives in the package: selectTriggerVariants (sm/default/lg), the trigger's hideArrow, SelectItem's `description` second line, the scroll buttons, popper positioning, and the unconditional root (no hydration mount gate).",
-      "allow": []
-    },
-    {
-      "name": "Command",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandDialog",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandInput",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandList",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandEmpty",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandGroup",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandItem",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandSeparator",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CommandShortcut",
-      "package": "@ai-matrx/design-system",
-      "why": "The cmdk-backed Command palette family. matrx-frontend's fork (components/ui/command.tsx) was collapsed to a re-export door on 2026-09-07; the package body is a superset \u2014 same filtering (cmdk's own filter/shouldFilter/keywords pass through) plus a mobile bottom-sheet CommandDialog, the modal context, and a container escape hatch.",
-      "allow": []
-    },
-    {
-      "name": "CreatablePicker",
-      "package": "@ai-matrx/design-system",
-      "why": "P23's every-picker-takes-new-input control. The package copy says it was 'promoted' from components/ui/creatable-picker.tsx, but the origin was never deleted \u2014 two bodies with the same name and the same CreatableOption interface sat side by side until 2026-09-07, when the host file became a re-export door. The locked-vocabulary door, the manage door, the createExtra slot and footerActions all live in the package.",
-      "allow": []
-    },
-    {
-      "name": "Button",
-      "package": "@ai-matrx/design-system",
-      "why": "The one Button. components/ui/ButtonMine.tsx was a 127-line CVA reimplementation with its own hardcoded blue/gray palette and extra sizes; its 17 call sites moved to the package Button on 2026-09-07 after design-system 0.6.0 took the missing sizes (xs/md/xl/2xl/3xl/roundIcon) and variants (primary/success) in. components/ui/button.tsx is a re-export door, not a definition, so it does not match this row.",
-      "allow": []
-    },
-    {
-      "name": "buttonVariants",
-      "package": "@ai-matrx/design-system",
-      "why": "The button's CVA recipe \u2014 the actual duplicated LOGIC behind the ButtonMine fork (deleted 2026-09-07). A re-grown `const buttonVariants = cva(...)` in this repo is a second button scale and a second palette; add the rung to the package instead.",
-      "allow": []
-    },
-    {
-      "name": "Tooltip",
-      "package": "@ai-matrx/design-system",
-      "why": "The ONE tooltip in the fleet (design-system 0.7.0). Two implementations existed \u2014 this repo's components/ui/tooltip.tsx (182 import sites) and @ai-matrx/tap-target's inlined port of it \u2014 so tap-target 0.2.0 deleted its copy and this repo's file became a re-export. A third copy is the failure this register exists to catch.",
-      "allow": []
-    },
-    {
-      "name": "TooltipTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "The ONE tooltip in the fleet (design-system 0.7.0). Two implementations existed \u2014 this repo's components/ui/tooltip.tsx (182 import sites) and @ai-matrx/tap-target's inlined port of it \u2014 so tap-target 0.2.0 deleted its copy and this repo's file became a re-export. A third copy is the failure this register exists to catch.",
-      "allow": []
-    },
-    {
-      "name": "TooltipContent",
-      "package": "@ai-matrx/design-system",
-      "why": "The ONE tooltip in the fleet (design-system 0.7.0). Two implementations existed \u2014 this repo's components/ui/tooltip.tsx (182 import sites) and @ai-matrx/tap-target's inlined port of it \u2014 so tap-target 0.2.0 deleted its copy and this repo's file became a re-export. A third copy is the failure this register exists to catch.",
-      "allow": []
-    },
-    {
-      "name": "TooltipProvider",
-      "package": "@ai-matrx/design-system",
-      "why": "The ONE tooltip in the fleet (design-system 0.7.0). Two implementations existed \u2014 this repo's components/ui/tooltip.tsx (182 import sites) and @ai-matrx/tap-target's inlined port of it \u2014 so tap-target 0.2.0 deleted its copy and this repo's file became a re-export. A third copy is the failure this register exists to catch.",
-      "allow": []
-    },
-    {
-      "name": "Drawer",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerContent",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerContentPrimitive",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerOverlay",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerHeader",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerBody",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerFooter",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerTitle",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "DrawerDescription",
-      "package": "@ai-matrx/design-system",
-      "why": "The vaul drawer family (design-system 0.7.0), which owns this app's iOS mobile rules: dvh not vh, pb-safe/pt-safe, a 44px grab-handle target, and DrawerBody as the flex-1 min-h-0 scroll shard. Re-deriving those per surface is exactly how they drifted.",
-      "allow": []
-    },
-    {
-      "name": "RadixDialogModalProvider",
-      "package": "@ai-matrx/design-system",
-      "why": "THE QUIET TWIN. A duplicated React CONTEXT never fails loudly \u2014 useContext matches by object identity, so a host provider and a package consumer silently miss each other. Owned by design-system since 0.5.0; the last host copy died with growth wave 2.",
-      "allow": []
-    },
-    {
-      "name": "useRadixDialogModal",
-      "package": "@ai-matrx/design-system",
-      "why": "THE QUIET TWIN. A duplicated React CONTEXT never fails loudly \u2014 useContext matches by object identity, so a host provider and a package consumer silently miss each other. Owned by design-system since 0.5.0; the last host copy died with growth wave 2.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialog",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogContent",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogContentPrimitive",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogOverlay",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogHeader",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogFooter",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogTitle",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogDescription",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogAction",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogCancel",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "AlertDialogPortal",
-      "package": "@ai-matrx/design-system",
-      "why": "The confirm/destroy surface (design-system 0.7.0). The package version is clamped to 85dvh with a sticky footer \u2014 the host fork could push Cancel/Continue below the fold on a short viewport, and Radix does not dismiss an ALERT dialog on backdrop click, so that was a dead end.",
-      "allow": []
-    },
-    {
-      "name": "Alert",
-      "package": "@ai-matrx/design-system",
-      "why": "The inline status banner (design-system 0.7.0), now carrying the full token-driven vocabulary: default | destructive | warning | success | info. A hand-rolled amber/emerald status div is the twin this replaces.",
-      "allow": []
-    },
-    {
-      "name": "AlertTitle",
-      "package": "@ai-matrx/design-system",
-      "why": "The inline status banner (design-system 0.7.0), now carrying the full token-driven vocabulary: default | destructive | warning | success | info. A hand-rolled amber/emerald status div is the twin this replaces.",
-      "allow": []
-    },
-    {
-      "name": "AlertDescription",
-      "package": "@ai-matrx/design-system",
-      "why": "The inline status banner (design-system 0.7.0), now carrying the full token-driven vocabulary: default | destructive | warning | success | info. A hand-rolled amber/emerald status div is the twin this replaces.",
-      "allow": []
-    },
-    {
-      "name": "alertVariants",
-      "package": "@ai-matrx/design-system",
-      "why": "The inline status banner (design-system 0.7.0), now carrying the full token-driven vocabulary: default | destructive | warning | success | info. A hand-rolled amber/emerald status div is the twin this replaces.",
-      "allow": []
-    },
-    {
-      "name": "Slider",
-      "package": "@ai-matrx/design-system",
-      "why": "The range control (design-system 0.7.0). The package version renders one thumb PER VALUE (the host fork hardcoded a single Thumb and silently dropped a range's upper handle) and carries a 44px touch target.",
-      "allow": []
-    },
-    {
-      "name": "RadioGroup",
-      "package": "@ai-matrx/design-system",
-      "why": "Single-choice selection (design-system 0.7.0); size is declared on the group and inherited by items, plus a 44px touch target.",
-      "allow": []
-    },
-    {
-      "name": "RadioGroupItem",
-      "package": "@ai-matrx/design-system",
-      "why": "Single-choice selection (design-system 0.7.0); size is declared on the group and inherited by items, plus a 44px touch target.",
-      "allow": []
-    },
-    {
-      "name": "HoverCard",
-      "package": "@ai-matrx/design-system",
-      "why": "The rich hover surface (design-system 0.7.0). It PORTALS now (the host fork rendered inline and was clipped inside overflow-hidden ancestors) at z-[10001].",
-      "allow": []
-    },
-    {
-      "name": "HoverCardTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "The rich hover surface (design-system 0.7.0). It PORTALS now (the host fork rendered inline and was clipped inside overflow-hidden ancestors) at z-[10001].",
-      "allow": []
-    },
-    {
-      "name": "HoverCardContent",
-      "package": "@ai-matrx/design-system",
-      "why": "The rich hover surface (design-system 0.7.0). It PORTALS now (the host fork rendered inline and was clipped inside overflow-hidden ancestors) at z-[10001].",
-      "allow": []
-    },
-    {
-      "name": "Toggle",
-      "package": "@ai-matrx/design-system",
-      "why": "The pressed-state control and its group (design-system 0.7.0). They ship as ONE module because ToggleGroupItem reads the group's React CONTEXT \u2014 splitting them across files is how a context twin gets written.",
-      "allow": []
-    },
-    {
-      "name": "ToggleGroup",
-      "package": "@ai-matrx/design-system",
-      "why": "The pressed-state control and its group (design-system 0.7.0). They ship as ONE module because ToggleGroupItem reads the group's React CONTEXT \u2014 splitting them across files is how a context twin gets written.",
-      "allow": []
-    },
-    {
-      "name": "ToggleGroupItem",
-      "package": "@ai-matrx/design-system",
-      "why": "The pressed-state control and its group (design-system 0.7.0). They ship as ONE module because ToggleGroupItem reads the group's React CONTEXT \u2014 splitting them across files is how a context twin gets written.",
-      "allow": []
-    },
-    {
-      "name": "toggleVariants",
-      "package": "@ai-matrx/design-system",
-      "why": "The pressed-state control and its group (design-system 0.7.0). They ship as ONE module because ToggleGroupItem reads the group's React CONTEXT \u2014 splitting them across files is how a context twin gets written.",
-      "allow": []
-    },
-    {
-      "name": "ResizablePanelGroup",
-      "package": "@ai-matrx/design-system",
-      "why": "The react-resizable-panels v4 family (design-system 0.7.0). This repo had TWO forks \u2014 components/ui/resizable.tsx and components/ui/matrx/resizable.tsx \u2014 differing only in handle thickness, which is now the `size` prop. components/ui/matrx/resizable.tsx binds size=\"md\" and is allowlisted for ResizableHandle only.",
-      "allow": []
-    },
-    {
-      "name": "ResizablePanel",
-      "package": "@ai-matrx/design-system",
-      "why": "The react-resizable-panels v4 family (design-system 0.7.0). This repo had TWO forks \u2014 components/ui/resizable.tsx and components/ui/matrx/resizable.tsx \u2014 differing only in handle thickness, which is now the `size` prop. components/ui/matrx/resizable.tsx binds size=\"md\" and is allowlisted for ResizableHandle only.",
-      "allow": []
-    },
-    {
-      "name": "ResizableHandle",
-      "package": "@ai-matrx/design-system",
-      "why": "The react-resizable-panels v4 family (design-system 0.7.0). This repo had TWO forks \u2014 components/ui/resizable.tsx and components/ui/matrx/resizable.tsx \u2014 differing only in handle thickness, which is now the `size` prop. components/ui/matrx/resizable.tsx binds size=\"md\" and is allowlisted for ResizableHandle only.",
-      "allow": []
-    },
-    {
-      "name": "Accordion",
-      "package": "@ai-matrx/design-system",
-      "why": "The Accordion family (design-system 0.8.0, census row 19c). The fork at components/ui/accordion.tsx was the fleet's only real implementation \u2014 workflow-studio's DB-authored scope was standing four bare <div>s in for it. Three fork defects died with it: a chevron-rotation selector that matched any icon passed as a direct trigger child instead of the chevron, a trigger with no focus-visible ring, and an open/close transition built on animate-accordion-down/-up \u2014 host-only Tailwind utilities, now package-owned .matrx-accordion-content CSS. Density is the `size` prop; the host binds nothing because its fork drew the package default (md).",
-      "allow": []
-    },
-    {
-      "name": "AccordionItem",
-      "package": "@ai-matrx/design-system",
-      "why": "The Accordion family (design-system 0.8.0, census row 19c). The fork at components/ui/accordion.tsx was the fleet's only real implementation \u2014 workflow-studio's DB-authored scope was standing four bare <div>s in for it. Three fork defects died with it: a chevron-rotation selector that matched any icon passed as a direct trigger child instead of the chevron, a trigger with no focus-visible ring, and an open/close transition built on animate-accordion-down/-up \u2014 host-only Tailwind utilities, now package-owned .matrx-accordion-content CSS. Density is the `size` prop; the host binds nothing because its fork drew the package default (md).",
-      "allow": []
-    },
-    {
-      "name": "AccordionTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "The Accordion family (design-system 0.8.0, census row 19c). The fork at components/ui/accordion.tsx was the fleet's only real implementation \u2014 workflow-studio's DB-authored scope was standing four bare <div>s in for it. Three fork defects died with it: a chevron-rotation selector that matched any icon passed as a direct trigger child instead of the chevron, a trigger with no focus-visible ring, and an open/close transition built on animate-accordion-down/-up \u2014 host-only Tailwind utilities, now package-owned .matrx-accordion-content CSS. Density is the `size` prop; the host binds nothing because its fork drew the package default (md).",
-      "allow": []
-    },
-    {
-      "name": "AccordionContent",
-      "package": "@ai-matrx/design-system",
-      "why": "The Accordion family (design-system 0.8.0, census row 19c). The fork at components/ui/accordion.tsx was the fleet's only real implementation \u2014 workflow-studio's DB-authored scope was standing four bare <div>s in for it. Three fork defects died with it: a chevron-rotation selector that matched any icon passed as a direct trigger child instead of the chevron, a trigger with no focus-visible ring, and an open/close transition built on animate-accordion-down/-up \u2014 host-only Tailwind utilities, now package-owned .matrx-accordion-content CSS. Density is the `size` prop; the host binds nothing because its fork drew the package default (md).",
-      "allow": []
-    },
-    {
-      "name": "ArchiveFilter",
-      "package": "@ai-matrx/design-system",
-      "why": "THE ARCHIVED-ITEMS LAW's tri-state control (design-system 0.13.0): active | archived | all, default active, one click to reveal. `lib/entity-list`'s Filters & Sort panel rendered its own RadioSelect over a local ARCH_OPTIONS table until 2026-09-10; the panel keeps the URL/preference plumbing and `query.archived` is still a real server-side RPC parameter, but the control and its WORDS are the package's, so the frontend, workflow-studio, the dashboard and the desktop cannot drift apart. `lib/entity-list`'s `ArchivedFilter` type is now an alias of the package's `ArchiveFilterValue`. A local tri-state archive segmented control or option table anywhere in this repo is a twin.",
-      "allow": []
-    },
-    {
-      "name": "ArchivedDisclosure",
-      "package": "@ai-matrx/design-system",
-      "why": "THE ARCHIVED-ITEMS LAW's card-list control (design-system 0.14.0): the one-click \"Archived (N)\" reveal, closed by default, with `countLabel` for a capped/absent count and `keepWhileOpen` for a surface whose open state IS the archive view. Proven in Transcript Studio, lived at components/official/ArchivedDisclosure.tsx, deleted 2026-09-10 when the package took it \u2014 the law says the control is the same primitive everywhere, and a second home for half of it was the defect. Fourteen surfaces (masterwork \u00d74, pdf-extractor \u00d72, pdf scanner, page-extraction, canvas, hr fields, whatsapp-clone, organizations, agent templates, transcript-studio) import it from the package.",
-      "allow": []
-    },
-    {
-      "name": "MatrxDataTable",
-      "package": "@ai-matrx/design-system/data-table",
-      "why": "The canonical data-table body moved to design-system 0.15.1. The host's former full renderer must be deleted during the package cutover; consumers import the public package subpath directly.",
-      "allow": []
-    },
-    {
-      "name": "DataRowInspector",
-      "package": "@ai-matrx/design-system/data-table/data-row-inspector",
-      "why": "The table row inspector is package-owned with the table detail contract.",
-      "allow": []
-    },
-    {
-      "name": "DataRowWindow",
-      "package": "@ai-matrx/design-system/data-table/data-row-window",
-      "why": "The row window is package-owned. The sole permitted host definition is the Next dynamic boundary that delegates directly to the package export.",
-      "allow": []
-    },
-    {
-      "name": "MatrxUuidCell",
-      "package": "@ai-matrx/design-system/data-table/uuid-cell",
-      "why": "The UUID cell's copy and record-door behavior moved with the canonical table package.",
-      "allow": []
-    },
-    {
-      "name": "GenericTablePagination",
-      "package": "@ai-matrx/design-system/data-table/pagination",
-      "why": "Canonical table pagination, including the local-only All loaded sentinel, lives in design-system.",
-      "allow": []
-    },
-    {
-      "name": "useTableUrlState",
-      "package": "@ai-matrx/design-system/data-table/url-state",
-      "why": "The namespaced table URL-state contract moved to the table package.",
-      "allow": []
-    },
-    {
-      "name": "filterAndSortRows",
-      "package": "@ai-matrx/design-system/data-table/filter-engine",
-      "why": "Canonical local table filtering and sorting moved to the table package.",
-      "allow": []
-    },
-    {
-      "name": "completeLayeredFilterRules",
-      "package": "@ai-matrx/design-system/data-table/layered-filters",
-      "why": "The table's complete-rule normalizer moved to the table package.",
-      "allow": []
-    },
-    {
-      "name": "nextQueryState",
-      "package": "@ai-matrx/design-system/data-table/query-control",
-      "why": "Controlled table query-state transitions moved to the table package.",
-      "allow": []
-    },
-    {
-      "name": "_registerHost",
-      "package": "@ai-matrx/kit/opener",
-      "why": "The opener HOST REGISTRY. Four hand-rolled copies existed (kit's confirm plus this repo's sandbox-gate, scope-mismatch and value-prompts dialogs); the three host-side ones kept the registry in a module-level `let host`, which is the dual-loader-graph hazard \u2014 with unsplit dual ESM/CJS bundles each graph instantiates its own module, so host registration silently splits from its callers and the awaiting promise hangs forever with no error anywhere. Deleted here 2026-09-11 in the kit 0.10.0 adoption; `createOpener(slot)` owns the registry, the queue and the globalThis slot.",
-      "allow": []
-    },
-    {
-      "name": "_unregisterHost",
-      "package": "@ai-matrx/kit/opener",
-      "why": "The unregister half of the opener host registry, including the rule that only the CURRENT host may unregister (a superseded host's late unmount must not tear down the live one \u2014 the React double-mount / provider-swap case). Deleted here 2026-09-11 alongside _registerHost.",
-      "allow": []
-    },
-    {
-      "name": "useOpenerHost",
-      "package": "@ai-matrx/kit/opener-react",
-      "why": "The MOUNT-SIDE machinery of an imperative dialog host: registration, the ref-backed request queue, the tick-driven drain effect and the settle-once callback. Every dialog host in this repo was re-writing the same twenty lines, each with its own chance at the stale-`active`-closure bug that drops the second queued request forever. A host component that declares its own queueRef/tick/drain effect is this twin re-grown.",
-      "allow": []
-    },
-    {
-      "name": "createTaskChannelTopic",
-      "package": "@ai-matrx/data",
-      "why": "A `uniqueChannelTopic` twin under a local name: it appended a crypto.randomUUID() suffix to a per-conversation topic so a React 19 remount could not be handed the previous mount's still-joined channel. The package mints the unique INSTANCE topic for every Postgres Changes channel itself (and deliberately does NOT for broadcast/presence, where the topic IS the room \u2014 a hand-rolled suffix there splits the room). Deleted from src/state/lists.ts in the 2026-09-07 realtime adoption.",
-      "allow": []
-    },
-    {
-      "name": "subscribeSchedulerBroadcast",
-      "package": "@ai-matrx/data/scheduler",
-      "why": "The scheduler realtime feed (sch_task broadcast fan-out over the realtime manager) is owned by @ai-matrx/data/scheduler since 2026-10-14; the hand-vendored scheduler-client mirrors in matrx-frontend and matrx-extend were deleted. A local body of this name is a re-grown copy \u2014 import it from the package.",
-      "allow": []
-    },
-    {
-      "name": "ConfirmDialog",
-      "package": "@ai-matrx/design-system",
-      "why": "The extension's own `window.confirm` replacement (src/components/ConfirmDialog.tsx), deleted 2026-09-08. It was a genuine twin of the package's ConfirmDialog \u2014 same nine props, same six call shapes \u2014 but with an 80%-of-nothing scrim (`bg-black/40`), hardcoded `red-600` confirm and warning colors instead of tokens, no motion, no viewport clamp, no sticky footer, and sub-44px `py-1.5 text-xs` actions on a touch surface. Collapsing it onto the package also picked up the 0.11.6 sticky-footer fix (feedback bf8fb00b). TWO affordances were dropped rather than moved into the package, deliberately and on the record: the header X (Cancel and Escape are both present, and Radix owns Escape) and a destructive AlertTriangle glyph \u2014 an icon on every confirm in the platform is a taste decision that belongs to Arman, not to this lane. Backdrop-click dismissal is gone BY DESIGN: an AlertDialog does not dismiss on a stray click, which is the safer behaviour on a destructive action.",
-      "allow": []
-    },
-    {
-      "name": "Collapsible",
-      "package": "@ai-matrx/design-system",
-      "why": "Collapsible family. @ai-matrx/design-system 0.9.0 made the open/close transition package-owned .matrx-collapsible-content CSS keyed off --radix-collapsible-content-height; every host that invented its own either animated in exactly one app or interpolated to the ACCORDION variable and never animated at all, with no error. This app defines none \u2014 src/components/media-gen/prompts/CollapsibleOptionalField.tsx is a bespoke labelled optional-field control, a different name and a different capability (C28, 2026-09-07).",
-      "allow": []
-    },
-    {
-      "name": "CollapsibleTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "Collapsible family. @ai-matrx/design-system 0.9.0 made the open/close transition package-owned .matrx-collapsible-content CSS keyed off --radix-collapsible-content-height; every host that invented its own either animated in exactly one app or interpolated to the ACCORDION variable and never animated at all, with no error. This app defines none \u2014 src/components/media-gen/prompts/CollapsibleOptionalField.tsx is a bespoke labelled optional-field control, a different name and a different capability (C28, 2026-09-07).",
-      "allow": []
-    },
-    {
-      "name": "CollapsibleContent",
-      "package": "@ai-matrx/design-system",
-      "why": "Collapsible family. @ai-matrx/design-system 0.9.0 made the open/close transition package-owned .matrx-collapsible-content CSS keyed off --radix-collapsible-content-height; every host that invented its own either animated in exactly one app or interpolated to the ACCORDION variable and never animated at all, with no error. This app defines none \u2014 src/components/media-gen/prompts/CollapsibleOptionalField.tsx is a bespoke labelled optional-field control, a different name and a different capability (C28, 2026-09-07).",
-      "allow": []
-    },
-    {
-      "name": "Avatar",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "AvatarImage",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "AvatarFallback",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "Badge",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "badgeVariants",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
       "name": "Card",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
       "allow": [
         {
           "file": "src/components/ui/card.tsx",
-          "reason": "Not a twin: a forwardRef that BINDS the package Card's `size` to this app's `lg` density and its glass surface to the host's own --glass-* tokens, then delegates. The body is <PackageCard size={size} className={...} {...props} /> \u2014 the sanctioned adapter shape, identical to aidream/apps/dashboard/src/components/ui/card.tsx. It re-implements nothing."
+          "reason": "Not a twin: a forwardRef that BINDS the package Card's `size` to this app's `lg` density and its glass surface to the host's own --glass-* tokens, then delegates. The body is <PackageCard size={size} className={...} {...props} /> — the sanctioned adapter shape, identical to aidream/apps/dashboard/src/components/ui/card.tsx. It re-implements nothing."
         }
       ]
     },
     {
-      "name": "CardHeader",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "CardTitle",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "CardDescription",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "CardContent",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "CardFooter",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "CardAction",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Checkbox",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "Dialog",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "DialogTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "DialogPortal",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "DialogClose",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "DialogOverlay",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
       "name": "DialogContent",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
       "allow": [
         {
           "file": "src/components/ui/dialog.tsx",
@@ -1010,428 +131,52 @@
       ]
     },
     {
-      "name": "DialogHeader",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "DialogFooter",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "DialogTitle",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "DialogDescription",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Input",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Label",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Popover",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "PopoverTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
       "name": "PopoverContent",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
       "allow": [
         {
           "file": "src/components/ui/popover.tsx",
-          "reason": "Not a twin: a forwardRef that BINDS `w-auto min-w-[12rem] p-3` \u2014 this app's popovers size to their content where the package defaults to a fixed w-72 \u2014 and delegates. No positioning, portal or scroll logic is re-implemented."
+          "reason": "Not a twin: a forwardRef that BINDS `w-auto min-w-[12rem] p-3` — this app's popovers size to their content where the package defaults to a fixed w-72 — and delegates. No positioning, portal or scroll logic is re-implemented."
         }
       ]
-    },
-    {
-      "name": "PopoverAnchor",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Progress",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "ScrollArea",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "ScrollBar",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "SelectGroup",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "SelectValue",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Separator",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Switch",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Tabs",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "TabsList",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "TabsTrigger",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "TabsContent",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "Textarea",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. matrx-local carried its own fork of this family in desktop/src/components/ui/ until 2026-09-07, when the client-package catch-up drain found that this repo had NEVER been adopted onto @ai-matrx/design-system \u2014 the census row said 'all four repos' and five consumers exist. All seventeen forks were swapped and deleted that session (design-system 0.10.0). Census row 19.",
-      "allow": []
-    },
-    {
-      "name": "createBrowserClient",
-      "package": "@ai-matrx/data/next",
-      "why": "The BROWSER Supabase client. Hand-rolling it re-grows the whole hazard set @ai-matrx/data/next owns: the auth-cookie options (a client on the default cookie name cannot see the session the other doors wrote), the globalThis-slot singleton (a per-module one splits auth state across ESM and CJS graphs), and static NEXT_PUBLIC_* member access (a dynamic lookup is undefined in every browser bundle). matrx-games' utils/supabase/client.ts body was deleted 2026-09-07 in favour of supabaseNext.browserClient(). Import the name from @supabase/ssr only inside the package.",
-      "allow": []
-    },
-    {
-      "name": "createServerClient",
-      "package": "@ai-matrx/data/next",
-      "why": "The SSR Supabase client and, with it, the cookie getAll/setAll dance that had been copied into three files here (server, middleware, and the AI Matrx OAuth callback route). The package owns serverClient / routeClient / middlewareSession: the swallowed Server-Component cookie write, the legacy storage-key migration, the split-jar heal, the 'nothing may run between construction and getUser()' rule, no-store headers and cookie carry-over onto redirects. Every one of those has logged users out at random at least once. All four matrx-games sites were collapsed 2026-09-07.",
-      "allow": []
-    },
-    {
-      "name": "Table",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
     },
     {
       "name": "TableHeader",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
       "allow": [
         {
           "file": "src/components/downloads/DownloadManagerModal.tsx",
-          "reason": "A DIFFERENT capability: a column-header STRIP for a flexbox list \u2014 a flex <div> of <span> labels driven by a `columns: Array<{label, className}>` array. @ai-matrx/design-system's TableHeader renders a <thead> for a real <table>, and this modal contains no <table> at all, so the package component could not be used here without invalid markup."
+          "reason": "A DIFFERENT capability: a column-header STRIP for a flexbox list — a flex <div> of <span> labels driven by a `columns: Array<{label, className}>` array. @ai-matrx/design-system's TableHeader renders a <thead> for a real <table>, and this modal contains no <table> at all, so the package component could not be used here without invalid markup."
         }
       ]
     },
     {
-      "name": "TableBody",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "TableFooter",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "TableRow",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "TableHead",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "TableCell",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "TableCaption",
-      "package": "@ai-matrx/design-system",
-      "why": "Design-system primitive. Until 2026-09-07 this repo's DB-authored component scope (src/lib/content-ir/db-component/component-scope.tsx) defined a dependency-free `div` stand-in under this name and handed it to agent-authored components \u2014 an Accordion with no trigger, a Collapsible that could not collapse, a Table that widened its panel. Census row 19c. The package ships all of them (design-system 0.5.2/0.7.1, and 0.8.0 for the Accordion family, built for this row).",
-      "allow": []
-    },
-    {
-      "name": "base64ByteLength",
-      "package": "@ai-matrx/kit/base64",
-      "why": "THE decoded byte length of base64 text (kit 0.13.5, 2026-09-12). There is exactly ONE honest way to compute it and five live sites had written it five ways: `b64.length * 3 / 4` OVERSTATES every padded payload by one or two bytes, because four base64 characters carry three bytes and a trailing `=` / `==` is exactly the bytes that were never there. A sixth adversarial review fixed three sites by hand; a seventh found a FOURTH still wrong (matrx-extend tools/handlers/read.ts, feeding size_bytes) and two of the repairs living as private copies under this same name in aidream's dashboard and in matrx-local. A capability re-derived from memory at every call site is a package export nobody had written yet. The number it returns is real BYTES, which is what formatFileSize wants \u2014 the input lane exists because a base64 STRING LENGTH reaching that formatter prints a confident, wrong \" KB\". NOTE 2026-09-12: the module landed in this repo for kit 0.13.5 but is NOT in the published 0.13.5 tarball \u2014 that release was cut from a tree that predated it. The two npm consumers (matrx-extend, matrx-local) therefore still carry censused local copies, and they are blocked on a kit release that actually contains the module, not on a version number.",
-      "allow": []
-    },
-    {
-      "name": "computeLineChanges",
-      "package": "@ai-matrx/diff/text",
-      "why": "frontend audit 2026-09-29 diff-001: three hand-rolled line-LCS engines (two unbounded code-editor generateDiff.ts copies and the notes conflict analyzer's body) were deleted 2026-09-30 when @ai-matrx/diff 0.3.10 grew computeLineChanges / analyzeTextChange; features/notes/utils/diffAnalysis.ts is now a wrapper that binds the notes 250,000-cell cap and writes the summary sentence.",
-      "allow": []
-    },
-    {
-      "name": "analyzeTextChange",
-      "package": "@ai-matrx/diff/text",
-      "why": "frontend audit 2026-09-29 diff-001: three hand-rolled line-LCS engines (two unbounded code-editor generateDiff.ts copies and the notes conflict analyzer's body) were deleted 2026-09-30 when @ai-matrx/diff 0.3.10 grew computeLineChanges / analyzeTextChange; features/notes/utils/diffAnalysis.ts is now a wrapper that binds the notes 250,000-cell cap and writes the summary sentence.",
-      "allow": []
-    },
-    {
-      "name": "diffRecordFields",
-      "package": "@ai-matrx/diff/structural",
-      "why": "frontend audit 2026-09-29 review-diff-001: the table row-history viewer's local top-level field comparator (VersionHistoryViewer computeDiff + shallowEqual) was deleted 2026-09-30 when @ai-matrx/diff 0.3.10 grew diffRecordFields with its exact semantics.",
-      "allow": []
-    },
-    {
-      "name": "useDetailCore",
-      "package": "@ai-matrx/detail/react",
-      "why": "frontend audit 2026-09-29 detail-001: lib/detail/** was a maintained 15-module MIRROR of @ai-matrx/detail held even by a byte-parity test; the mirror and the parity mechanism were deleted 2026-09-30 when the frontend adopted the package (0.1.3). A local body of the Detail primitive is a re-grown mirror.",
-      "allow": []
-    },
-    {
-      "name": "useOpenDetail",
-      "package": "@ai-matrx/detail/react",
-      "why": "frontend audit 2026-09-29 detail-001: lib/detail/** was a maintained 15-module MIRROR of @ai-matrx/detail held even by a byte-parity test; the mirror and the parity mechanism were deleted 2026-09-30 when the frontend adopted the package (0.1.3). A local body of the Detail primitive is a re-grown mirror.",
-      "allow": []
-    },
-    {
-      "name": "trimListContext",
-      "package": "@ai-matrx/detail",
-      "why": "frontend audit 2026-09-29 detail-001: lib/detail/** was a maintained 15-module MIRROR of @ai-matrx/detail held even by a byte-parity test; the mirror and the parity mechanism were deleted 2026-09-30 when the frontend adopted the package (0.1.3). A local body of the Detail primitive is a re-grown mirror.",
-      "allow": []
-    },
-    {
-      "name": "finalPanelUrlLength",
-      "package": "@ai-matrx/detail",
-      "why": "frontend audit 2026-09-29 detail-001: lib/detail/** was a maintained 15-module MIRROR of @ai-matrx/detail held even by a byte-parity test; the mirror and the parity mechanism were deleted 2026-09-30 when the frontend adopted the package (0.1.3). A local body of the Detail primitive is a re-grown mirror.",
-      "allow": []
-    },
-    {
-      "name": "fieldsFromRow",
-      "package": "@ai-matrx/detail",
-      "why": "frontend audit 2026-09-29 detail-001: lib/detail/** was a maintained 15-module MIRROR of @ai-matrx/detail held even by a byte-parity test; the mirror and the parity mechanism were deleted 2026-09-30 when the frontend adopted the package (0.1.3). A local body of the Detail primitive is a re-grown mirror.",
-      "allow": []
-    },
-    {
-      "name": "LucideIcon",
-      "package": "@ai-matrx/design-system/icons",
-      "why": "The lucide glyph wrapper (an inline <svg> that carries the `lucide lucide-<name>` class the optical glyph trim reads). Every glyph is now drawn once, in @ai-matrx/design-system/icons (lucideProps + one function per glyph); the packages that held their own copies (media, diff, meet, capture, associations, detail, canvas, coding-sessions, content-ir-core, agents, summon, office, vault, messaging, records-ui, design-system's table/peek/contact files) are aliases of it.",
-      "allow": []
-    },
-    {
-      "name": "createOpener",
-      "package": "@ai-matrx/summon/opener",
-      "why": "summon's one opener (open action, useOpen, Controller, useIsOpen, useClose, close): every overlay opener is built on it (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/opener.",
-      "allow": []
-    },
-    {
-      "name": "mintInstanceId",
-      "package": "@ai-matrx/summon/boot",
-      "why": "summon's one overlay instance-id mint (`<overlayId>-<time>-<rand>`) (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/boot (React-free: ./boot-kit).",
-      "allow": []
-    },
-    {
-      "name": "DEFAULT_INSTANCE_ID",
-      "package": "@ai-matrx/summon/boot",
-      "why": "summon's one default overlay instance id (core/instance.ts) (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/boot.",
-      "allow": []
-    },
-    {
-      "name": "readPanelsParam",
-      "package": "@ai-matrx/summon/url",
-      "why": "summon's one `?panels=` reader (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/url.",
-      "allow": []
-    },
-    {
-      "name": "requestOverlay",
-      "package": "@ai-matrx/summon/request",
-      "why": "summon's one awaitable overlay request (open, answer, cancel on close, dedupe) (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/request.",
-      "allow": []
-    },
-    {
-      "name": "useOverlayRequest",
-      "package": "@ai-matrx/summon/react",
-      "why": "summon's one render-side half of an awaitable overlay request (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/react.",
-      "allow": []
-    },
-    {
-      "name": "selectOverlay",
-      "package": "@ai-matrx/summon/boot-kit",
-      "why": "summon's one overlay instance read (closed before the runtime) (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/boot-kit.",
-      "allow": []
-    },
-    {
-      "name": "isOverlayOpen",
-      "package": "@ai-matrx/summon/boot",
-      "why": "summon's one 'is this overlay instance open' read (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/boot.",
-      "allow": []
-    },
-    {
-      "name": "selectOpenInstances",
-      "package": "@ai-matrx/summon/open",
-      "why": "summon's one open-instances read (stable array while unchanged) (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/open.",
-      "allow": []
-    },
-    {
-      "name": "openRegisteredOverlay",
-      "package": "@ai-matrx/summon/url",
-      "why": "summon's one open-by-registry-id door (definition defaults merged) (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/url.",
-      "allow": []
-    },
-    {
-      "name": "lazyOpener",
-      "package": "@ai-matrx/summon/boot-kit",
-      "why": "summon's one load-on-first-call opener wrapper (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/boot-kit.",
-      "allow": []
-    },
-    {
-      "name": "defineOverlay",
-      "package": "@ai-matrx/summon/define",
-      "why": "summon's one overlay definition (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/define.",
-      "allow": []
-    },
-    {
-      "name": "createBootGate",
-      "package": "@ai-matrx/summon/boot",
-      "why": "summon's one first-load gate (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon/boot.",
-      "allow": []
-    },
-    {
-      "name": "instanceKey",
-      "package": "@ai-matrx/summon",
-      "why": "summon's one `overlayId:instanceId` key (dup census 2, X6 2026-10-22: the name lane registered no summon export, so a re-grown same-name copy was invisible). Import it from @ai-matrx/summon.",
-      "allow": []
-    },
-    {
       "name": "StatusBadge",
-      "package": "@ai-matrx/design-system/controls",
-      "why": "The one status capsule (tone names over role tokens, icon aria-hidden, title as meaning). Moved from matrx-frontend components/official/status-badge on 2026-10-22 (wave 2). Import it from @ai-matrx/design-system/controls.",
-      "allow": [],
       "census": [
-        { "file": "src/components/PermissionsModal.tsx", "reason": "IS the status capsule (a status value mapped to a label, tone and icon, drawn as a pill) and is not collapsed: the body hand-styles a shadcn Badge with raw green/red/amber classes; the collapse is a status-to-{label, tone, icon} map onto StatusBadge from @ai-matrx/design-system/controls, which moves the pill's colors onto role tokens, so it needs a visual pass in the running Tauri desktop app (not available to the unattended watch run). Census 2026-11-03." },
-        { "file": "src/pages/Devices.tsx", "reason": "IS the status capsule (a status value mapped to a label, tone and icon, drawn as a pill) and is not collapsed: the body hand-styles a shadcn Badge with raw green/red/amber classes; the collapse is a status-to-{label, tone, icon} map onto StatusBadge from @ai-matrx/design-system/controls, which moves the pill's colors onto role tokens, so it needs a visual pass in the running Tauri desktop app (not available to the unattended watch run). Census 2026-11-03." },
-        { "file": "src/pages/TextToSpeech.tsx", "reason": "IS the status capsule (a status value mapped to a label, tone and icon, drawn as a pill) and is not collapsed: the body hand-styles a shadcn Badge with raw green/red/amber classes; the collapse is a status-to-{label, tone, icon} map onto StatusBadge from @ai-matrx/design-system/controls, which moves the pill's colors onto role tokens, so it needs a visual pass in the running Tauri desktop app (not available to the unattended watch run). Census 2026-11-03." },
-        { "file": "src/components/tools/shared/StatusBadge.tsx", "reason": "IS the status capsule and cannot collapse yet: it has a `running` status (violet) with a PULSING dot that @ai-matrx/design-system/controls' StatusBadge does not offer (tones success/warning/danger/neutral/info, no live-dot option). Blocked on adding a pulse/live-dot option to the package with a test, then collapsing every tool-page importer with a visual pass in the desktop app. Census 2026-11-03." }
+        {
+          "file": "src/components/PermissionsModal.tsx",
+          "reason": "IS the status capsule (a status value mapped to a label, tone and icon, drawn as a pill) and is not collapsed: the body hand-styles a shadcn Badge with raw green/red/amber classes; the collapse is a status-to-{label, tone, icon} map onto StatusBadge from @ai-matrx/design-system/controls, which moves the pill's colors onto role tokens, so it needs a visual pass in the running Tauri desktop app (not available to the unattended watch run). Census 2026-11-03."
+        },
+        {
+          "file": "src/pages/Devices.tsx",
+          "reason": "IS the status capsule (a status value mapped to a label, tone and icon, drawn as a pill) and is not collapsed: the body hand-styles a shadcn Badge with raw green/red/amber classes; the collapse is a status-to-{label, tone, icon} map onto StatusBadge from @ai-matrx/design-system/controls, which moves the pill's colors onto role tokens, so it needs a visual pass in the running Tauri desktop app (not available to the unattended watch run). Census 2026-11-03."
+        },
+        {
+          "file": "src/pages/TextToSpeech.tsx",
+          "reason": "IS the status capsule (a status value mapped to a label, tone and icon, drawn as a pill) and is not collapsed: the body hand-styles a shadcn Badge with raw green/red/amber classes; the collapse is a status-to-{label, tone, icon} map onto StatusBadge from @ai-matrx/design-system/controls, which moves the pill's colors onto role tokens, so it needs a visual pass in the running Tauri desktop app (not available to the unattended watch run). Census 2026-11-03."
+        },
+        {
+          "file": "src/components/tools/shared/StatusBadge.tsx",
+          "reason": "IS the status capsule and cannot collapse yet: it has a `running` status (violet) with a PULSING dot that @ai-matrx/design-system/controls' StatusBadge does not offer (tones success/warning/danger/neutral/info, no live-dot option). Blocked on adding a pulse/live-dot option to the package with a test, then collapsing every tool-page importer with a visual pass in the desktop app. Census 2026-11-03."
+        }
       ]
     },
     {
-      "name": "KpiTile",
-      "package": "@ai-matrx/design-system/controls",
-      "why": "The one KPI number tile (value, label, hint, drill-in link, sparkline; null is a dash). Moved from components/official/kpi on 2026-10-22 (wave 2). Import it from @ai-matrx/design-system/controls.",
-      "allow": []
-    },
-    {
-      "name": "KpiGrid",
-      "package": "@ai-matrx/design-system/controls",
-      "why": "The one KPI tile grid, with KpiTile. Moved from components/official/kpi on 2026-10-22 (wave 2). Import it from @ai-matrx/design-system/controls.",
-      "allow": []
-    },
-    {
-      "name": "TextArrayInput",
-      "package": "@ai-matrx/design-system/controls",
-      "why": "The one chip list input for text arrays (with cleanUrl and the copy-all notice). Moved from components/official/TextArrayInput on 2026-10-22 (wave 2). Import it from @ai-matrx/design-system/controls.",
-      "allow": []
-    },
-    {
-      "name": "HelpIcon",
-      "package": "@ai-matrx/design-system/controls",
-      "why": "The one help icon card (copy, ask Matrx AI). Moved from components/official/HelpIcon on 2026-10-22 (wave 2). Import it from @ai-matrx/design-system/controls.",
-      "allow": []
-    },
-    {
-      "name": "LabeledField",
-      "package": "@ai-matrx/design-system/controls",
-      "why": "The one above-label form wrapper (label, required star, help, empty-looks-empty, error with the host's error actions, counter). Moved from components/official/Field on 2026-10-22 (wave 2). Import it from @ai-matrx/design-system/controls.",
-      "allow": []
-    },
-    {
-      "name": "AccessGate",
-      "package": "@ai-matrx/sharing/access/react",
-      "why": "The one access gate screen family (AccessGate, AccessDenied, RequestAccessPanel, ForbiddenSurfaceView), moved from matrx-frontend features/access-gate on 2026-10-22. Import it from @ai-matrx/sharing/access/react.",
-      "allow": []
-    },
-    {
-      "name": "AccessDenied",
-      "package": "@ai-matrx/sharing/access/react",
-      "why": "The one access-denied screen, part of the access screen family moved from features/access-gate on 2026-10-22. Import it from @ai-matrx/sharing/access/react.",
-      "allow": []
-    },
-    {
-      "name": "RequestAccessPanel",
-      "package": "@ai-matrx/sharing/access/react",
-      "why": "The one request-access panel, part of the access screen family moved from features/access-gate on 2026-10-22. Import it from @ai-matrx/sharing/access/react.",
-      "allow": []
-    },
-    {
-      "name": "ForbiddenSurfaceView",
-      "package": "@ai-matrx/sharing/access/react",
-      "why": "The one forbidden-surface view, part of the access screen family moved from features/access-gate on 2026-10-22. The app keeps only its route seam (features/access-gate/components/ForbiddenSurface.tsx). Import it from @ai-matrx/sharing/access/react.",
-      "allow": []
-    },
-    {
-      "name": "openClipboardFallback",
-      "package": "@ai-matrx/kit/clipboard-fallback-opener",
-      "why": "The one way to open the manual-copy dialog after the clipboard refuses (drawn by design-system's ClipboardFallbackHost). Import it from @ai-matrx/kit/clipboard-fallback-opener.",
-      "allow": []
-    },
-    {
-      "name": "showManualCopy",
-      "package": "@ai-matrx/kit/clipboard-fallback-opener",
-      "why": "The retired per-host manual-copy function (2026-10-22). A refused copy calls openClipboardFallback; a re-grown showManualCopy is a second dialog. Import openClipboardFallback from @ai-matrx/kit/clipboard-fallback-opener.",
-      "allow": []
+      "name": "formatRelativeTime",
+      "shapeCensus": [
+        {
+          "file": "scripts/check-matrx-packages.mjs",
+          "why": "IS formatRelativeTime capability (line ~232: minutes since an npm dist-tag moved, in a CLI log line). Blocker: the whole script checks npm dist-tags, which stopped moving when @ai-matrx/* went private and source-only on 2026-10-31; it should be retired with this repo move onto the workspace, not re-worded line by line. Re-censused 2026-12-06 pm by package-duplicate-watch (a 2026-12-01 run dropped it as stale; the guard finds it again)."
+        }
+      ]
     }
   ]
 }

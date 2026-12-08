@@ -154,4 +154,5 @@ description rewrite. Exempt: typo, path, and pointer fixes.
 - [ ] Discipline skill: rationalization rows and red flags come from observed failures.
 - [ ] §5 run done (or exempt) and `evals.md` updated.
 - [ ] `docs` skill §2 and §8 passed. Canonical SKILL.md? Edit the one under `common-docs/skills/` — never a synced copy — run
-  `sync_skills.py`, commit every touched repo.
+  `sync_skills.py`, commit every touched repo. Inside aidream, `.claude/skills/<name>` is a symlink to
+  the canonical (no copy to commit); a new skill needs one `sync_skills.py` run to create its link.

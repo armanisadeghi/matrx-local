@@ -57,11 +57,10 @@ timestamp: 2026-10-02T00:00:00Z
    touching your lane: keep asking until each is resolved.
 9. **Structure (a preference while we learn):** Domain → Feature → Sub-feature, including Apps and Architecture domains. The database
    tree (`platform.taxonomy_node`) is the main clue, not the final word. Apps and architecture
-   are domains too, and groupings the database can't hold (e.g. Publish: podcasts, CMS,
-   artifacts) still get a place. Only Arman adds, merges, splits, or renames; agents propose in
+   are domains too, and groupings the database can't hold still get a place; the families are in [STRUCTURE.md](/systems/platform/ui-shell/projects/node-icon-system/STRUCTURE.md). Only Arman adds, merges, splits, or renames; agents propose in
    chat.
 10. **Arman reads the chat, not docs.** Anything for him is said in the chat.
-11. **Working documents belong here; clean up as you go.** Agents keep their working notes in their project or node, and while working collapse each finished step to a status line, delete what can be regenerated, and move Arman's words to VISION.md. A daily sweep cleans what is left. Large binaries and source data (books, datasets) go to file storage and are linked ([how](/systems/files/file-service/STATE.md#platform-work-products)). Test and run output (logs, screenshots, JSON results, run folders) never enters the bundle: it goes in `tmp/<task>/` at the repo root, which git ignores, and a result worth keeping is a few lines in the doc. Run output written as markdown is run output too: a lane's report, a walk, a verification pass, a session diary, a per-run ledger entry. A register, handoff or parity list holds only current state, binding rulings and open items, each finished item one status phrase; it is rewritten in place, never appended to. The bundle's `.gitignore` drops every non-markdown file outside its named code folders (Arman, 2026-11-24). Release scripts commit everything; never hold files back.
+11. **Working documents belong here; clean up as you go.** Agents keep their working notes in their project or node, and while working collapse each finished step to a status line, delete what can be regenerated, and move Arman's words to VISION.md. A daily sweep cleans what is left. Large binaries and source data (books, datasets) go to file storage and are linked ([how](/systems/create/drive/file-service/STATE.md#platform-work-products)). Test and run output (logs, screenshots, JSON results, run folders) never enters the bundle: it goes in `tmp/<task>/` at the repo root, which git ignores, and a result worth keeping is a few lines in the doc. Run output written as markdown is run output too: a lane's report, a walk, a verification pass, a session diary, a per-run ledger entry. A register, handoff or parity list holds only current state, binding rulings and open items, each finished item one status phrase; it is rewritten in place, never appended to. The bundle's `.gitignore` drops every non-markdown file outside its named code folders (Arman, 2026-11-24). Release scripts commit everything; never hold files back.
 
 12. **One subject, one home — enforced (law 15).** A subject is a domain-tree node
     (a folder under `systems/`); a policy (`policies/<name>`), an operations folder, a method that
@@ -199,7 +198,8 @@ How to apply [rule 12](/policies/document-types.md):
    skill picks parts with `rules: [server]`. Unnamed blocks always reach every skill.
 3. **Stamp:** `python3 meta/scripts/one_home.py --write`. Never edit a stamp; edit the home.
 4. **Publish:** commit the canonical in `skills/`, run `python3 meta/scripts/sync_skills.py
-   --from-head`, commit each repo's copy paths. Never edit a copy.
+   --from-head`, commit each repo's copy paths. Inside aidream a "copy" is a symlink to the
+   canonical, so there is nothing to commit there; only repos outside aidream get files. Never edit a copy.
 5. **Review the partner** the commit hook names, in the same commit.
 
 A refusal from the hook says what to fix.
@@ -215,7 +215,7 @@ the scorecard (no log file).
   VISION.md, duplicates merge (§3). Keep anything a live lane, an open decision or a running
   script needs; when unsure, keep it and list it in the commit message.
 - [ ] **Large binaries and source data** added that day go to file storage and are linked
-  ([how](/systems/files/file-service/STATE.md#platform-work-products)).
+  ([how](/systems/create/drive/file-service/STATE.md#platform-work-products)).
 - [ ] **Instructions that make agents write logs:** if a skill, brief or plan told an agent to
   keep a log, evidence dump or per-event record, fix the instruction to §4, not just the file.
 - [ ] `okf_lint.py` to zero; `one_home.py` to zero (the notes list skills with no home yet: give

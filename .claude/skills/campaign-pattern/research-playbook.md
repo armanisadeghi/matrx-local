@@ -10,7 +10,7 @@ timestamp: 2026-11-17T00:00:00Z
 
 How to run Phase 3 so it produces the education-grade insights doc PLUS the two capture steps
 that run missed (screenshots, design). Worked example output:
-`common-docs/systems/education/market-research/2026-07-competitive-insights.md`.
+`common-docs/systems/solutions/education/market-research/2026-07-competitive-insights.md`.
 
 ## Step 1 — Pick the right competitors (this decides everything)
 

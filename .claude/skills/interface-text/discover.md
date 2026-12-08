@@ -50,6 +50,7 @@ failure of this phase (round 1, 2026-09-30: 3 of 3 agents did it).
 | `definition-to-tooltip` | A definition some users need, sitting inline | Move to the tooltip slot, one sentence ≤140 chars (give it) |
 | `asymmetric` | One sibling has text the others lack, or lengths differ wildly | Remove the outlier, or give the exact parallel text for every sibling |
 | `primitive` | The component itself lets secondary text grow (no `truncate`/`line-clamp`), or it hand-rolls a copy of a `components/official/*` primitive | Name the primitive to adopt or the one-line clamp to add |
+| `verbose-label` | Conversational or sentence-style text in a label slot (heading, title, label, tab, menu item, button, `label=`/`title=`/placeholder): second person, a question, a trailing period, or more than 4 words (button: 3). Root CLAUDE.md "UI copy" rule | The exact terse replacement: a noun of 1–2 words for labels ("What this agent does" → "Function"), a verb or verb + noun for actions ("Save your changes and continue" → "Save"). The explanation moves to an `InfoHint` tooltip only if it carries information a newcomer needs; otherwise it is deleted |
 | `legit` | Confirm-dialog consequence ≤2 sentences, empty/error state ≤2 sentences, the product's own content (lesson, help article, legal text, AI output, user data), `(public)` marketing | None |
 | `owner` | The unit carries `owner_words` — the text overlaps Arman's own words | None — Review decides; never propose a rewrite |
 | `unsure` | You cannot tell which of the above | None — say what you could not tell |

@@ -16,6 +16,8 @@ timestamp: 2026-09-10T00:00:00Z
 
 # Feature Deep-Dive: Audit, Plan & Build
 
+**Interface work:** any screen or control follows [one UI system](/policies/one-ui-system.md) and takes each component from `apps/shared/design-system/CATALOG.md`.
+
 Part of a coding project? The rules live in [ai-dream-coding-projects](/skills/ai-dream-coding-projects/SKILL.md): a new project starts there, and where this skill disagrees with it, the rulebook wins.
 
 **If the work is a project** (it has a card: `python3 common-docs/meta/scripts/project_board.py --project <name>`), claim it and get its vision check first: [projects §1](/skills/projects/SKILL.md).

@@ -39,6 +39,8 @@ agent, in Claude Code, Codex or a cloud session, gets the same result by followi
       That saves the lane file and pushes it to main. It is the check-in the alarms read, and the
       only thing that counts as one. Read what it prints: "pushed to main" is checked against main
       itself; anything else means nobody can see your work yet, so fix that before the next task.
+      On the shared checkout the push goes through `scripts/push_paths.sh`'s batch queue, so on a busy machine it can
+      wait minutes behind other lanes' pushes: let it run, never hand-edit the lane's front matter instead.
 4. **You may stop only when one of these is true:**
    - no open task is left: check in with `--status done`. With a task open the board ignores `done`;
    - every open task carries `(waits: ...)`: check in with `--status waiting --waiting "<see below>"`.
@@ -53,7 +55,8 @@ agent, in Claude Code, Codex or a cloud session, gets the same result by followi
    link to the exact page. Then keep working the other tasks.
 7. **Something another lane owns:** do not change it. Add one line under "Requests from other lanes"
    in THAT lane's file, signed with your lane's name, and push it. Read your own Requests section at
-   the start of every turn; each request is a task.
+   the start of every turn; each request is a task. Delete it once worked (its result goes under
+   Results, one line), and never answer it with a dated walk log: the latest finding replaces the last.
 8. **A task that turns out bigger than one session:** replace it with the smaller tasks it really
    is, each with its own "Done when", and carry on with the first.
 9. **Commits for the lane's code** carry the line `Lane: <project>/<lane>`. They count as check-ins.

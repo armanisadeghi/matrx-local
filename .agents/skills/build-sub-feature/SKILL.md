@@ -16,6 +16,8 @@ timestamp: 2026-09-10T00:00:00Z
 
 # Build a Sub-Feature
 
+**Interface work:** any screen or control follows [one UI system](/policies/one-ui-system.md) and takes each component from `apps/shared/design-system/CATALOG.md`.
+
 Part of a coding project? The rules live in [ai-dream-coding-projects](/skills/ai-dream-coding-projects/SKILL.md): a new project starts there, and where this skill disagrees with it, the rulebook wins.
 
 You're implementing a new sub-feature — an addition to something that already exists in the platform. The spec comes from the user (interview below); the standards are non-negotiable acceptance criteria. Implement to them, and loop until the result actually satisfies them. You're done when it's real, complete, verified, and at parity or better with the discipline's champion (`common-docs/policies/champions.md`) — not before.

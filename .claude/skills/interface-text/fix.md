@@ -62,6 +62,7 @@ You were given one batch: files, findings, and the exact replacement for each. Y
 | A remedy sentence left directly under an alert heading | Place it after the alert's content, or in the heading's InfoHint |
 | A tooltip prop named `hint` (the detector budgets it as visible secondary text) | Name tooltip props `info` or `tooltip` |
 | A confirm body split across spans, each in budget | The budget is the total of the spans |
+| Shortening a state line cut its subject ("Its records…"), its condition ("if you need one") or where to act ("on this tablet") (2026-12-05) | A short state line still names what it is about, when it applies, and where the person acts |
 | Deleting prose and leaving the newcomer nothing | Before deleting, name what a first-time user loses; that goes into an `InfoHint` on the label (one sentence) or a `FieldHelp` popover (`@ai-matrx/design-system/controls`) for a complex concept. Delete only author-facing text outright (Arman, 2026-10-10: tooltips always) |
 
 ## Recipes

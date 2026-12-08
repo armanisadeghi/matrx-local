@@ -25,6 +25,7 @@ this skill is how every question in it is asked. How every sentence to him is sh
 
 ## 0. Recommend; don't ask
 
+- **A design piece that is better than the system is filed, not asked.** File it in `apps/shared/design-system/standard.json` ([one-ui-system](/policies/one-ui-system.md#something-does-not-follow-the-rules-raise-the-standard)).
 - **A recommendation is never a question.** When he asks you to help figure something out ("which
   platform should we use?"), answer with your recommendation and its reason, written out in the
   message. Never hand him a menu of options, and never put your pick in a question as "option A
@@ -51,6 +52,8 @@ real data, an account only he holds, or his eyes on a real screen.
 0a. **Is it a step the task he gave already needs?** Then it is approved: do it, never ask
    ([rule 3a](/policies/talk-to-arman-like-a-person.md)). Could he plausibly say no? If not, it is not a question.
 0b. **Does any answer change what he will see?** If not, decide and record it.
+0c. **Is it "who pays for this?"** Never ask. The person or organization the work is for pays; the platform only when no one can be named ([spend rules §6](/policies/ai-model-and-spend-rules.md)).
+0d. **Is it an agent for him to create, build, bind or test, or a form asking him for values?** Never hand him that. Create the agent, get it working and prove it yourself (the route: [agents make mandates](/policies/agents-never-author-agents.md)); hand it to him only once it holds real data he can test, as something he can read and use. A form that asks for the agent's own inputs is not that ([his words, 2026-11-28](/policies/VISION.md#talk-to-arman-like-a-person)).
 1. **A fact?** Code, the DB, a doc or the web settles it: look it up (a `quick` lane if tedious).
 2. **Already ruled or delegated?** Grep the SUBJECT nouns across the owning node's
    `DECISIONS.md` and `VISION.md`, the vocabulary lexicon, [conflicts](/operations/conflicts.md),

@@ -47,7 +47,7 @@ inside its home node under `common-docs/systems/` (the [domain tree](/policies/d
 the top `projects/` for a project with no permanent home ([rule 3](/policies/document-types.md)). One per project,
 **rewritten in place** — never appended; git holds history. Raw evidence (his extracted words, long
 lane notes) is a work product, not a doc: store it with
-[platform work products](/systems/files/file-service/STATE.md#platform-work-products), collection
+[platform work products](/systems/create/drive/file-service/STATE.md#platform-work-products), collection
 `handoff-<project-slug>`, and link it. When storage is unreachable from this session, commit it as
 `.md` beside HANDOFF.md with a first line saying it is deleted once absorbed, and say so in the header.
 A session with no common-docs checkout writes `docs/handoff/<project-slug>/HANDOFF.md` in its repo.

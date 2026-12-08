@@ -92,9 +92,10 @@ A RED proof that edits the real guard on disk is one interruption away from ship
 a shared checkout a peer sweeper commits whatever is on disk the moment a lane dies (it happened —
 a frame guard reached `main` deleted; DD-158). So: prove RED by injecting the weakening **in memory**
 (patch/mock inside the test), or in a **scratch copy of only the files involved**:
-`scripts/scratch_tree.sh [--link-venv | --link-node-modules] <name> <paths>` (aidream; TypeScript: name the
-app folder plus `apps/package.json apps/pnpm-workspace.yaml`, then `pnpm exec vitest` runs on the linked
-install), deleted when the proof is done. Never a
+`scripts/scratch_tree.sh [--link-venv | --link-node-modules] <name> <paths>` (aidream; made under
+`~/code/temp`; TypeScript: name the files and test, and `--link-node-modules` also exports `apps/shared`
+and the app they sit in, so jest or vitest runs the copy's code on the checkout's installed deps),
+deleted when the proof is done. Never a
 whole-repo export, a full `apps/` copy or a fresh install per attempt (each was 2-7 GB; 1.15 TB piled up by
 2026-11-13), never a worktree. If the real file must be touched, weaken and restore in the SAME tool call,
 then verify the restore.
@@ -193,6 +194,24 @@ behavior or delete it. Census tests carry a self-test.
 - One behavior per test — a name that needs "and" gets split. The name states the forcing function:
   `test_<must_be_true>_when_<condition>` / `it("refuses X when Y")`; never `test_it_works` /
   `test_happy_path`.
+
+## 8a. Fewer, faster, louder (Arman, 2026-12-07)
+
+His words: [real-tests VISION § Cut the automated tests](/operations/real-tests/VISION.md). The test
+suite was cut from ~42,000 files because most were duplicates, ran nowhere, or cried wolf.
+- **Before writing a test, find the one that already guards this behavior** (grep the module and the
+  behavior's words in the tests beside it). Extend that test's table of inputs; never add a second file
+  for the same behavior.
+- **One file per item is banned.** A new tile, kind, route or tool joins the table of the one test that
+  covers its registry; it never brings its own copy of a harness.
+- **Drive the chain, not the piece.** One test that runs real store → reducer → selector → component, or
+  parser → transform → writer, through a table of inputs proves in milliseconds what ten unit files
+  proved. It still guards ONE outcome; the table is how it stays honest (§3).
+- **The header names the break.** First line of every new test file: the production change that turns
+  it red. A test whose red would be ignored (crying wolf, flaky, stale) is deleted or fixed the day it
+  goes red, never skipped.
+- **Not tests:** copy, docs, file existence, import lists, source greps and markup snapshots. A rule that
+  matters becomes one repo check script with `--self-test` (§7), not a test file.
 
 ## Reject on sight — the four failure modes and their cousins
 

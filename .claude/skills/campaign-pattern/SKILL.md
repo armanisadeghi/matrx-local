@@ -17,7 +17,7 @@ Part of a coding project? The rules live in [ai-dream-coding-projects](/skills/a
 **What this reproduces:** the HR-domain build — one vision message became a verified, deployed
 production module in five days with near-zero owner involvement, surviving compactions,
 disconnects, and usage-limit kills without losing a step. Worked example:
-[`systems/human-resources/projects/hr-domain/PLAN.md`](/systems/human-resources/projects/hr-domain/PLAN.md) (its `COORDINATOR.md`, `EXECUTION.md`, `REGISTER.md`
+[`systems/business/hr/projects/hr-domain/PLAN.md`](/systems/business/hr/projects/hr-domain/PLAN.md) (its `COORDINATOR.md`, `EXECUTION.md`, `REGISTER.md`
 templates are in git history under `projects/hr-domain/`, removed 2026-10-03). This doc is the recipe: **the owner's five launch moves** (Part 1), **the
 coordinator's operating system** (Part 2), **the lifecycle with gates** (Part 3), and **the launch
 protocol** (Part 4). Method skills carry the mechanics — this doc never restates them.
@@ -61,7 +61,7 @@ trusted, and every "done" got attacked before it was believed. Adversarialism wa
 order, so no agent ever treated it as optional. (Mechanics: `plan-attack`.) Plan attackers run on Opus 5.5 (design judgment); verifiers of built work run on Sonnet unless the change is large or high-risk.
 
 ### 4. Rule the done-means-done law (the single most load-bearing message)
-His launch order, in his words in [human-resources VISION.md](/systems/human-resources/VISION.md): no fake tests on agent-made data; every check is independent of the builder, compares the guidance and vision to the production system, in the real interface, with actual data; done means truly done.
+His launch order, in his words in [human-resources VISION.md](/systems/business/hr/VISION.md): no fake tests on agent-made data; every check is independent of the builder, compares the guidance and vision to the production system, in the real interface, with actual data; done means truly done.
 This became D15 — and it is why the campaign caught a live cross-tenant leak, a feature that had
 never worked once, a dead engine, and a dozen lying screens that every builder had reported as
 finished. **Without this law, the other four moves produce confident garbage.**

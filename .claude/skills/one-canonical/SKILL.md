@@ -37,20 +37,20 @@ Keyword grep is round one, never the last round. Each round uses a DIFFERENT met
 - read how each copy actually behaves, not just where it is.
 
 Where copies do the same job differently, list every way on the list and pick a winner per capability.
-Build the canonical one CLEAN from the winners: never promote the best existing copy and patch it. Research every copy completely first (every column, every behavior, what is actually used), eliminate what is wrong, bad or unused, and build ONE system with 100% of the winning capabilities from day one; the incumbent is one input, never the base, and the strongest incumbent migrates in like every other. The order for a storage or design unification: research, capability-by-implementation winner matrix, clean design, independent attack, build, migrate all. "Follow X's concepts" means follow its method, not store content in X.
+Build the canonical one CLEAN from the winners: never promote the best existing copy and patch it (for a look, the best-looking copy's design is the winner and is carried over whole; see the interface paragraph below). Research every copy completely first (every column, every behavior, what is actually used), eliminate what is wrong, bad or unused, and build ONE system with 100% of the winning capabilities from day one; the incumbent is one input, never the base, and the strongest incumbent migrates in like every other. The order for a storage or design unification: research, capability-by-implementation winner matrix, clean design, independent attack, build, migrate all. "Follow X's concepts" means follow its method, not store content in X.
 
 Done when: a round using a new method adds nothing to the list.
 
 ## 3. Migrate one by one from the list
 
-One duplicate component going away in favor of a kept one: follow
+For interface components the registry is `apps/shared/design-system/canon.json` (`apps/shared/design-system/CATALOG.md` is generated from it): look the kind up first and record a twin as a `legacy` row. A twin is never deleted first; callers migrate and the twin stays until nothing imports it. One duplicate component going away in favor of a kept one: follow
 [component-removal.md](component-removal.md) (audit, usages, preserve, update consumers, delete, prove).
 
 Work the list top to bottom. Each item: move it, verify it on its real surface, mark it done with the
 proof. No bulk "all migrated" claims. Before moving each item, screenshot it in place and apply
 [canonicalize without destroying](../../policies/no-dead-ends.md): an ordinary copy is
 replaced; a copy that is visibly better in its spot is adopted into the canonical piece (feature,
-option or new primitive) after one simple question to Arman with before/after links. Only then is
+option or new primitive) by filing it in `apps/shared/design-system/standard.json` ([one-ui-system](/policies/one-ui-system.md#something-does-not-follow-the-rules-raise-the-standard)); only he adds a look to the system. Only then is
 the old copy deleted, not left beside the new one.
 
 Done when: every row is done-with-proof or explicitly out of scope with a reason.

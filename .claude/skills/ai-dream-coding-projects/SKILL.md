@@ -26,7 +26,8 @@ timestamp: 2026-11-21T00:00:00Z
      cloud-session wording (§0 order, §14, §15 links, §18, §19 and the tool names throughout) was added by an
      agent on 2026-11-21 for his 2026-11-21 cloud-development vision
      (/systems/architecture/agent-machine-setup/VISION.md), pending his review; no rule was made stricter. §3d and its §17 rows were
-     added by an agent on 2026-11-24 from his words that day (same VISION.md section), pending his review. Open work on this skill:
+     added by an agent on 2026-11-24 from his words that day (same VISION.md section), pending his review. "Taking an existing project" and the 2026-12-03 wording in §2, §3, §3b, §3d, §7 and §14 were
+     added by an agent on 2026-12-03 from his 2026-11-19 words (connectors-and-plugins VISION.md), pending his review. Open work on this skill:
      /systems/platform/docs-system/projects/ai-dream-coding-projects-rollout/README.md -->
 
 # AI Dream coding projects
@@ -39,6 +40,21 @@ Project docs live in the `common-docs` folder of the AI Dream repo (`AI-Matrix-E
 to (the skill map, §17) say exactly how to do each part, and every one of them points back here. If
 you arrived through one of them and are told to start a new project, start here.
 
+## Taking an existing project
+
+Told to look at or work on a project that already exists, with nothing new from me: do these and skip
+§0 to §2, §4, §5 and §8 (they are for new work); §3 to §3d still bind. New words from me in the same turn still go through §0 step 0.
+
+1. `python3 common-docs/meta/scripts/project_board.py --project <slug>`. It prints the folder, the
+   front page, the lead and my words' file; a wrong name prints the near matches.
+2. Read the front page it names, then the vision and `DECISIONS.md` beside it (§3c).
+3. A lead is named and the board does not flag `lead gone quiet`: you are a taker. Take one line
+   (§3b). No lead, or a quiet one: you lead it; claim it (§14), and with a `HANDOFF.md` follow
+   [handoff](/skills/handoff/SKILL.md).
+4. Push your mark or claim before you work (§18). Do the work.
+5. Update the page in the push that lands each step: delete your line when it is live (§3b); as lead,
+   bring `next` and `waiting_on` up to date (§14).
+
 ## 0. Every time this skill fires: find the big project, gather, then work
 
 *(Agent-added 2026-11-19 from his words, modeled on the App Frame lead's run that day; his words are in the same VISION.md section.)* This runs first, every time, whether he brings a big vision or one small task. Little things scattered everywhere is the failure this prevents.
@@ -48,7 +64,7 @@ Started by another agent? Run this only if your brief says to; a lane's holder f
 **The order is: capture, then search, then work.** His words are written down as he said them before anything found can color them (§1); the search below never replaces or rewrites them (§5).
 
 0. **Capture what he said in this conversation first.** For a vision or new words about one, write them down as he said them (the project's VISION.md once you know it, or a working note to move there), before you search. For a small side task, the to-do line you write in step 2 is the capture.
-1. **Find the running project this belongs to.** Search the board, every `projects/` folder, each related node's VISION.md and task list. Most work belongs on a bigger project that is already going.
+1. **Find the running project this belongs to.** Search the board (`python3 common-docs/meta/scripts/project_board.py`; `--project <name>` prints one project's folder, or the near matches), every `projects/` folder, each related node's VISION.md and task list. Most work belongs on a bigger project that is already going.
 2. **A side task joins that project; it never becomes a new one.** Add it as a line on that project's to-do list, do it, and delete the line when it is live (one "is live" line if it matters). If it gets complicated or stalls, the line stays on the bigger project so it never dies. Start a new project only when nothing running fits, and say so.
 3. **For a vision or a large piece, gather everything (§5a), without being asked:**
    - Your own project first: everything said in this conversation is in its files.
@@ -75,7 +91,7 @@ If you find something that seems better or similar, never abandon what I asked f
 - If you suggested something and I clearly agreed, add it to the vision.
 - Don't present your own ideas as mine. They stay as questions until I agree.
 - *(Agent-added 2026-11-17 from his words.)* A vision is never agent-written on its own, but it can be a collaboration: in an extended vision session, what we build together and he agrees to goes in, each agreed line marked `(agreed YYYY-MM-DD)`.
-- End the vision with a numbered list of everything the vision says must be true, so progress can be measured against it (§7).
+- End the vision with a numbered list under a heading that starts `## The bar` (the board reads that heading), of everything the vision says must be true, so progress can be measured against it (§7). Line 1 is why the project exists. Each line is my sentence as typed, with its date, or your suggestion I agreed to, marked `(agreed YYYY-MM-DD)` and added only after I agreed. An agent never paraphrases a line in.
 - Words I said in earlier conversations are pulled out by script, never from memory: [user-ground-truth](/skills/user-ground-truth/SKILL.md).
 
 **Quick mode: an existing area with no vision yet.** *(Agent-added 2026-11-17 at Arman's request, from the former domain-vision-interview skill; his 2026-08-20 words are in [docs-system VISION.md](/systems/platform/docs-system/VISION.md). Not the Masterwork Vision Interview product feature.)* One area per sitting, big picture only. Do the homework first: read the area's docs and settled rulings so you never re-ask. Then two open questions: the **minimal vision** ("what must this have before we can go live?", chased until it is a concrete, finite list; gently ask of anything big "is that needed to go live, or is that the destination?") and the **final vision** ("when this is fully grown, what is it?"). Capture details he volunteers; don't chase details he doesn't. Write both into the area's `VISION.md` in his words, dated, with anything inferred marked `(inferred)`; clear `VISION MISSING` wherever the area carried it; and mark which of its open tasks block go-live and which serve only the final vision. That split is what makes gap analysis possible.
@@ -90,24 +106,32 @@ If you find something that seems better or similar, never abandon what I asked f
 - *(Agent-added 2026-11-17 from his words.)* **All work is a project**, run under these same rules and tracked centrally on the project board. It lives in a `projects/` folder inside the home it belongs to in `common-docs` (a social media project lives in the social media folder). Only work that cannot have a permanent home gets a folder under the top `projects/`. When it is done, what remains is the updated code and the docs of the features it changed.
 - The project's detailed to-do list lives in the project doc itself.
 - *(Agent-added 2026-11-17 from his words.)* A project for one portion of the system lives in that portion's folder (rebuilding the agent UI lives in the Agents folder).
+- **A project that touches two homes lives in one:** the node that holds most of my words; the others link to it. Splitting it into two projects is asked of me first (§8). Moving a folder: repoint both nodes' `index.md`, the linked projects' `## Linked projects` lines and other repos' pointer lines (`rg <old path>` over the whole repo), in one change.
+- **Never on a project page:** a status table of the bar's lines (closeness is §7's job), a history or narrative "Live" section (one status phrase per finished thing), a hard-coded count of the bar's lines.
 
 ## 3a. Converge as you go
 
-*(Agent-added 2026-11-17 from his words.)* Whenever you touch a project, take the chance to move what you touch closer to one shared flow: docs, routes, code and menus that follow the same structure (the [domain tree](/policies/domain-tree.md)). A project folder in the wrong place, a route or doc that disagrees with the tree: fix it in the same change when it is small, or add it to the project's to-do list when it is not.
+*(Agent-added 2026-11-17 from his words.)* Whenever you touch a project, take the chance to move what you touch closer to one shared flow: docs, routes, code and menus that follow the same structure (the [domain tree](/policies/domain-tree.md); a feature's family is in [STRUCTURE.md](/systems/platform/ui-shell/projects/node-icon-system/STRUCTURE.md)). A project folder in the wrong place, a route or doc that disagrees with the tree: fix it in the same change when it is small, or add it to the project's to-do list when it is not.
 
 
-## 3b. Any lane can pick up any task
+## 3b. Any agent can pick up any task
 
-*(Agent-added 2026-11-19 from his words that day, pending his review.)* The project page is how work passes between agents. Done right, sharing or handing off a project needs nothing from the lead's chat.
+*(Agent-added 2026-11-19 from his words that day, pending his review.)* The project page is how work passes between agents. Done right, sharing or handing off a project needs nothing from the lead's chat. An agent that is not the lead and takes one line is a **taker** (a "lane" is only a file under `lanes/`, §3d).
 
 - **Write the to-do list for a stranger:** an agent on another machine or in another repo, with no access to the lead's conversation.
-- **Every line says:** what to do; where it is done (the exact repo, "Arman's Mac", "a cloud session", "live site", or "needs Arman"); what it needs (access, a key, a release); the link to its plan; and how you know it is done.
-- **Group the lines by where they are done,** so a lane on another machine or in another repo sees its own section at once.
-- **Nothing is only "not done".** Every unfinished line has a plan or names what it waits on. If it waits on me, the line says exactly what to ask me.
-- **Taking one task:** a lane that is not the lead takes ONE task without claiming the project. It writes `(taken: <who/where>, YYYY-MM-DD)` on that line and pushes that to main before working. A taken mark with no commit for 2 days is free again.
-- **Finishing it:** when the task is live, the lane deletes the line (or leaves one short "is live" line) in the same push or right after, even when the work itself was in another repo. The project list in the AI Dream repo's `common-docs` is the one place; nothing is tracked in the other repo.
+- **Every line says:** what to do; where it is done (the exact repo, "Arman's Mac", "a cloud session", "live site", or "needs Arman"); what it needs (access, a key, a release); the link to its plan; and how you know it is done. One line, in this form:
+
+  `- [ ] **Show the signed-in email on the Connect tab.** **Where:** aidream, apps/matrx-frontend/features/connectors/. **Needs:** nothing. **Plan:** [PLAN § Sign-in line](./PLAN.md#sign-in-line). **Done when:** a test member sees their email on the tab.`
+
+  `project_board.py --project <slug>` lists the open lines that lack a Where, a Plan or a Done when (it reports; it never blocks).
+- **Group the lines by where they are done** (a `###` heading per place; the heading is then each line's Where), so a taker on another machine or in another repo sees its own section at once.
+- **Nothing is only "not done".** Every unfinished line has a plan or names what it waits on (`Waits on:`). If it waits on me, the line says exactly what to ask me.
+- **Taking one task:** a taker takes ONE line without claiming the project. It adds `(taken: <who/where>, YYYY-MM-DD)` to that line and pushes that to main before working. A mark is free again when its date is more than 2 days old and no commit touching the project's folder (or carrying `Project: <slug>`) has landed since that date; a taker that needs longer re-dates its mark. `--project` lists marks over 2 days old for you to check.
+- **From a cloud session:** your branch reaches main only when it merges, so another agent may take the same line meanwhile. Push the mark alone, first, then work. When it reaches main, if an earlier-dated mark from someone else is on the line, stop and leave it to them.
+- **Finishing it:** when the task is live, the taker deletes the line (or leaves one short "is live" phrase) in the same push or right after, even when the work itself was in another repo. The project list in the AI Dream repo's `common-docs` is the one place; nothing is tracked in the other repo. Working where you cannot write to aidream: attach it with your session's repository tool (in a Claude cloud session, `add_repo` with push access) and delete the line yourself.
 - **Other repos point here:** every other repo a project touches carries one pointer line to the project page in its `CLAUDE.md` or `AGENTS.md`, so an agent standing there finds it.
 - **The lead reads the list at the start of every turn** (§14) and never keeps tasks only in chat or in a private task tool.
+- **The cold-start test, before you end a turn:** an agent holding only this page and the vision can name, for each open line, its next step, where it is done and its done-when. Where it cannot, fix the line.
 
 ## 3c. Record every decision and its reason
 
@@ -133,7 +157,9 @@ large project is split once, carefully, into lanes that any agent can run from i
 
 - **A project with more work than one session can hold is split into lanes.** A lane is one short
   file in the project's `lanes/` folder: goal, what it owns, numbered tasks each small enough for
-  one session with a check anyone can repeat.
+  one session with a check anyone can repeat. As a guide, consider it past about 25 open lines, work
+  in more than two repos, or one plan page over about 200 lines; `project_board.py --project` prints
+  "consider lanes" for the first and last.
 - **Every lane names its commander.** `arman` means I start that lane's session and steer it
   myself; no agent manages it or reports for it. `lead` means the project's lead agent runs it.
   Never put an agent between me and a lane I command, and never route a lane's updates through
@@ -215,9 +241,7 @@ For each item on the vision's numbered list (§2), using the latest version of m
 
 An item counts only when all three are yes. The percentage of items that count is how done the project is. If 85% of the items count, it's 85% done.
 
-Any time an agent says how done a project is, it uses this measure and says how many items count out of the total.
-
-The check itself is run by an agent that did not build the work: [on-track](/skills/on-track/SKILL.md).
+Only an agent that did not build the work counts: the vision check (`VISION-CHECK.md`, [projects](/skills/projects/vision-check.md)) or an [on-track](/skills/on-track/SKILL.md) run. Anyone else who is asked how done a project is quotes the last check's verdict on line 1 and its count, with its date, or says none has been run ([projects rule 7](/policies/projects.md)). So a lead never writes a status table of the bar's lines on the project page. A to-do line is deleted by whoever did it, once live (§3b); a line of the bar is closed only by that independent check.
 
 ## 8. Split off parts that need their own vision
 
@@ -280,7 +304,9 @@ Thinking about the vision often reveals a whole other vision. Capture it (§8), 
 Every turn, while you work on a project (added 2026-11-18, approved by Arman):
 
 1. **Open the project page first.** It is the plan, not the latest message. If you lead it, claim it
-   once (a side task or a single taken task never claims, §3b). The claim is
+   once (a side task or a single taken task never claims, §3b). If `project_board.py --project <slug>`
+   names a lead without the flag `lead gone quiet` (the project moved, or the lead claimed it, within 2 days), you
+   are a taker: never `--claim`. The claim is
    (`python3 common-docs/meta/scripts/project_board.py --claim <slug>`; pull main first, and where
    there is no Claude Code or Codex session id add `--session "AI Matrx chat <conversation id>"`).
    On the Mac the project-focus hook then puts it in front of you at every start, every context reset
@@ -289,7 +315,8 @@ Every turn, while you work on a project (added 2026-11-18, approved by Arman):
 2. **Answer against it.** A status question is answered from the page and checked against this
    rulebook, not from what the chat happened to do last.
 3. **Update `next` and `waiting_on`, and push them, before you end the turn,** so the board never says "nothing"
-   while you wait on him.
+   while you wait on him. Each is one or two sentences, replaced every time: never prepend "Update <time>: ..."
+   entries; what landed goes to the page as one status line, and git keeps the history.
 
 ## 15. Talk so I can listen
 
@@ -336,7 +363,7 @@ Every turn, while you work on a project (added 2026-11-18, approved by Arman):
 | A queue of tasks for the always-on fleet | [work-loop](/skills/work-loop/SKILL.md) |
 | A topic whose projects should be gathered into one, or started | this skill, §5a |
 | An existing project to take, resume, find stalled, or commit for | [projects](/skills/projects/SKILL.md) |
-| One task on a project someone else leads (you are a second lane) | this skill, §3b, and [projects](/skills/projects/SKILL.md) |
+| One task on a project someone else leads (you are a taker) | this skill, §3b, and [projects](/skills/projects/SKILL.md) |
 | A lane to hold, a stuck lane, or a project too big for one session to split into lanes | this skill, §3d, and [lanes](/skills/projects/lanes.md) |
 | A project another lead is leaving | [handoff](/skills/handoff/SKILL.md) |
 | A team to run while I'm away | [take-command](/skills/take-command/SKILL.md) |
@@ -366,7 +393,7 @@ A how-to skill that disagrees with this rulebook is wrong: fix it to match, and 
 
 | On the Mac (Claude Code) | In a cloud session |
 |---|---|
-| The aidream checkout under `~/code` | Clone with `git clone --filter=blob:none --no-checkout` and a sparse checkout of the folders you need. The home folder is slow network storage; `/tmp` is fast but wiped when the box stops, so push before you end a turn. Set a repo-local git identity if the box has none. |
+| The aidream checkout under `~/code` | Clone shallow, `git clone --depth 1` (49-68 s for the whole tree; a blobless clone took 96-130 s because checkout fetches every blob again). Only when you need a few folders: `--filter=blob:none --no-checkout` and a sparse checkout of them. The home folder is slow network storage; `/tmp` is fast but wiped when the box stops, so push before you end a turn. Set a repo-local git identity if the box has none. |
 | Bash | The shell is `dash`: wrap bash syntax in `bash -c '…'`. |
 | Long commands | A command dies at 300 s: run long ones with `nohup … > log 2>&1 &` and check the log. |
 | A long context | Tool results can be cleared from context within a step or two: write output to a file and read it, keep working notes in the project folder, and commit often. |

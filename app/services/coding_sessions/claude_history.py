@@ -115,6 +115,14 @@ class ClaudeHistoryImporter(_SharedImporter):
             account_reader=account_reader,
         )
 
+    async def import_selected(self, request: Any, **kwargs: Any) -> dict[str, Any]:
+        await self._identity.require_person_inventory()
+        return await super().import_selected(request, **kwargs)
+
+    async def import_discovered(self, request: Any, sources: Any, **kwargs: Any) -> dict[str, Any]:
+        await self._identity.require_person_inventory()
+        return await super().import_discovered(request, sources, **kwargs)
+
     def _bridge_outbox(self) -> CodingSessionBridgeOutbox:
         outbox = self._outbox
         if outbox is None:

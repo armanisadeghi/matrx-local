@@ -98,7 +98,13 @@ class ClaudeCaptureReconciler(_SharedReconciler):
                 organization_id=key.organization_id,
             )
             if not person_ok:
-                return rows
+                # Any session not in the key's list might already be filed under the person; with the person's
+                # inventory unreadable there is no way to tell which, so none is imported until it can be read.
+                logger.warning(
+                    "[capture_reconciler] plugin key chosen but the signed-in person's sessions cannot be read "
+                    "(signed out or token expired): importing nothing, so no session is filed under a second owner"
+                )
+                raise CaptureReconcileBlocked("person_inventory_unavailable")
             # What the person already holds counts as held: one session, one owner.
             theirs = await fetch_complete_identity_inventory(
                 client=client,

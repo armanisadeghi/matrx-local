@@ -35,7 +35,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from matrx_coding_history.plugin_identity import PluginKeyUnusable
+
 from app.common.system_logger import get_logger
+from app.services.coding_sessions.history_ports import history_owner_key
 from app.services.coding_sessions.identity_client import (
     IdentityInventoryBlocked,
     fetch_complete_identity_inventory,
@@ -330,9 +333,17 @@ async def _fetch_cloud_inventory(
         "sessions": 0,
         "checked_at": checked_at,
     }
+    try:
+        key = history_owner_key() if provider == "claude_code" else None
+    except PluginKeyUnusable as exc:
+        # The plugin's key files this Mac's sessions: never describe the person's account instead.
+        meta["reason"] = "plugin_key_unusable"
+        meta["detail"] = f"The Claude Code plugin's key cannot be used: {exc}"
+        _CLOUD_CACHE[provider] = (now, {}, meta)
+        return {}, meta
     tokens = TokenRepo(get_db())
-    token_row = await tokens.get()
-    if (
+    token_row = await tokens.get() if key is None else None
+    if key is None and (
         not token_row
         or not token_row.get("access_token")
         or not token_row.get("user_id")
@@ -366,8 +377,9 @@ async def _fetch_cloud_inventory(
     try:
         rows = await fetch_complete_identity_inventory(
             client=client,
-            jwt=str(token_row["access_token"]),
+            jwt=key.access_token if key else str(token_row["access_token"]),  # type: ignore[index]
             provider=provider,
+            organization_id=key.organization_id if key else None,
         )
     except IdentityInventoryBlocked as exc:
         meta["reason"] = exc.reason

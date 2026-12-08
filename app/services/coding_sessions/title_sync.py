@@ -78,10 +78,15 @@ from app.services.coding_sessions.claude_overview import (
     index_facts,
     read_session_index_async,
 )
+from app.services.coding_sessions.history_ports import (
+    KeyDirectOutbox,
+    history_owner_key,
+)
 from app.services.coding_sessions.identity_client import (
     IdentityInventoryBlocked,
     fetch_complete_identity_inventory,
 )
+from matrx_coding_history.plugin_identity import PluginIdentity, PluginKeyUnusable
 from matrx_coding_history.envelopes import (
     payload_digest,
     session_metadata_request,
@@ -339,6 +344,10 @@ _BLOCKED_SENTENCES: dict[str, str] = {
         "this Mac is not signed in to AI Matrx, so the last check could not "
         "ask what AI Matrx holds"
     ),
+    "plugin_key_unusable": (
+        "the Claude Code plugin's key cannot be used, so the last check "
+        "stopped rather than act as another account"
+    ),
     "aidream_unreachable": "AI Matrx could not be reached on the last check",
     "aidream_server_unconfigured": (
         "this Mac has no AI Matrx server configured, so the last check could "
@@ -490,7 +499,38 @@ class ClaudeSessionMetadataReconciler:
             )
             await self._db.commit()
 
+    def _owner_key(self) -> PluginIdentity | None:
+        """The plugin key labels are read and pushed as, else None (the person). Unusable: the pass stops."""
+        try:
+            return history_owner_key()
+        except PluginKeyUnusable as exc:
+            raise ClaudeTitleSyncBlocked("plugin_key_unusable") from exc
+
+    def _label_outbox(self) -> Any:
+        """Where label envelopes go: straight to the server as the key, else the person's durable outbox."""
+        key = self._owner_key()
+        if key is None:
+            return self._outbox or get_coding_session_bridge_outbox()
+        client = self._client or get_aidream_client()
+        if client is None:
+            raise ClaudeTitleSyncBlocked("aidream_server_unconfigured")
+        return KeyDirectOutbox(key, client)
+
     async def _identities(self) -> list[dict[str, Any]]:
+        key = self._owner_key()
+        if key is not None:
+            client = self._client or get_aidream_client()
+            if client is None:
+                raise ClaudeTitleSyncBlocked("aidream_server_unconfigured")
+            try:
+                return await fetch_complete_identity_inventory(
+                    client=client,
+                    jwt=key.access_token,
+                    provider="claude_code",
+                    organization_id=key.organization_id,
+                )
+            except IdentityInventoryBlocked as exc:
+                raise ClaudeTitleSyncBlocked(exc.reason) from exc
         token_row = await self._tokens.get()
         if (
             not token_row
@@ -845,7 +885,7 @@ class ClaudeSessionMetadataReconciler:
                 raise ClaudeTitleSyncBlocked("claude_index_incomplete")
             sent = await self._sent_digests()
             pushed_titles = await self._pushed_titles()
-            outbox = self._outbox or get_coding_session_bridge_outbox()
+            outbox = self._label_outbox()
 
             for identity in identities:
                 provider_session_id = identity.get("provider_session_id")
@@ -1497,9 +1537,7 @@ class ClaudeSessionMetadataReconciler:
                     payload=payload,
                 )
                 try:
-                    receipt = await (
-                        self._outbox or get_coding_session_bridge_outbox()
-                    ).enqueue(request)
+                    receipt = await self._label_outbox().enqueue(request)
                 except Exception as exc:
                     enqueue_error = str(exc)
                     state = "failed"

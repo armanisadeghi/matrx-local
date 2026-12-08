@@ -16,6 +16,8 @@ import pytest
 from matrx_coding_history.importer import _conversation_id
 from matrx_coding_history.plugin_identity import HELD_BY_OTHER_OWNER, PluginKeyUnusable
 
+from app.services.coding_sessions.history_ports import PersonInventoryUnavailable
+
 from app.services.coding_sessions.capture_reconciler import (
     CaptureReconcileBlocked,
     ClaudeCaptureReconciler,
@@ -287,3 +289,74 @@ async def test_with_no_key_for_this_server_the_person_files_it(
         db=db, importer=importer, client=server
     )._cloud_identities()  # pyright: ignore[reportPrivateUsage]
     assert rows == [] and [c[2] for c in server.calls if c[0] == "GET"] == [PERSON_JWT]
+
+
+@pytest.mark.anyio
+async def test_with_a_key_chosen_and_the_person_signed_out_nothing_is_imported(env, monkeypatch) -> None:
+    """Any session missing from the key's list might already be filed under the person; with the person's list
+    unreadable there is no telling which, so the pass stops and nothing is sent as the key."""
+    from app.services.local_db import repositories
+
+    tmp_path, db = env
+    _write_session(tmp_path / ".claude", str(uuid4()))
+    server = _Server({KEY: []})
+    importer = _importer(db, tmp_path, _settings(tmp_path, _record()), monkeypatch, server)
+
+    async def _signed_out(_self: object) -> None:
+        return None
+
+    monkeypatch.setattr(repositories.TokenRepo, "get", _signed_out)
+
+    with pytest.raises(CaptureReconcileBlocked) as blocked:
+        await ClaudeCaptureReconciler(db=db, importer=importer, client=server)._cloud_identities()  # pyright: ignore[reportPrivateUsage]
+    assert blocked.value.reason == "person_inventory_unavailable"
+    with pytest.raises(PersonInventoryUnavailable):
+        await importer.import_selected(await _selection(importer))
+    assert [c for c in server.calls if c[0] == "POST"] == []
+
+
+@pytest.mark.anyio
+async def test_labels_are_read_and_pushed_as_the_key_account(env, monkeypatch) -> None:
+    from app.services.coding_sessions.history_ports import KeyDirectOutbox
+    from app.services.coding_sessions.title_sync import ClaudeSessionMetadataReconciler
+    from matrx_coding_history.envelopes import session_metadata_request
+
+    tmp_path, db = env
+    held_by_key = str(uuid4())
+    server = _Server({KEY: [held_by_key], PERSON_JWT: [str(uuid4())]})
+    _importer(db, tmp_path, None, monkeypatch, server)  # points get_aidream_client at the stand-in
+    from app.services.coding_sessions import history_ports
+
+    monkeypatch.setattr(history_ports, "plugin_key_settings_path", lambda: _settings(tmp_path, _record()))
+    reconciler = ClaudeSessionMetadataReconciler(db=db, client=server)
+
+    rows = await reconciler._identities()  # pyright: ignore[reportPrivateUsage]
+    assert [r["provider_session_id"] for r in rows] == [held_by_key]
+    assert ("GET", "/coding-sessions/sessions", KEY, KEY_ORG) in server.calls
+    assert all(c[2] != PERSON_JWT for c in server.calls)
+
+    outbox = reconciler._label_outbox()  # pyright: ignore[reportPrivateUsage]
+    assert isinstance(outbox, KeyDirectOutbox)
+    receipt = await outbox.enqueue(
+        session_metadata_request(provider_session_id=held_by_key, provider_project_key=None, payload={"title": "T"})
+    )
+    assert receipt.duplicate is False
+    assert [(c[2], c[3]) for c in server.calls if c[0] == "POST"] == [(KEY, KEY_ORG)]
+
+
+@pytest.mark.anyio
+async def test_the_cloud_state_reads_the_key_accounts_sessions(env, monkeypatch) -> None:
+    from app.services.coding_sessions import cloud_state, history_ports
+
+    tmp_path, db = env
+    held_by_key = str(uuid4())
+    server = _Server({KEY: [held_by_key], PERSON_JWT: [str(uuid4())]})
+    _importer(db, tmp_path, None, monkeypatch, server)
+    monkeypatch.setattr(history_ports, "plugin_key_settings_path", lambda: _settings(tmp_path, _record()))
+    monkeypatch.setattr(cloud_state, "get_db", lambda: db)
+
+    by_session, meta = await cloud_state._fetch_cloud_inventory()  # pyright: ignore[reportPrivateUsage]
+
+    assert meta["checked"] is True
+    assert set(by_session) == {held_by_key}
+    assert [(c[2], c[3]) for c in server.calls if c[0] == "GET"] == [(KEY, KEY_ORG)]

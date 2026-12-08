@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from matrx_coding_history.delivery import DirectBridgeDelivery
+from matrx_coding_history.importer import ClaudeHistoryConflict
 from matrx_coding_history.plugin_identity import PluginIdentity, plugin_key_identity
 from matrx_coding_history.ports import AccessTokens, BridgeSink, CloudError, CloudOffline
 
@@ -96,6 +97,10 @@ def plugin_key_settings_path() -> Path:
     return Path.home() / ".matrx" / "claude-plugin-key-file.json"
 
 
+class PersonInventoryUnavailable(ClaudeHistoryConflict):
+    """A plugin key files the history, but the person's own sessions cannot be read right now."""
+
+
 class PluginKeyAccess:
     """``AccessTokens`` for Claude Code history: the plugin's key account when it chose a key for this server,
     else the person (``TokenRepoAccess``). A key chosen but unusable raises ``PluginKeyUnusable``; the person
@@ -117,6 +122,15 @@ class PluginKeyAccess:
         key = self.identity()
         return key.access_token if key else await self._person.access_token()
 
+    async def require_person_inventory(self) -> None:
+        """With a key chosen, import only while the person's own sessions can be read (they count as held, so a
+        session the person holds is never filed again under the key). Raises ``PersonInventoryUnavailable``."""
+        if self.identity() is not None and not await self._person.access_token():
+            raise PersonInventoryUnavailable(
+                "Sign in to AI Matrx to import Claude history: sessions you already hold must be "
+                "checked first so none is filed under a second account"
+            )
+
     def sink(self, fallback: Callable[[], BridgeSink]) -> BridgeSink:
         """Where this run's envelopes go: straight to the server as the key, or ``fallback`` (the durable
         outbox, which delivers as the person) when no key is chosen."""
@@ -131,6 +145,43 @@ class PluginKeyAccess:
         return DirectBridgeDelivery(
             AIDreamCloudHttp(client, key.access_token, key.organization_id)
         )
+
+
+def history_owner_key() -> PluginIdentity | None:
+    """The plugin key Claude Code history is read and filed as on this Mac, or None (the person's own account).
+
+    Raises ``PluginKeyUnusable`` when a key is chosen but cannot be used: callers stop, never use the person."""
+    return plugin_key_identity(plugin_key_settings_path(), get_aidream_server_url())
+
+
+class DirectReceipt:
+    """What ``KeyDirectOutbox.enqueue`` answers: delivered already, so there is no queue row to point at."""
+
+    receipt_id: int | None = None
+
+    def __init__(self, duplicate: bool) -> None:
+        self.duplicate = duplicate
+
+
+class KeyDirectOutbox:
+    """The outbox surface the label sync uses (``enqueue`` / ``wake``), delivering as the plugin key at once.
+
+    The durable outbox delivers as the person; labels for sessions filed under the key must reach the key's
+    account, so they are posted directly (and retried by the next label pass if the post fails)."""
+
+    def __init__(self, key: PluginIdentity, client: AIDreamClient) -> None:
+        self._delivery = DirectBridgeDelivery(
+            AIDreamCloudHttp(client, key.access_token, key.organization_id)
+        )
+
+    async def enqueue(self, request: Any, *, enqueue_origin: str | None = None) -> DirectReceipt:
+        result = await self._delivery.enqueue_many(
+            [request], enqueue_origin=enqueue_origin or "local_runtime"
+        )
+        return DirectReceipt(bool(result["duplicates_by_index"][0]))
+
+    def wake(self) -> None:
+        return None
 
 
 class SqliteBackfillLedger:
@@ -200,8 +251,12 @@ class SqliteBackfillLedger:
 
 __all__ = [
     "AIDreamCloudHttp",
+    "DirectReceipt",
+    "KeyDirectOutbox",
+    "PersonInventoryUnavailable",
     "PluginKeyAccess",
     "SqliteBackfillLedger",
     "TokenRepoAccess",
+    "history_owner_key",
     "plugin_key_settings_path",
 ]

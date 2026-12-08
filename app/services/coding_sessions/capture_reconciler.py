@@ -25,6 +25,8 @@ from matrx_coding_history.reconciler import (
     ClaudeCaptureReconciler as _SharedReconciler,
 )
 
+from matrx_coding_history.plugin_identity import PluginKeyUnusable, with_held_by_person
+
 from app.common.system_logger import get_logger
 from app.services.aidream.client import AIDreamClient, get_aidream_client
 from app.services.coding_sessions.claude_history import ClaudeHistoryImporter
@@ -63,23 +65,47 @@ class ClaudeCaptureReconciler(_SharedReconciler):
         )
 
     async def _cloud_identities(self) -> list[dict[str, Any]]:
+        importer_identity = getattr(self._importer, "_identity", None)
+        try:
+            key = importer_identity.identity() if importer_identity else None
+        except PluginKeyUnusable as exc:
+            # Stop the whole pass: never fall back to the person, never a second owner.
+            logger.error("[capture_reconciler] plugin key unusable: %s", exc)
+            raise CaptureReconcileBlocked("plugin_key_unusable") from exc
         token_row = await self._tokens.get()
-        if (
-            not token_row
-            or not token_row.get("access_token")
-            or not token_row.get("user_id")
-            or self._tokens.is_expired(token_row)
-        ):
+        person_ok = bool(
+            token_row
+            and token_row.get("access_token")
+            and token_row.get("user_id")
+            and not self._tokens.is_expired(token_row)
+        )
+        if key is None and not person_ok:
             raise CaptureReconcileBlocked("no_active_user_jwt")
         client = self._client or get_aidream_client()
         if client is None:
             raise CaptureReconcileBlocked("aidream_server_unconfigured")
         try:
-            return await fetch_complete_identity_inventory(
+            if key is None:
+                return await fetch_complete_identity_inventory(
+                    client=client,
+                    jwt=str(token_row["access_token"]),  # type: ignore[index]
+                    provider="claude_code",
+                )
+            rows = await fetch_complete_identity_inventory(
                 client=client,
-                jwt=str(token_row["access_token"]),
+                jwt=key.access_token,
+                provider="claude_code",
+                organization_id=key.organization_id,
+            )
+            if not person_ok:
+                return rows
+            # What the person already holds counts as held: one session, one owner.
+            theirs = await fetch_complete_identity_inventory(
+                client=client,
+                jwt=str(token_row["access_token"]),  # type: ignore[index]
                 provider="claude_code",
             )
+            return with_held_by_person(rows, theirs)
         except IdentityInventoryBlocked as exc:
             raise CaptureReconcileBlocked(exc.reason) from exc
 

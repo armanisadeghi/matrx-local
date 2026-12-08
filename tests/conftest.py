@@ -339,6 +339,17 @@ def _claude_dirs_are_never_the_real_ones(
 
 
 @pytest.fixture(autouse=True)
+def _plugin_key_settings_are_never_the_real_ones(
+    tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Every unit test sees NO Claude Code plugin key unless it names its own settings file."""
+    from app.services.coding_sessions import history_ports
+
+    absent = tmp_path_factory.mktemp("plugin-key") / "claude-plugin-key-file.json"
+    monkeypatch.setattr(history_ports, "plugin_key_settings_path", lambda: absent)
+
+
+@pytest.fixture(autouse=True)
 def _organization_resolves(monkeypatch: pytest.MonkeyPatch) -> None:
     from app.services.aidream import organization as organization_module
 

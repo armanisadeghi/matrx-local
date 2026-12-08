@@ -58,7 +58,7 @@ from app.services.coding_sessions.history_inventory import (
     HistoryChangeType,
     HistoryInventoryStore,
 )
-from app.services.coding_sessions.history_ports import TokenRepoAccess
+from app.services.coding_sessions.history_ports import PluginKeyAccess, TokenRepoAccess
 from app.services.coding_sessions.service import CodingSessionBridgeOutbox
 from app.services.local_db.database import LocalDatabase, get_db
 from app.services.local_db.repositories import SyncMetaRepo, TokenRepo
@@ -96,14 +96,19 @@ class ClaudeHistoryImporter(_SharedImporter):
         config_dir: Path | None = None,
         sessions_dir: Path | None = None,
         account_reader: Any = _read_account_snapshot,
+        plugin_key_settings: Path | None = None,
     ) -> None:
         self._db = db or get_db()
         self._outbox = outbox
         self._tokens = TokenRepo(self._db)
         self._inventory = HistoryInventoryStore(self._db)
+        # Claude Code history is filed as the account the plugin signs in as (its key), else the person.
+        self._identity = PluginKeyAccess(
+            TokenRepoAccess(self._tokens), plugin_key_settings
+        )
         super().__init__(
-            sink=self._bridge_outbox,
-            user=TokenRepoAccess(self._tokens),
+            sink=lambda: self._identity.sink(self._bridge_outbox),
+            user=self._identity,
             sync_meta=SyncMetaRepo(self._db),
             config_dir=config_dir,
             sessions_dir=sessions_dir,

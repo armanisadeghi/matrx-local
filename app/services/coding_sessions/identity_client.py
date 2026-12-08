@@ -29,10 +29,11 @@ async def fetch_complete_identity_inventory(
     client: AIDreamClient,
     jwt: str,
     provider: str,
+    organization_id: str | None = None,
 ) -> list[dict[str, Any]]:
     """Fetch every identity in one server-fenced snapshot or fail closed."""
     return await _fetch_complete_identity_inventory(
-        http=AIDreamCloudHttp(client, jwt), provider=provider
+        http=AIDreamCloudHttp(client, jwt, organization_id), provider=provider
     )
 
 

@@ -118,7 +118,7 @@ or the shared layer. Turn the minimal repro into a guard **at a seam that reprod
 pattern**. If the only seam is too shallow (one caller where the bug needs the chain, a stub that
 owns the logic under test), a test there is false confidence — the missing seam is itself a finding:
 fix it or record it. Watch the guard fail, fix, watch it pass, then re-run the original
-un-minimised loop. Test quality: `forcing-function-tests`.
+un-minimised loop. Test quality: `forcing-function-tests`. Every fix commit carries an `Escape:` line saying why no test went red (its §8b).
 
 A retry, longer timeout, sleep, catch-and-default, or fallback without a proven cause is a symptom
 patch. When the investigation proves an external or timing cause, the handling announces itself

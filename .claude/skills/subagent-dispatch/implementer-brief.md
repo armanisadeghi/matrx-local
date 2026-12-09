@@ -17,6 +17,7 @@ LANE: [lane (model, effort)]. You are implementing [TASK ID]: [name]. Where it f
 - Repo law: that repo's CLAUDE.md (and any skill it routes this area to).
 - Requirements: [BRIEF/SPEC PATH §sections] — exact values used verbatim.
 - Binding constraints / settled rulings: [DECISIONS refs]. A conflict with these → stop, `ESCALATE`.
+- Tests written before the code (a build from a plan): [paths]. You make them pass and never write or edit them; a test you think is wrong → `ESCALATE` with the reason ([forcing-function-tests §8c](/skills/forcing-function-tests/SKILL.md)).
 
 ## Done when / budget / out of scope
 Done when: [the one observable result that ends the job — a URL showing X, a test going green, a commit].

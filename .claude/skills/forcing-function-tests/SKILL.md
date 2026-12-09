@@ -210,8 +210,48 @@ suite was cut from ~42,000 files because most were duplicates, ran nowhere, or c
 - **The header names the break.** First line of every new test file: the production change that turns
   it red. A test whose red would be ignored (crying wolf, flaky, stale) is deleted or fixed the day it
   goes red, never skipped.
+- **Admission by planted break.** A new test is accepted only with the planted break that turned it red
+  named in its header and run through `plant.py` (§3). Reading a test never admits it.
 - **Not tests:** copy, docs, file existence, import lists, source greps and markup snapshots. A rule that
   matters becomes one repo check script with `--self-test` (§7), not a test file.
+
+## 8b. Every bug gets an escape review (Arman, 2026-12-08)
+
+His words: "every new bug needs to have someone go back and look at the code base and see why the test
+didn't cover that item." Whoever fixes a bug answers, in the fix commit, one line starting `Escape:`:
+1. **Which line of the list broke** ([MUST-NEVER-BREAK](/operations/real-tests/projects/test-cut/MUST-NEVER-BREAK.md)).
+   No line fits and the bug hurt a person, lost data, money or access → add the line.
+2. **Why nothing went red:** no test at that seam · a test existed but stubbed the part that broke ·
+   the test never ran · a live-only break (config, data, provider) that needs a probe.
+3. **The repair, in the same change:** a new ROW in the existing chain test or live probe for that
+   line (§8a), red on the unfixed code (§6). A new file only when the list line had no test at all.
+A cosmetic bug with no list line gets `Escape: none (cosmetic)`. The escape lines and a new build's
+tests (§8c) are the suite's only sources of growth: a test nobody can tie to a list line, an escape or
+a build's requirement is not written.
+
+## 8c. A build's tests come first, from another agent (Arman, 2026-12-09)
+
+His words: "I have a new rule that agents don't write tests for their own code. So I want tests written
+before." ([agent-unified-data VISION](/projects/agent-unified-data/VISION.md), bar 31.) For work built
+from a plan:
+1. **The plan fixes the interface and numbers its requirements** before any code: the names the tests
+   call, and one checkable sentence per requirement. A requirement that needs the live system is marked
+   Live and gets a live check, not a test.
+2. **An agent that wrote neither the plan nor the code writes the tests**, from the requirements and the
+   interface alone. Each requirement names the plan part it belongs to, so each part can go green before
+   the next is started.
+3. **The tests land red and stay unskipped.** Put them where no release, web build or push check collects
+   them until their part exists (an import of an unbuilt module sits in `try: … except
+   ModuleNotFoundError: raise`, which the push judge reads as deliberate).
+4. **They run in milliseconds:** the thinking is tested through plain data and in-memory stand-ins for
+   what the code CALLS (§4), never the network, a database or a model.
+5. **A builder never writes or edits a test of its own code.** A test the builder thinks is wrong goes
+   to the lead with the reason; the test author changes it or the lead rules.
+6. **A second reader** who wrote none of it checks each test against its requirement by planted break
+   (§3) before the first part is built. The tests' author agreeing with its own stand-in is not proof.
+
+Open: whether rule 5 also covers the row a bug's fixer adds under §8b
+([CFL-383](/operations/conflicts.md)). Until he answers, §8b stands as written.
 
 ## Reject on sight — the four failure modes and their cousins
 

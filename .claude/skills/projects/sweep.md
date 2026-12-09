@@ -22,6 +22,8 @@ Why it exists: a dead session cannot update its notes.
    takes, each in full; successive runs take successive batches, so do not pick your own. If it says
    history is too short, run it once with `--deepen`. Also take any project `--check` lists. Each
    project's folder is the path shown beside its name.
+   Then `project_board.py --publish` (seconds; the history is already here) writes the board to
+   `ops.project_board_item`, the copy every other reader uses. A failure prints why: report it.
 2. **Find what happened last, per project.** In this order, stopping when you know:
    - the commits: `git log -15 --format='%cs %s%n%b' --grep='^Project: <slug>$'` and
      `git log -15 -- common-docs/<path>`, ignoring any commit with a `Project-Board:` line;

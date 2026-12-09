@@ -155,6 +155,14 @@ python3 common-docs/meta/scripts/project_board.py --stuck          # lanes with 
 A cloud or sandbox checkout has only a few hours of history. The board then prints a NOTE on its
 first line and marks nothing stalled. Add `--deepen` once (about two minutes) for the real numbers.
 
+**Reading the board.** To report where things stand, read the published copy instead of running the
+board: table `ops.project_board_item`, one row per project and per lane (`kind`), with state, level,
+holder, next, waiting, flags, commits in 6 h, 24 h and 7 d, and the whole computed row in `data`.
+Rows older than the newest `computed_at` are gone from the files. Each project sweep writes it
+(`--publish`), so it is at most a few hours old and costs no git fetch. Run the script yourself only
+to act on a project or a lane, or when you need it newer than its `computed_at`. `--lanes --json`
+gives lanes for another program.
+
 ## Which part you need: read only that
 
 | You were told | Do |

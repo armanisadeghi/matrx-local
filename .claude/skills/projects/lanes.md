@@ -148,6 +148,8 @@ Arman give him its one line. Never report a lane from memory of the chat.
 - "I will update the file at the end." A session can die at any moment; the check-in follows each task.
 - Reporting to a lead or to Arman in chat is not a check-in. Only a pushed lane file is.
 - A lane file that grows a history is being used wrong. Results holds a few lines per finished
-  task; raw output goes in `tmp/<task>/` and anything worth keeping in storage, linked.
+  task; raw output goes in `tmp/<task>/` and anything worth keeping in storage, linked. When a
+  result has been acted on or a later one replaces it (a re-walk, a newer hand-over), cut it to one
+  status phrase in the same check-in. Results is current state, never a dated diary.
 - A second list of the lane's tasks, in a chat, a task tool or another page, is a list that will
   disagree with the file. There is one list.

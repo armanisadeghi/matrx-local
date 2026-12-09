@@ -136,8 +136,8 @@ If you find something that seems better or similar, never abandon what I asked f
 ## 3c. Record every decision and its reason
 
 *(Agent-added 2026-11-19 from his words that day, pending his review; his words are in
-[Agent Understanding VISION](/systems/agents/agent-understanding/VISION.md) § 2026-11-19, and that project's
-[DECISIONS.md](/systems/agents/agent-understanding/DECISIONS.md) is the model.)* A decision written only in a
+[Agent Understanding VISION](/systems/intelligence/agents/agent-understanding/VISION.md) § 2026-11-19, and that project's
+[DECISIONS.md](/systems/intelligence/agents/agent-understanding/DECISIONS.md) is the model.)* A decision written only in a
 plan or a chat gets reversed later by an agent who never read why it was made.
 
 - **Every project keeps its decisions in one file beside the vision** (`DECISIONS.md` in the node). Each one

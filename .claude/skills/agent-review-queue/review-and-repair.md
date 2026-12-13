@@ -33,9 +33,8 @@ browsers, or tabs. When authorized and unavoidable, open a new tab, never touch 
 he is using, and close only the tabs/groups you created.
 
 - Read the available browser tool's documentation and explicitly select its isolated
-  browser where supported. No particular tool name, skill, or API is required.
-  A missing older Browser skill or Node REPL is not proof the isolated browser is
-  unavailable; check other available browser tools, including Computer Use.
+  browser where supported. No particular tool name, skill, or API is required. If the
+  first tool is unavailable, check other available browser tools, including Computer Use.
 - Before claiming a queue row, open the admin list in a new tab using the browser selection rule above and prove the
   admin surface is signed in. The canonical admin credentials live in
   `/Users/armanisadeghi/code/aidream/.env.agents` and
@@ -58,9 +57,7 @@ he is using, and close only the tabs/groups you created.
 Production review does not require a localhost preview. Start or reuse the managed preview
 only when a repair needs local testing, after checking its status and the repository's lifecycle.
 Routine managed stop/install/start is pre-authorized even when another task started the server;
-do it yourself without asking Arman. Preserve source edits and application
-data. Arman's 2026-09-15 ruling supersedes the former ban on restarting another task's preview:
-“you can always restart” and “Never do that again!!!!!!!!!!” about stopping work for permission.
+do it yourself without asking Arman. Preserve source edits and application data.
 On exit close only this run's tabs and restore changed viewport settings. Do not stop a healthy
 shared preview merely for cleanup.
 
@@ -91,6 +88,12 @@ The recurring worker follows this exact order:
 
 1. Discover `schedule_claim` on the AI Dream MCP. If absent or unauthorized, inspect
    `codex mcp list`, refresh with `codex mcp login aidream`, and retry the actual operation.
+   On Codex Desktop for macOS, first compare the PATH `codex --version` with the bundled
+   `/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+   --version`; use the newer runtime for login. If injected tools remain stale, start a fresh
+   `--no-daemon exec --approve-for-me` invocation limited to the exact prompt-authorized claim.
+   The automatic approval service still decides; if it refuses or is unavailable, stop without
+   queue work. Never bypass approval for queue work or another MCP mutation.
    Inspect installed connector configuration and documented runtime access before declaring
    it unavailable. Do not guess a remote route or bypass the claim with direct SQL or the
    general schedule registry's non-atomic Markdown fallback.
@@ -245,10 +248,8 @@ Required evidence depends on `required_tools`:
 - `external_service`: use a deterministic fixture when a paid/destructive call is unsafe, and
   say exactly what was not exercised.
 
-**A "works" test is not a review — the screen must also look right (Arman, 2026-09-21).** A
-row-action button shipped as a giant control beside 14-px icons, and a reviewer PASSed it
-because clicking it worked. *"Whoever approved this should be SHOT and the skills need to be
-updated so you don't do SHIT tests."* So, for every `browser` row that adds or changes a control:
+**A "works" test is not a review — the screen must also look right (Arman, 2026-09-21).** For
+every `browser` row that adds or changes a control:
 zoom on the control **in context with its neighbours** (the icons, buttons or rows beside it) and
 measure — same size, spacing, alignment, color tokens and hover as its neighbours, or FAIL with
 the measurement. Then apply the Steve Jobs bar (`policies/champions.md`): if a champion

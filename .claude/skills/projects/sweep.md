@@ -63,7 +63,7 @@ Why it exists: a dead session cannot update its notes.
    not his activity, so rank by what the last words ask, not by the time. Match each to a project by its words; one that matches none is
    listed in your report as "work with no project".
 4a. **Stuck lanes** ([lanes.md](lanes.md) §2). `python3 common-docs/meta/scripts/project_board.py --stuck`.
-   - STUCK (48 h): leave the file as it is; any agent may already take it. Name it in the report.
+   - STUCK (24 h): leave the file as it is; any agent may already take it. Name it in the report.
    - ABANDONED (72 h): start ONE fresh subagent for the lane that has waited longest, with the text
      `--lane-prompt <project>/<lane>` prints as its whole brief, plus "run the take with --force".
      It takes the lane and checks in itself. One per run; the rest are named in your report.

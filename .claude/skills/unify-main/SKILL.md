@@ -85,13 +85,19 @@ The default is Option 2. "I could not find the owner" is never a reason to keep 
 The shared checkout is dirty by nature (many agents write to it). Never let that stop a merge. Work in git's database:
 
 ```bash
+python3 scripts/land_branch.py <branch-or-sha> -m "Land <name> (PR #N)"   # pins both tips, merge-tree, proves the tree, commit-tree, push, retries a moved main
+```
+
+Use it for every landing; exit 1 = real conflict (hand recipe below), exit 3 = the tree would revert files the branch did not change (never pushed; 2026-12-16, f2dd65adb3f55 rolled back 24 files because its tree came from main at 06:14 and its parent from main at 06:15:38). The hand recipe, for a conflict you resolved:
+
+```bash
 git fetch origin main
-BASE=$(git rev-parse origin/main)   # PIN IT. Other sessions fetch constantly and move
-                                    # origin/main under you; every step below uses $BASE,
-                                    # never the moving name, or the commit silently carries
-                                    # an older tree forward (13 files reverted, 2026-09-20).
+BASE=$(git rev-parse origin/main)   # PIN IT, and build the tree from $BASE only. Other sessions fetch constantly and move
+                                    # origin/main under you; a tree from one main under the parent of another carries
+                                    # an older tree forward (13 files reverted, 2026-09-20; 24 files, 2026-12-16).
 T=$(git merge-tree --write-tree "$BASE" <ref>)             # exit 1 = real conflict
 C=$(git commit-tree "$T" -p "$BASE" -p <ref> -m "Merge <name> into main")
+git diff --name-only "$BASE" "$C"   # must list ONLY files <ref> changed since its merge base; any other file = a stale tree, do not push
 git push origin "${C}:refs/heads/main"                     # rejected = main moved: fetch, re-pin, redo (up to 5×)
 ```
 
@@ -99,7 +105,7 @@ git push origin "${C}:refs/heads/main"                     # rejected = main mov
 
 A real conflict (`merge-tree` exits 1) is resolved by hand: `git merge-tree --write-tree` prints the conflicted paths; resolve each blob (`git show <side>:<path>`), write the resolution with `git hash-object -w`, put it in a temporary index (`GIT_INDEX_FILE=$(mktemp)`; `git read-tree $T`; `git update-index --cacheinfo`), `git write-tree`, `commit-tree`, push. Keep both sides' intent; when two agents changed the same line, the newer commit wins unless it is obviously wrong.
 
-A single commit onto main (e.g. a dirty file set): pin `BASE` the same way → `git hash-object -w <file>` → temp index from `$BASE` (`GIT_INDEX_FILE=$(mktemp -u) git read-tree "$BASE"`) → `update-index --add --cacheinfo` → `write-tree` → `commit-tree -p "$BASE"` → push. After every push, `git diff --stat "$BASE" "$C" --diff-filter=D` must list only deletions you intended: an unexpected deletion means you carried a stale tree.
+A single commit onto main (e.g. a dirty file set): pin `BASE` the same way → `git hash-object -w <file>` → temp index from `$BASE` (`GIT_INDEX_FILE=$(mktemp -u) git read-tree "$BASE"`) → `update-index --add --cacheinfo` → `write-tree` → `commit-tree -p "$BASE"` → push. Before every push, `git diff --name-only "$BASE" "$C"` must list only the files you meant to change (deletions and modifications alike): an unexpected file means you carried a stale tree.
 
 ## Dirty files in the shared checkout
 

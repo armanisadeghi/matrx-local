@@ -253,6 +253,24 @@ from a plan:
 Open: whether rule 5 also covers the row a bug's fixer adds under §8b
 ([CFL-383](/operations/conflicts.md)). Until he answers, §8b stands as written.
 
+## 8d. Chains, jobs and failures: read the branch your work reaches
+
+- Writing, extending or reviewing a chain test of a server area → read [chain-tests.md](./chain-tests.md):
+  what stays real, the shared stand-ins, the file's shape, admission, the speed budget, the report.
+- Adding or changing a CI job that runs tests, a test red on main, or a slow job → read
+  [suite-in-ci.md](./suite-in-ci.md): one process per area, the Self-healing feed, the three endings,
+  finding the real cost.
+- Running a planted break → `plant.py --help` (proof: `plant_selftest.sh`).
+- Editing this skill → [evals.md](./evals.md) holds its proof runs; rerun them.
+
+Three rules from those files bind every test, chain or not:
+- **A double replaces a store, the model, the network or the clock.** List the file's doubles before
+  you offer it; anything else on the list is replaced with our real code (§4).
+- **A test waits on its condition and runs in well under a second.** Run `--durations=10` and explain
+  every line over one second before you offer the file.
+- **A planted break counts only with its red message quoted,** from an assertion that names the harm
+  to a person.
+
 ## Reject on sight — the four failure modes and their cousins
 
 - **Tautology:** asserting what the fixture set up; `assert True`, `is not None`, `toBeDefined()`,

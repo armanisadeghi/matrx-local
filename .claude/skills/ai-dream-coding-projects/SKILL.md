@@ -169,7 +169,7 @@ large project is split once, carefully, into lanes that any agent can run from i
   Arman that I can answer in a word.
 - **Every finished task is a check-in:** the lane file, pushed to main, from whatever machine or
   harness the lane runs on. Chat reports are not check-ins.
-- **Alarms are computed from the check-ins.** 24 hours quiet, 48 hours stuck and free to take, 72
+- **Alarms are computed from the check-ins.** 12 hours quiet, 24 hours stuck and free to take, 72
   hours abandoned. Every session start shows them, and the sweep acts on them and tells me; an
   abandoned lane also sends me one text. A lane
   waiting on me, or one I command that I have not started, is never taken; I am reminded.

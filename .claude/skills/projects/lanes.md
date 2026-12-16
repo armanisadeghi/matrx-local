@@ -13,16 +13,41 @@ agent, in Claude Code, Codex or a cloud session, gets the same result by followi
 
 | You were told | Read |
 |---|---|
+| "work on project X" with no lane named, or you were pasted a `--project-prompt` message | §0 |
 | "take lane X", or you were pasted a lane's starting message | §1 |
 | a session start or the board shows a stuck lane | §2 |
 | "split this project into lanes", or a project has stopped moving because it is too big | §3 |
 | "where do the lanes stand" | §4 |
 
+## 0. Pick up whatever is free
+
+Nobody assigns lanes. Arman pastes one message into any agent on any account:
+`project_board.py --project-prompt <project>[,<project>]` prints it.
+
+1. Pull main. Run `python3 common-docs/meta/scripts/project_board.py --take-next <project>[,<project>]`.
+   It reads main, takes the best free lane exactly as `--take-lane` does (claim pushed and confirmed
+   on main), and prints the lane, its file and its first workable task. If another session took that
+   lane first, it takes the next free one.
+2. Work the lane by §1 from step 2. When it has no workable task left, check in (`--status done` or
+   `waiting`) and run `--take-next` again. Stop only when it prints `NOTHING FREE`; it also prints
+   what each lane waits on.
+3. You may run your own Sonnet helper agents inside your lane. The project's lead is named on its
+   card; you never need to ask it before you start.
+
+**Free** means: a workable task, AND no holder or a holder who lost it (24 h with no check-in),
+AND not waiting on Arman, AND not done. A lane `commander: arman` that nobody started stays his.
+Order: a `priority: <int>` line in the lane's front matter (lower first); then lanes whose holder
+lost them, worst first; then unheld lanes, most workable tasks first.
+
+`--room <project>[,<project>]` prints one line: held and moving, free to take now (that many more
+sessions can start), waiting on Arman, waiting on something else, then the free lanes by name.
+`--json` gives the same. The published copy (`--publish`) carries each lane's `room` in its data.
+
 ## 1. Hold a lane
 
 1. Pull main. Run `python3 common-docs/meta/scripts/project_board.py --take-lane <project>/<lane>`.
    No session id in your environment: add `--session "<harness> <conversation id>"`.
-   `TAKEN` means another session holds it and its clock is under 48 hours. If Arman gave you this
+   `TAKEN` means another session holds it and its clock is under 24 hours. If Arman gave you this
    lane in this chat (he pasted its starting message, or the earlier holder was your own session before
    a restart), that is his order: run it again with `--force`. Otherwise tell him who has it and stop.
 2. Read the lane file in full. It is the plan. The chat is not, and the project's long pages are
@@ -39,6 +64,7 @@ agent, in Claude Code, Codex or a cloud session, gets the same result by followi
       That saves the lane file and pushes it to main. It is the check-in the alarms read, and the
       only thing that counts as one. Read what it prints: "pushed to main" is checked against main
       itself; anything else means nobody can see your work yet, so fix that before the next task.
+      "CONFLICT" names the lines you and main both changed: settle them in the file, then check in again.
       On the shared checkout the push goes through `scripts/push_paths.sh`'s batch queue, so on a busy machine it can
       wait minutes behind other lanes' pushes: let it run, never hand-edit the lane's front matter instead.
 4. **You may stop only when one of these is true:**
@@ -81,8 +107,8 @@ time since the lane's last check-in on main, or since its present holder took it
 
 | Hours | The board says | What you do |
 |---|---|---|
-| 24 | QUIET | If it is your lane: check in now. If not: nothing yet. |
-| 48 | STUCK: free to take | If Arman has given you no task in this chat, take it (§1). The old holder loses it, and you get a fresh clock. |
+| 12 | QUIET | If it is your lane: check in now. If not: nothing yet. |
+| 24 | STUCK: free to take | If Arman has given you no task in this chat, take it (§1). The old holder loses it, and you get a fresh clock. |
 | 72 | ABANDONED: take it now | No task from Arman in this chat: take it now (§1). Working on something he gave you: keep that, tell Arman in one line which lane and who had it, and start a session on it with `--lane-prompt` if your harness can start sessions. |
 
 - **A lane that says waiting while a task is workable is on the clock like any other.** The board

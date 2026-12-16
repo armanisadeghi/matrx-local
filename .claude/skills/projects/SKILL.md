@@ -132,13 +132,16 @@ Part of a coding project? The rules live in [ai-dream-coding-projects](/skills/a
     - **The holder never accepts its own work.** A row of the project's bar or register closes only
       on the yes of an agent that did not do the work (rules 7 and 8).
     - **Alarms are computed, never written.** The clock runs from the last check-in, or from the
-      moment the present holder took the lane when that is later. 24 hours: quiet. 48 hours: stuck,
+      moment the present holder took the lane when that is later. 12 hours: quiet. 24 hours: stuck,
       and any agent may take it. 72 hours: abandoned; an agent with no task from Arman takes it at
       once, and an agent that has one tells him in one line and starts a session on it where its
       harness can. A lane waiting on Arman, and a lane he commands that nobody has started, are
       his: never taken, and he is reminded. Every session start shows the stuck lanes, and the sweep
       acts on them and tells him. A lane that reaches 72 hours also sends him one text.
-    ([his words](/policies/VISION.md#ai-dream-coding-projects), 2026-11-24.)
+      Nobody assigns lanes: a session runs `--take-next <project>`, which takes the best free lane
+      and pushes the claim at once, and `--room` says how many more sessions can start.
+    ([his words](/policies/VISION.md#ai-dream-coding-projects), 2026-11-24; the 24-hour clock and
+    self-assigned lanes, [2026-12-15](/projects/surface-declarations/VISION.md).)
 <!-- rules:stamp-end -->
 
 The board is one command, computed fresh each run from the cards, the checkers' files and git:

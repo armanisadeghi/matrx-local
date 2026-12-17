@@ -362,13 +362,12 @@ chain-tests.md §7, the reader removes, after a plant at the caller. No fresh-ag
 Incident. The agent-building scope took 115 s for 570 tests with no line over 13 s; setup alone summed to
 69 s. Every test rebuilt three or four settings engines in the root conftest, each parsing a 685 KB file.
 Parsed once per file version (commit 910f6817453c): 54 to 62 s, same 570 passed, forwards and reversed.
-Run by agent `adafe08d43cf7d096`. Rule added: suite-in-ci.md §4 steps 6 and 7. No fresh-agent reps run.
+Rule added: suite-in-ci.md §4 steps 6 and 7. No fresh-agent reps run.
 
 ## S8 — a folder no job ran (2026-12-16)
 
 Incident. `aidream/services/runtime/tests` had 40 failing tests of 2,785 and `aidream/testing/tests` 10; no
-workflow runs either. Sorted by cause (agents `ad367f0fd13e08c4f`, `a616a0364fee07fd3`, `a30d497eecb804934`,
-`afce72c9575c639ac`): 20 hand-made fakes behind a signature change, one swallowing a `TypeError`; 1 real
+workflow runs either. Sorted by cause: 20 hand-made fakes behind a signature change, one swallowing a `TypeError`; 1 real
 defect (two standing queues the 31-day backstop would have closed, commit 7371ed44145f); 1 leak of four
 process-wide stream hooks; 9 that need the database; 2 shrink-only lists naming files a purge had removed.
 Folder green offline: 2,782 passed. Rules added: chain-tests.md §2 (held fakes, `*_live.py`, restore what

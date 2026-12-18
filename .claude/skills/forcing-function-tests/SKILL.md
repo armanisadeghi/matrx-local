@@ -97,7 +97,9 @@ a frame guard reached `main` deleted; DD-158). So: prove RED by injecting the we
 and the app they sit in, so jest or vitest runs the copy's code on the checkout's installed deps),
 deleted when the proof is done. Never a
 whole-repo export, a full `apps/` copy or a fresh install per attempt (each was 2-7 GB; 1.15 TB piled up by
-2026-11-13), never a worktree. If the real file must be touched, weaken and restore in the SAME tool call,
+2026-11-13), never a worktree, and never a folder copied whole by hand (`shutil.copytree`, `cp -R`): a
+`node_modules` link inside it loops through the workspace packages and fills the disk (160 GB in a day,
+2026-12-17). If the real file must be touched, weaken and restore in the SAME tool call,
 then verify the restore.
 
 ## 5. Fixtures: captured, complete, typed

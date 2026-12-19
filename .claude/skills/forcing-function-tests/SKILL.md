@@ -219,8 +219,7 @@ suite was cut from ~42,000 files because most were duplicates, ran nowhere, or c
 
 ## 8b. Every bug gets an escape review (Arman, 2026-12-08)
 
-His words: "every new bug needs to have someone go back and look at the code base and see why the test
-didn't cover that item." Whoever fixes a bug answers, in the fix commit, one line starting `Escape:`:
+His words: [real-tests VISION](/operations/real-tests/VISION.md) (2026-12-08). Whoever fixes a bug answers, in the fix commit, one line starting `Escape:`:
 1. **Which line of the list broke** ([MUST-NEVER-BREAK](/operations/real-tests/projects/test-cut/MUST-NEVER-BREAK.md)).
    No line fits and the bug hurt a person, lost data, money or access → add the line.
 2. **Why nothing went red:** no test at that seam · a test existed but stubbed the part that broke ·
@@ -233,8 +232,7 @@ a build's requirement is not written.
 
 ## 8c. A build's tests come first, from another agent (Arman, 2026-12-09)
 
-His words: "I have a new rule that agents don't write tests for their own code. So I want tests written
-before." ([agent-unified-data VISION](/projects/agent-unified-data/VISION.md), bar 31.) For work built
+His words: [agent-unified-data VISION](/projects/agent-unified-data/VISION.md), bar 31. For work built
 from a plan:
 1. **The plan fixes the interface and numbers its requirements** before any code: the names the tests
    call, and one checkable sentence per requirement. A requirement that needs the live system is marked

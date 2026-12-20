@@ -142,6 +142,8 @@ plan or a chat gets reversed later by an agent who never read why it was made.
 
 - **Every project keeps its decisions in one file beside the vision** (`DECISIONS.md` in the node). Each one
   says: what was decided, who decided it (me or an agent), the reason, and what was rejected and why.
+  It holds no evidence: name the test that proves it; walk logs, row counts and measurements stay in `tmp/`
+  ([docs skill §4](/skills/docs/SKILL.md)).
 - **A fork in how something is built or where its data lives is never settled inside a plan.** Bring it to me
   as its own single topic, with your recommendation and reason (§15).
 - **Before proposing to change a decision, read its entry.** Quote the reason, say what is now different, and

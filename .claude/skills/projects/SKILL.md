@@ -75,8 +75,7 @@ Part of a coding project? The rules live in [ai-dream-coding-projects](/skills/a
    card in front of you at every start, reset and message: open it first, answer against it, and
    update `next` and `waiting_on` before ending each turn (rulebook §14).
 4. **The card is updated when a step lands, not at the end.** A session can die without warning, so
-   `next` always names the step after the last one pushed, in one sentence rewritten in place: an earlier `next` is
-   deleted, never kept as an EARLIER paragraph. A card is never left for a wind-down.
+   `next` always names the step after the last one pushed. A card is never left for a wind-down.
 5. **His words are kept once, and captured where he says them.** The agent he is talking to adds
    what he said to the `VISION.md` that already serves the project (its own, else the nearest one
    above it), verbatim and dated, in the same turn, and records `origin` on the card the first time.

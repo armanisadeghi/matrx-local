@@ -151,6 +151,8 @@ he asks. It is the one part that needs judgment, so do it carefully once.
      that needs access says how to get it. The last task has an agent that did not do the work
      check each finished row before it is closed.
    - **Needs Arman:** anything already known.
+   A `lane:` line in front matter is what makes a `lanes/*.md` file a lane on the board. A work file kept
+   beside the lane files (findings, a census, a yardstick) names the lane it serves as `for_lane:`, never `lane:`.
 5. **Every task in the project belongs to exactly one lane.** Check by listing the project's open
    items against the lanes' Owns sections; an item in no lane gets a lane or a line saying who has it.
 6. **The project's front page gets a `## Lanes` section:** one line per lane with a link to its

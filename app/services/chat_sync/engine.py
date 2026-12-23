@@ -1246,6 +1246,33 @@ class ChatSyncEngine:
         remote_ts = str(remote_updated_at).replace("Z", "+00:00")
         return "deferred" if local_ts <= remote_ts else "skipped"
 
+    async def _with_stored_prompt(self, remote: dict[str, Any]) -> dict[str, Any]:
+        """A conversation row whose prompt the cloud stores once (``system_prompt_id``, no text).
+
+        The mirror keeps the text itself: its own copy when it has one, else the
+        cloud's access-checked lookup. It never writes the empty value over text.
+        A failed lookup raises, so the pull retries the page.
+        """
+        remote = dict(remote)
+        prompt_id = remote.pop("system_prompt_id", None)
+        if not prompt_id or remote.get("system_instruction") is not None:
+            return remote
+        local = await get_db().fetchone(
+            f'SELECT system_instruction FROM "{_SCHEMA}"."conversation" WHERE id=?',
+            (str(remote.get("id")),),
+        )
+        text = local["system_instruction"] if local is not None else None
+        if text is None:
+            text = await self._client.rpc(
+                "conversation_system_instruction",
+                {"p_conversation_id": str(remote.get("id"))},
+            )
+        if text is None:
+            del remote["system_instruction"]
+        else:
+            remote["system_instruction"] = text
+        return remote
+
     async def _apply_remote_row(
         self, table: str, remote: dict[str, Any], *, source: str
     ) -> bool:
@@ -1258,6 +1285,8 @@ class ChatSyncEngine:
         spec = MIRROR_TABLES[_SCHEMA][table]
         pk = spec["pk"][0]
         db = get_db()
+        if table == "conversation":
+            remote = await self._with_stored_prompt(remote)
         decoded = decode_remote_row(_SCHEMA, table, remote)
         row_id = decoded.get(pk)
         if row_id is None:

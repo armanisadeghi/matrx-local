@@ -49,6 +49,12 @@ a locally newer row is left to normal sync and does not keep recovery pending.
 The marker clears only after a complete pass with no deferred row or missing
 field.
 
+## Stored system prompts
+
+The cloud may hold a conversation's system prompt once and send `system_prompt_id`
+with no text. `_apply_remote_row` keeps the mirror's own text, else reads it through
+`chat.conversation_system_instruction`; it never writes the empty value over text.
+
 ## Changelog
 
 - 2026-08-23 — chat mirror writes now carry explicit conversation-scoped

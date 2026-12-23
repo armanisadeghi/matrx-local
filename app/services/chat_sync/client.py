@@ -104,6 +104,10 @@ class SupabaseChatClient:
             raise ChatSyncHTTPError(method.upper(), table, resp.status_code, resp.text)
         return resp.json() if resp.text else []
 
+    async def rpc(self, function: str, args: dict[str, Any]) -> Any:
+        """Call one function of the chat schema as the signed-in person."""
+        return await self._request("POST", f"rpc/{function}", json_body=args)
+
     # ------------------------------------------------------------------
     # Pull — incremental keyset pagination on (cursor_col, pk)
     # ------------------------------------------------------------------

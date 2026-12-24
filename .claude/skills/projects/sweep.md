@@ -68,9 +68,10 @@ Why it exists: a dead session cannot update its notes.
      `--lane-prompt <project>/<lane>` prints as its whole brief, plus "run the take with --force".
      It takes the lane and checks in itself. One per run; the rest are named in your report.
    - **Text him once per abandoned lane.** The board marks a lane `TEXT ARMAN` on the first run
-     after it passes 72 hours. For each, send ONE text with the `send_text` tool: the lane's
-     name, who held it, how long it has been quiet, and whether a session was started on it. No
-     mark, no text.
+     after it passes 72 hours. For each, send ONE text with the `send_text` tool: what the work is,
+     who had it, how many days it has been still, and whether a session was started on it. Say it
+     in his words, in the title too: "Work on the phone keyboard has stopped", never "lane",
+     "sweep", "72h+" or a file name. No mark, no text.
    - "says waiting but N tasks are not blocked", "says done but N tasks are open": on the clock
      like any other. Do not edit the file.
    - Waiting on Arman, or not started under `commander: arman`: his. First in the report.
@@ -89,8 +90,8 @@ Why it exists: a dead session cannot update its notes.
    the vision check's verdict if one ran; work with no project. Nothing changed and nothing waiting:
    say so in one line.
 8. **Tell him only when something new waits on him.** If this run found a question for him that
-   was not on a card before, or a lane that passed 48 or 72 hours since the last run (name the lane, its holder and how long), send ONE notification through the `notify_me` tool: the count and the
-   first question, plain words. Otherwise send nothing.
+   was not on a card before, or a lane that passed 24 or 72 hours since the last run (say what the work is, who had it and how long; never the word "lane"), send ONE notification through the `notify_me` tool: the count and the
+   first question, plain words, the title included ("3 pieces of work have stopped"). Otherwise send nothing.
 
 ## Limits
 

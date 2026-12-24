@@ -6,7 +6,7 @@ set -u
 HERE=${0:A:h}
 PY=${PLANT_PYTHON:-python3}
 $PY -m pytest --version >/dev/null 2>&1 || { echo "SELFTEST NEEDS pytest: set PLANT_PYTHON"; exit 2; }
-T=$(mktemp -d)
+T=$(mktemp -d) || { echo "no temporary folder: mktemp -d failed" >&2; exit 1; }
 export PLANT_STATE_DIR=$T/state
 cd $T && git init -q && git config user.email t@t && git config user.name t
 cat > sut.py <<'EOF'

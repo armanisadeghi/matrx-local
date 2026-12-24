@@ -69,6 +69,11 @@ owe one `real` run before calling an AI-backed flow done. [ai-test-mode](/polici
 
 ## 2b. Never test through General Chat
 
+**The server does this for you:** test work that starts General Chat or Badass Agent is answered by Test Reply (a chat)
+or Test Data Agent (a page), and several listed agents answer from saved answers. **When General Chat's or any agent's own
+answer is what you are building or judging, ask for `real`** (header `X-Matrx-AI-Test-Mode: real`, or `?ai_test_mode=real`),
+or you are judging the wrong agent. The list and every way to ask: [ai-test-mode](/policies/ai-test-mode.md).
+
 General Chat is for people who chat; a test gets its own super cheap, fast agent
 ([owner's words](/systems/chat/conversations/VISION.md)). When a test needs any AI reply, run **Test Reply**
 (agent `8a4b7c8e-144f-4391-b5f0-3d2cd2ecee0f`, plumbing model, reasoning low, 1500 output tokens,
@@ -99,6 +104,6 @@ fix that does not depend on the model's reasoning. Rules:
 ## 5. Where the answer comes from
 
 One function, `ai.test_model_choice(purpose, provider)`, computed from the live catalog (active,
-priced offerings only). Knobs under `ai.test_models` override it: `plumbing_model`,
+priced offerings only). Knobs under `ai.test_models` override it (its other knobs are the test defaults in ai-test-mode): `plumbing_model`,
 `provider_models`, `intelligence_model`, `restricted_min_cost_rating`, `restricted_name_pattern`.
 Reviewed monthly; the catalog changes, so never hard-code the answer in a test.

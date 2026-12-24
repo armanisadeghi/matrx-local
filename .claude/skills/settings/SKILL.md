@@ -42,6 +42,7 @@ Done when: the key is a generated one, no `??`, `or`, `declared_default=` or con
 ## 3. Add a setting
 
 1. Add a register row (feature, key, type, default, range, `basis`, `review_due`, and `overridable_by`: `'{}'` unless a level should change it). Skill `database-changes` and [feature knobs](/systems/platform/feature-knobs/FEATURE.md) hold the row's rules.
+   Write `basis`, `reason` and `set_by` with roles, never a person's name: "the owner has not reviewed this number", not "Arman ..." (law 18; `scripts/check_audience_neutral_live.py --live` flags names in knob rows).
 2. Regenerate the keys and shipped defaults with the codegen command named in [CONTRACT §8.1](/systems/account/settings/projects/unified-settings-platform/CONTRACT.md). Never edit a generated file.
 3. Read it as in section 2. Delete the constant you were about to write.
 4. If a person or organization may change it, it needs a place on a settings screen, never a one-off control.

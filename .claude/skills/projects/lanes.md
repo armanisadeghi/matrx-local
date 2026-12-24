@@ -113,7 +113,8 @@ time since the lane's last check-in on main, or since its present holder took it
 
 - **A lane that says waiting while a task is workable is on the clock like any other.** The board
   says so. Taking it means doing those tasks.
-- **An abandoned lane sends Arman one text**, from the sweep, the first run after it passes 72 hours.
+- **An abandoned lane sends Arman one text**, from the sweep, the first run after it passes 72 hours, saying
+  what work stopped, never "lane".
 - **A lane waiting on Arman is never taken.** At 72 hours the board says to remind him: put its
   one line in front of him.
 - **A lane that says done with a task open** is on the clock too. Taking it means finishing the tasks.

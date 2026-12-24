@@ -51,6 +51,8 @@ real data, an account only he holds, or his eyes on a real screen.
    onboarding step, a starter kit, or a knob with a default ([ask the boss](/policies/talk-to-arman-like-a-person.md)).
 0a. **Is it a step the task he gave already needs?** Then it is approved: do it, never ask
    ([rule 3a](/policies/talk-to-arman-like-a-person.md)). Could he plausibly say no? If not, it is not a question.
+0a-2. **Is something stuck in the area you run?** Clear it, whoever started it, and report one line. Never ask
+   ([rule 3b](/policies/talk-to-arman-like-a-person.md)).
 0b. **Does any answer change what he will see?** If not, decide and record it.
 0c. **Is it "who pays for this?"** Never ask. The person or organization the work is for pays; the platform only when no one can be named ([spend rules §6](/policies/ai-model-and-spend-rules.md)).
 0d. **Is it an agent for him to create, build, bind or test, or a form asking him for values?** Never hand him that. Create the agent, get it working and prove it yourself (the route: [agents make mandates](/policies/agents-never-author-agents.md)); hand it to him only once it holds real data he can test, as something he can read and use. A form that asks for the agent's own inputs is not that ([his words, 2026-11-28](/policies/VISION.md#talk-to-arman-like-a-person)).

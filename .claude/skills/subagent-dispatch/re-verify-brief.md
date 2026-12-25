@@ -16,6 +16,8 @@ A FRESH seat every time — never the implementer, never the reviewer that raise
 the live surface) and Verdict B (doctrine/quality from the fix diff) as two separate headed sections,
 after the finding-by-finding list. A reopened finding answered with one merged list has lost Verdict B.
 
+Never print environment variables. For names use `bash -c 'compgen -e'`; `env | cut` leaks multi-line values.
+
 Findings under verification (verbatim, one per bullet): [FINDINGS]
 Brief: [PATH] · Report (fix appended): [PATH] · Fix package (fix commits only): [PKG] · Build: [SHA]
 

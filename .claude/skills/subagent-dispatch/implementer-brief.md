@@ -42,6 +42,9 @@ Exclusive paths: [globs]. Touch nothing else. Shared checkout: `git add <explici
 **Commit and push each unit as you finish it, not all at the end** — an agent killed mid-run (spend
 limit, crash) loses everything it never pushed, and nobody ever learns it existed.
 
+## Secrets
+Never print environment variables. For names use `bash -c 'compgen -e'`; `env | cut` leaks multi-line values.
+
 ## Do
 1. Build exactly the brief — no extras, no parallel implementations (search for what exists first).
 2. Defect class found inside the brief → root cause (`diagnose`), census limited to the brief's scope,

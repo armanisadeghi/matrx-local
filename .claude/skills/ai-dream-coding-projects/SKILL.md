@@ -27,7 +27,8 @@ timestamp: 2026-11-21T00:00:00Z
      agent on 2026-11-21 for his 2026-11-21 cloud-development vision
      (/systems/architecture/agent-machine-setup/VISION.md), pending his review; no rule was made stricter. §3d and its §17 rows were
      added by an agent on 2026-11-24 from his words that day (same VISION.md section), pending his review. "Taking an existing project" and the 2026-12-03 wording in §2, §3, §3b, §3d, §7 and §14 were
-     added by an agent on 2026-12-03 from his 2026-11-19 words (connectors-and-plugins VISION.md), pending his review. Open work on this skill:
+     added by an agent on 2026-12-03 from his 2026-11-19 words (connectors-and-plugins VISION.md), pending his review. §7a and its §17 row were
+     added by an agent on 2026-12-25 from his words that day (same VISION.md section), pending his review. Open work on this skill:
      /systems/platform/docs-system/projects/ai-dream-coding-projects-rollout/README.md -->
 
 # AI Dream coding projects
@@ -245,6 +246,17 @@ An item counts only when all three are yes. The percentage of items that count i
 
 Only an agent that did not build the work counts: the vision check (`VISION-CHECK.md`, [projects](/skills/projects/vision-check.md)) or an [on-track](/skills/on-track/SKILL.md) run. Anyone else who is asked how done a project is quotes the last check's verdict on line 1 and its count, with its date, or says none has been run ([projects rule 7](/policies/projects.md)). So a lead never writes a status table of the bar's lines on the project page. A to-do line is deleted by whoever did it, once live (§3b); a line of the bar is closed only by that independent check.
 
+## 7a. Have the plan attacked, then the work
+
+*(Agent-added 2026-12-25 from his words that day, same VISION.md section, pending his review: "we need to focus on doing adversarial reviews as often as possible to ensure mistakes are caught and we should have plans attacked and improved as well.")* An attacker is an agent that did not do the work. Its job is to prove the work wrong.
+
+- **Plans.** Before you build from a plan, split a project into lanes or change these rules, have it attacked ([plan-attack](/skills/plan-attack/SKILL.md) says how) and improve it with what holds up. While the attack runs, do only work the plan cannot change. A plan already marked `Attacked` is attacked again only where it changed.
+- **Finished work.** Have every finished piece attacked before you call it done: code, data, docs, doc clean-ups, merges and closes ([subagent-dispatch](/skills/subagent-dispatch/SKILL.md) §3). The attacker uses it on the live site; docs are read on main. After a clean-up, merge or close it compares before and after for anything lost: my words, open lines, decisions, links. On a close, the vision check (§7) still judges whether the vision is met.
+- **When in doubt, attack.** Skip only what has nothing to get wrong: a typo, a repaired link, a mark or card update, archived test data. Small pieces finished together can share one attacker.
+- **Findings.** Confirm each one, fix what is real, and have a serious fix attacked again, within the limits in subagent-dispatch §4.
+- **Cannot start an attacker?** If another agent started you, report "not attacked" and it arranges one. Otherwise add a to-do line (§3b), `Attack <commit or plan>`, for an agent that did not do the work, and carry on.
+- **Push as usual (§18).** Only the word "done" waits. Tell me in one line what the attack found, what changed and what is still wrong.
+
 ## 8. Split off parts that need their own vision
 
 We often realize part of the vision should really have its own vision doc, so it becomes another project.
@@ -361,6 +373,7 @@ Every turn, while you work on a project (added 2026-11-18, approved by Arman):
 | A whole existing feature to audit, finish or overhaul | [feature-deep-dive](/skills/feature-deep-dive/SKILL.md) |
 | One capability to add to a live feature | [build-sub-feature](/skills/build-sub-feature/SKILL.md) |
 | A plan to commit to | [plan-attack](/skills/plan-attack/SKILL.md), by an agent that did not write it |
+| Finished work, before you call it done | this skill, §7a, and [subagent-dispatch](/skills/subagent-dispatch/SKILL.md) §3 |
 | Work to hand to helper agents | [subagent-dispatch](/skills/subagent-dispatch/SKILL.md) |
 | A queue of tasks for the always-on fleet | [work-loop](/skills/work-loop/SKILL.md) |
 | A topic whose projects should be gathered into one, or started | this skill, §5a |
@@ -386,6 +399,8 @@ A how-to skill that disagrees with this rulebook is wrong: fix it to match, and 
    `bash scripts/push_paths.sh -m "<message>" <files>` instead of step 3; step 3 is for a clone only you use.
 2. Commit the exact paths you changed (`git add <path>…`), never `git add -A`, and never `git stash`, `git reset` or `git checkout -- .` over work you did not make.
 3. `git pull --no-rebase origin main`, then `git push origin HEAD:main`. Rejected because main moved: pull and push again. Never force-push main.
+   In a shallow clone (every cloud session) that plain push spends 25-68 s on your own machine packing before it sends anything, so main moves first and it is rejected:
+   push with `bash scripts/push_paths.sh`, or `. scripts/lib/shallow_fetch.sh && push_git push origin HEAD:main` (0.5 s; `--dry-run` never shows the wait).
 4. A push is not a release. Whether a commit is live is read from the deploy runs, not from the push.
 5. Commit and push in small pieces as you go, so nothing waits only in one machine's checkout.
 

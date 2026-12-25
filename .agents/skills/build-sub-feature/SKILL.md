@@ -38,7 +38,7 @@ Interview per [ask-arman](/skills/ask-arman/SKILL.md) §1 and §3 (prune, fronti
 
 Before designing or writing anything, establish from the actual code: what this lands inside, what consumes it, what it depends on, what already exists to reuse, and which of the world's best systems already solve this problem well. The standards below tell you what to look for; exploration is where you look.
 
-## Step 3 — Attack (when adding a contract, table, or cross-surface change)
+## Step 3 — Attack
 
 Write a ≤20-line design note in scratch and run `plan-attack` (one reviewer) on it before writing code.
 

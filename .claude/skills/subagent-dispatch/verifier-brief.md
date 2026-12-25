@@ -50,6 +50,9 @@ cost recorded. **State what the change does NOT add** (a migration, a dependency
 surprise one stands out. Inspect code outside the diff only for a named
 risk; name the risk and the check.
 
+## Secrets
+Never print environment variables. For names use `bash -c 'compgen -e'`; `env | cut` leaks multi-line values.
+
 ## Calibration
 Critical = broken, unsafe, or data loss. Important = cannot be trusted until fixed (missed target,
 swallowed error, duplicated logic, shim). Minor = polish. Something the brief MANDATED that this rubric

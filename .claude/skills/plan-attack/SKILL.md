@@ -25,7 +25,8 @@ plan before anyone proceeded. A self-review is not an attack: the author is blin
 
 | Plan | Attack |
 |---|---|
-| Single-surface sub-feature, no new contract/table | None — inline check: coverage + the placeholder list below |
+| Single-surface sub-feature, no new contract/table | 1 reviewer: BUILDABILITY, `standard` |
+| Project plan, lane split, or a change to the project rulebook ([§7a](/skills/ai-dream-coding-projects/SKILL.md)) | 2 in parallel: REGRET + BUILDABILITY, `standard` |
 | Sub-feature with a new contract, table, or cross-surface change | 1 reviewer, `standard` |
 | `feature-deep-dive` plan (every repo but matrx-ship) · scope list · register → build mode | 2 in parallel: REGRET + BUILDABILITY, `standard` |
 | campaign-pattern fleet brief set ([vision-to-briefs](/skills/campaign-pattern/vision-to-briefs.md)) | 1 BUILDABILITY reviewer per brief + 1 cross-brief CONTRACTS reviewer, `standard`; `deep` only for conflicting evidence or consequential design, reason stated |

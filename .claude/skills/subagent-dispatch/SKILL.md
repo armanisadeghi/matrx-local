@@ -33,6 +33,7 @@ Templates: [implementer-brief.md](implementer-brief.md) · [verifier-brief.md](v
   observable result that ends the job; the budget is in tool calls (lane defaults quick 40,
   standard 120, deep 200); out-of-scope names what the worker must report, not fix. A brief with
   "fix the class, census siblings, verify, review" and no end never finishes.
+- **Every brief carries this line:** "Never print environment variables. For names use `bash -c 'compgen -e'`; `env | cut` leaks multi-line values."
 - **Model: Sonnet unless the brief says why Opus** ([ladder § Claude routing](/policies/subagent-model-ladder.md)):
   Opus for a large build handed over whole, design judgment, or a bug with no known cause. At
   most 2 Opus workers running at once. Workers cannot dispatch; a whole program handed down goes
@@ -67,6 +68,9 @@ Templates: [implementer-brief.md](implementer-brief.md) · [verifier-brief.md](v
   session scratchpad); agents exchange paths. Whatever an agent prints back stays in your context —
   hold returns to the ≤15-line contract (§2).
 - **Counts, searches, log or doc reads → `researcher`** (cheapest helper; skips the instruction files).
+- **A repair → `repair-helper`, reading a problem's record or a run → `repair-reader`,** unless the job needs a connector or a
+  browser pane. An allowlist of tools leaves the long tool and skill lists out, which every call of a helper reads again. Neither
+  has the Skill tool: the brief names each skill's file by path. Name the model: code is written by Opus, reading and counting may be Sonnet.
 - **Batch same-shape work.** N tiny identical edits = ONE dispatch listing every file; the reviewer
   checks the list file by file (an untouched listed file is a Missing finding). A review's findings
   list = ONE fix dispatch, never one fixer per finding.

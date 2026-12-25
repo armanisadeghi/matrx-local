@@ -34,7 +34,12 @@ Part of a coding project? The rules live in [ai-dream-coding-projects](/skills/a
    lead: "<set by --claim: the session that has it now>"
    lead_since: "YYYY-MM-DD"
    origin: "<link or id of the conversation where Arman first described it>"
+   verdict: "<optional: finish | merge | new lead | waiting | drop>: <the reason, a few words>"
    ```
+
+   `verdict` says what should happen to the project next, and the project page filters by it. `merge`
+   names the project it goes into. An agent may write one; `merge` and `drop` are carried out only on
+   Arman's yes. (Agent-added 2026-12-24 from his words that day, pending his review.)
 
    `proposed` = a plan he has not approved. `ready` = approved, nobody has started. `building` = work
    under way. `paused` = parked on purpose; `waiting_on` says for what. `finished` = a vision check

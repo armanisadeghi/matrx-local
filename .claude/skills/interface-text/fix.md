@@ -63,6 +63,11 @@ You were given one batch: files, findings, and the exact replacement for each. Y
 | A tooltip prop named `hint` (the detector budgets it as visible secondary text) | Name tooltip props `info` or `tooltip` |
 | A confirm body split across spans, each in budget | The budget is the total of the spans |
 | Shortening a state line cut its subject ("Its records…"), its condition ("if you need one") or where to act ("on this tablet") (2026-12-05) | A short state line still names what it is about, when it applies, and where the person acts |
+| A state line claims more than the code knows ("the import is still running" when the stream only dropped) (2026-12-24) | Say what is known: "Lost the live view; still checking on the import" |
+| A result notice kept the destination and dropped the consequence ("Moved to Drafts" for a page that left the site) (2026-12-24) | Name both: "Taken off" + "Now in Drafts" |
+| "Replaces your list" where only the page showing the list is replaced (2026-12-24) | Name the exact thing that is replaced, archived or removed |
+| A raw code sample moved into a tooltip as if it were a definition (2026-12-24) | The tooltip says what the thing does; at most one short call as the example |
+| An InfoHint left as a loose child of a `flex-wrap` row, so it can wrap alone (2026-12-24) | Wrap the control and its hint in one `inline-flex` unit |
 | Deleting prose and leaving the newcomer nothing | Before deleting, name what a first-time user loses; that goes into an `InfoHint` on the label (one sentence) or a `FieldHelp` popover (`@ai-matrx/design-system/controls`) for a complex concept. Delete only author-facing text outright (Arman, 2026-10-10: tooltips always) |
 
 ## Recipes

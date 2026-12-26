@@ -166,7 +166,8 @@ with candidate as materialized (
     and queue.metadata->'triage'->>'lane' <> 'human_required'
     and queue.metadata->'triage'->'required_tools' @> '["browser"]'::jsonb
     and not (queue.metadata->'triage'->'required_tools' @> '["human_input"]'::jsonb)
-    and queue.metadata->'triage'->'assignment'->>'state' = 'ready'
+    -- `awaiting_review` on a row that is not `ready_for_human` is a repair handed back for review.
+    and queue.metadata->'triage'->'assignment'->>'state' in ('ready', 'awaiting_review')
     -- A run never re-claims a row it just returned: FAIL leaves the owner in place and
     -- changes-requested rows rank first, so without this line the next claim grabs it back.
     and coalesce(queue.metadata->'triage'->'assignment'->>'owner', '') <> '<stable agent/task label>'

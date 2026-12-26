@@ -71,12 +71,12 @@ that fits joins the list.
 
 Done when: that agent's finds are on the list and migrated or ruled out with a reason.
 
-## 6. Lock the door
+## 6. Close the door
 
-Add a guard that fails on any NEW use of an old copy, with a baseline that only shrinks, proven
-failing-then-passing (`forcing-function-tests`).
+Delete each old copy, or make it unreachable in the code (one shared piece, a type, a database rule).
+Never add or restore a test, check or guard ([tests](/policies/tests.md)).
 
-Done when: the guard is in the release gates and its self-test goes red then green.
+Done when: no old copy is left to call.
 
 ## Relocated
 

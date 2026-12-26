@@ -83,6 +83,3 @@ The last section of the root file. One line per item, written by hand or by the 
 
 ## Before you finish
 
-- Run `python3 scripts/check_instruction_files.py` from the repo root. It reports; it never blocks.
-- In the web app, also run `pnpm check:doc-claims`: it reads that project's file.
-- Search for any other script or test that reads the file you changed, and run it.

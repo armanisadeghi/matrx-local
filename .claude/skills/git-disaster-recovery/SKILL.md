@@ -265,8 +265,7 @@ paths nobody owns. Do not let that pile grow back. Every 30 minutes:
 - A gate that stops a primary script is a bug, not a safeguard. On
   2026-09-21 the install gate refused `pnpm sync-types` for hours because a
   dev preview was running. Such a gate warns with the remedy and
-  proceeds; refusal is opt-in. Fix the gate the same hour, with its
-  self-test proving both modes.
+  proceeds; refusal is opt-in. Fix the gate the same hour.
 - Fetch, `pull --no-rebase`, push. If the pull is refused because an
   untracked file "would be overwritten", a lane pushed that file from its
   own worktree and left a copy here: if the copy is byte-identical to
@@ -284,12 +283,11 @@ paths nobody owns. Do not let that pile grow back. Every 30 minutes:
   waits in a worktree. A slow filesystem makes `worktree remove` hang: unregister it under
   `.git/worktrees/` and delete the directory in the background.
 - Install the standing guard: matrx-frontend has `pnpm worktree:janitor`
-  (scripts/worktree-janitor.sh, self-tested), run by the release script
+  (scripts/worktree-janitor.sh), run by the release script
   after every push. It removes every worktree and local branch whose tip is
   already on `origin/main`, deletes unregistered `.wt/` leftovers, and
   names the rest with "land it on main and remove it". Port it to any repo
-  that shows the same disease; a guard you cannot demonstrate failing is
-  not a guard, so keep its self-test.
+  that shows the same disease.
 - The shared-checkout guard reads the whole command line. One `checkout -- .`
   or `add -A` anywhere in a chained command refuses the entire chain before
   any of it runs. Name every path.

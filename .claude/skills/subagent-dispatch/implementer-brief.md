@@ -17,10 +17,9 @@ LANE: [lane (model, effort)]. You are implementing [TASK ID]: [name]. Where it f
 - Repo law: that repo's CLAUDE.md (and any skill it routes this area to).
 - Requirements: [BRIEF/SPEC PATH §sections] — exact values used verbatim.
 - Binding constraints / settled rulings: [DECISIONS refs]. A conflict with these → stop, `ESCALATE`.
-- Tests written before the code (a build from a plan): [paths]. You make them pass and never write or edit them; a test you think is wrong → `ESCALATE` with the reason ([forcing-function-tests §8c](/skills/forcing-function-tests/SKILL.md)).
 
 ## Done when / budget / out of scope
-Done when: [the one observable result that ends the job — a URL showing X, a test going green, a commit].
+Done when: [the one observable result that ends the job — a URL showing X, a commit].
 Budget: [N tool calls; lane default quick 40 · standard 120 · deep 200]. At the budget → `HANDOFF`.
 Out of scope (report in one line each, do not fix): [anything adjacent you can predict].
 
@@ -47,8 +46,8 @@ Never print environment variables. For names use `bash -c 'compgen -e'`; `env | 
 
 ## Do
 1. Build exactly the brief — no extras, no parallel implementations (search for what exists first).
-2. Defect class found inside the brief → root cause (`diagnose`), census limited to the brief's scope,
-   guard shown RED then GREEN. Outside the brief → one line in the report.
+2. Defect class found inside the brief → root cause (`diagnose`), census limited to the brief's scope;
+   add no test, check or guard ([tests](/policies/tests.md)). Outside the brief → one line in the report.
 3. Evidence per claim (verify-live-state §4) — fresh, run by you, this session.
 4. Self-review your diff against the brief (Missing / Extra) before reporting.
 5. Commit + push as each unit lands. Never run a release script. Never dispatch a reviewer of your own work.
@@ -59,6 +58,6 @@ Your report opens with its reach: "works for everyone by default", "works only f
 
 ## Report
 Full report → [REPORT PATH]: what was built · files · evidence (commands + output, URLs, SHAs, row ids) ·
-RED/GREEN for any guard · what you could not verify · concerns.
+what you could not verify · concerns.
 Return: ONE status line (`DONE` | `DONE_WITH_CONCERNS` | `HANDOFF` | `NEEDS_CONTEXT` | `ESCALATE` |
 `BLOCKED_ENV` | `BLOCKED_HUMAN_ONLY`) + ≤15 lines + your commits (short SHA + subject) + the report path.

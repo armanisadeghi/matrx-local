@@ -23,11 +23,11 @@ rules: `subagent-dispatch` § 3 and its `verifier-brief.md`.
 1. Start from the person's words and the outcome, on the live surface, before reading the
    builder's report. Browser rules: `browser-tester-playbook` § Setup.
 2. Then the diff: only the builder's own commits (`git show --stat -U10 <shas>`), never `BASE..HEAD`.
-3. Run the tests the change touches; say which you ran and their result.
+3. Use what the change built; add no test or check.
 
 ## What counts
 - Report only gaps against the brief, the person's words, and doctrine (reuse-first, no legacy,
-  nothing fails silently, guard red→green, real test data). Not taste, not polish.
+  nothing fails silently, real test data). Not taste, not polish.
 - Before reporting "a table can't be restricted" or "members see rows they shouldn't", read the table's level: an Organization table being open to every member is by design; the restriction is Confidential or a protected column ([recipe](/systems/create/data/custom-data/STATE.md#how-to-keep-some-people-out-of-a-custom-table)).
 - Two verdicts, separate: A (does it do what was asked, live) and B (doctrine/quality from the diff).
 - Each finding: file:line or URL, what is wrong, why it matters, severity

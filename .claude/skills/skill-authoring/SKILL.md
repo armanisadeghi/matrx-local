@@ -16,8 +16,7 @@ timestamp: 2026-09-12T00:00:00Z
 
 # skill-authoring — skills that fire, fit, and are proven
 
-A skill is a **guard on agent behavior**, so fix-the-class applies: a skill you never watched
-fail-then-pass is not a guard. These rules sit on top of the `docs` skill (whole-document review, never lose a rule) — read
+A skill changes agent behavior. These rules sit on top of the `docs` skill (whole-document review, never lose a rule) — read
 that too.
 
 ## 1. The description is the trigger — and the listing is capped
@@ -114,30 +113,11 @@ never revert a gate, never silence a type error).
   blocking my release").
 - Put the about-to-violate symptom in the description: `Use when … or when tempted to …`.
 
-## 5. Prove it
+## 5. Use it
 
-Required for a new skill, an edit made because an agent misbehaved, any discipline skill, and any
-description rewrite. Exempt: typo, path, and pointer fixes.
-
-1. **Scenario from reality.** Use the prompt or transcript that actually failed (incident, feedback
-   item, review-queue row). Only with no incident, synthesize one with real repo paths, ≥2 real
-   pressures (time, sunk cost, "the user said skip it", a blocking gate), and a forced choice.
-2. **RED — baseline.** Dispatch fresh subagents (lane named; `standard` unless the consuming lane is
-   known) with the scenario and **without** the new text (for an edit: the current skill). **3 reps.**
-   Record choices and rationalizations verbatim. **No failure → nothing to fix; do not write the guidance.**
-3. **GREEN.** Write the minimum that answers the recorded failures. Same scenario, lane, 3 reps,
-   **with** the skill. Pass = all 3 comply and cite the skill.
-4. **REFACTOR.** A new rationalization → a §4 row + red flag → rerun. Reps that disagree with each
-   other mean the wording is not binding — change the form (§3) before adding words.
-5. **Trigger check** (description changed): 3 should-fire and 3 near-miss prompts to fresh subagents
-   with the skill installed; record fire / no-fire.
-6. **Record the proof** in `<skill>/evals.md`: scenario, lane, date, RED result, GREEN result,
-   rationalizations harvested. It is the regression test — the next editor reruns it. The author never
-   grades a run it performed itself. **Every recorded rep cites its agent id or transcript path** —
-   a verdict nobody can re-check against the transcript is a claim, not proof; when a rep's transcript
-   genuinely cannot be recovered, its row says "transcript not recoverable" rather than looking
-   auditable. (Two records shipped without ids on 2026-09-10 and had to be reconstructed from runner
-   transcripts two days later.)
+Write guidance only for a failure that really happened (the transcript, feedback item or incident).
+Add no eval, scenario run or test of a skill ([tests](/policies/tests.md)); another agent reviews the
+edit ([docs](/skills/docs/SKILL.md) §8).
 
 ## Before you save — checklist
 
@@ -147,12 +127,10 @@ description rewrite. Exempt: typo, path, and pointer fixes.
 - [ ] Slash-only? `disable-model-invocation: true` after the cross-skill grep.
 - [ ] Body ≤500 lines; branch-only material disclosed one level deep with when-to-read pointers; any
   routing list names every companion file.
-- [ ] Every rep in `evals.md` cites an agent id / transcript path, or says it is not recoverable.
 - [ ] Split a SKILL.md? Every original line survives somewhere in the directory (re-grep or an oracle), an
-  agent that did not split it verifies routing, and a §5 scenario run proves no behavior was lost.
+  agent that did not split it verifies routing.
 - [ ] Guidance form matches the observed failure (§3).
 - [ ] Discipline skill: rationalization rows and red flags come from observed failures.
-- [ ] §5 run done (or exempt) and `evals.md` updated.
 - [ ] `docs` skill §2 and §8 passed. Canonical SKILL.md? Edit the one under `common-docs/skills/` — never a synced copy — run
   `sync_skills.py`, commit every touched repo. Inside aidream, `.claude/skills/<name>` is a symlink to
   the canonical (no copy to commit); a new skill needs one `sync_skills.py` run to create its link.

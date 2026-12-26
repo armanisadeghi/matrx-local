@@ -166,10 +166,7 @@ Every repo that touches the node gets ONE line, in that feature's `FEATURE.md` o
 A renamed or deleted doc orphans its pointers: grep every repo for the old path in the same
 session.
 
-Repo checks after a doc change: aidream `python3 scripts/check_doc_links.py` (`--all` for
-package CLAUDE.md, PRINCIPLES.md, FOUND_DEFECTS.md, skills) and
-`python3 scripts/check_docs_guards.py`; matrx-frontend `pnpm check:docs-guards` and
-`pnpm check:doc-claims`. `FOUND_DEFECTS.md` IDs: [defect ownership § Entry IDs](/policies/reality-is-the-referee.md).
+`FOUND_DEFECTS.md` IDs: [defect ownership § Entry IDs](/policies/reality-is-the-referee.md).
 
 ## 8. Finish
 

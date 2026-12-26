@@ -134,8 +134,8 @@ needed (*"you are focused on the wrong things"*), and otherwise did not interfer
    handoff — that is the FLOOR. The BAR is independent, zero-authorship verification against the
    SPEC, on the deployed surface, with real identities driving real doors: verifiers try to BREAK
    things, pair every refusal-proof with a positive control that could fail, re-run every red
-   before believing it, and state which build every verdict ran on. **A test that feeds
-   manufactured data to its own author's code proves nothing and is filed as a defect.** Expect
+   before believing it, and state which build every verdict ran on. **Manufactured data run through its own author's
+   code proves nothing.** Expect
    verdicts to be overturned in both directions; that is the system working. Reviewer findings are
    leads too: reproduce each on the current build, check it against recorded rulings, then
    CONFIRM, REFUTE with evidence, or RULE — ledgered as `Ruling: <decision> — <why> — <cost if
@@ -148,7 +148,7 @@ needed (*"you are focused on the wrong things"*), and otherwise did not interfer
    - **Closing verifier + production sweep** — the held targets re-proven on the deployed SHA.
    - **The owner's own hands** — on the deployed surface; his phone catches what no agent can.
 4. **Fix the class** (law 3, [the laws](/policies/the-nine-laws.md)): `diagnose` before any fix,
-   guards per `forcing-function-tests`; a missing red-capable seam is itself the finding.
+   no new test, check or guard ([tests](/policies/tests.md)).
    **Type errors at any gate** (frontend `pnpm type-check`, `@ai-matrx/*`
    `pnpm typecheck`, dashboard `tsc`) are a fan-out under the frontend
    `type-safety` skill: one file per small agent, they never run `tsc`,
@@ -199,7 +199,7 @@ Each gate's exit is checkable; a campaign that skips a gate is the failure mode 
 | 5 | **Core** (serial) | The single critical-path core lands and certifies in order — never parallelized. |
 | 6 | **Fan-out** (parallel) | Lanes dispatched with exclusive file/schema ownership and frozen interfaces; shared inputs verified to exist BEFORE parallel dispatch (a bad ref fails here, not inside six agents). |
 | 7 | **First vertical (G2)** | One org runs one end-to-end path in production shape with real non-admin users — before the remaining lanes merge their surfaces. |
-| 8 | **Verification + defect rounds** | Per lane: D15 — explicit targets (a real user action on a real surface, never "tests pass") proven by a zero-authorship verifier on the deployed surface with real data, briefed with the owner's words and the outcome — never the builder's file list or path (a verifier that inherits the builder's frame is the builder's hands); conformance gates green; a review-queue row filed; reopen-on-fail is normal. The five-pass battery has run and the plan names each pass: breadth sweep, adversarial depth, hostile re-verify, closing verifier + production sweep, owner's own hands (Part 2 §3). Defects are fixed by class (Part 2 §4), never by instance. |
+| 8 | **Verification + defect rounds** | Per lane: D15 — explicit targets (a real user action on a real surface, never "tests pass") proven by a zero-authorship verifier on the deployed surface with real data, briefed with the owner's words and the outcome — never the builder's file list or path (a verifier that inherits the builder's frame is the builder's hands); a review-queue row filed; reopen-on-fail is normal. The five-pass battery has run and the plan names each pass: breadth sweep, adversarial depth, hostile re-verify, closing verifier + production sweep, owner's own hands (Part 2 §3). Defects are fixed by class (Part 2 §4), never by instance. |
 | 9 | **Close (G3)** | The closing report to the owner is what he will see doing what he described, with the ground-truth judge's last verdict beside it. Every target Met on independent evidence and confirmed LIVE (deploy trains carried it; verify the deployed SHA, never the pushed one); the rulings list delivered to the owner; the retro banked (Part 2 §5); handoffs deleted, register and docs groomed; residual follow-ups filed where they'll be seen. |
 
 ## Part 4 — Launching one (the owner's copy-paste protocol)
@@ -221,7 +221,7 @@ Each gate's exit is checkable; a campaign that skips a gate is the failure mode 
 
 - **A worktree per lane / merger subagents** — rejected by `policies/shared-checkout.md` ("the
   worktree is a tool, not a home"): held-back code goes stale and the deploy train builds `main`.
-- **Diff-only review as the definition of done**, self-run test suites as closure, the TDD
-  delete-and-restart ceremony, one-ticket-per-session, and human approval gates on every path —
+- **Diff-only review as the definition of done**, self-run test suites as closure, test-first
+  ceremonies, one-ticket-per-session, and human approval gates on every path —
   each contradicts done-means-done or near-zero owner involvement. Their clarity mechanisms were
   taken; their model of who owns correctness was not.

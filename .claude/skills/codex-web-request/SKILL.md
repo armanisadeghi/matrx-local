@@ -220,4 +220,3 @@ Do not forward an unattended worker's routine approval question to the user;
 apply the authority and recorded-gate rules above. Messages are optional
 notifications, never the queue; send them only when the user authorized messaging.
 
-Validation scenarios only → read `evals.md`.

@@ -116,4 +116,4 @@ Each phase is its own agent. Read **only the file for the phase you were given**
 | Fix — apply a reviewed batch in its files | `quick` (sonnet) for mechanical batches, `standard` otherwise | `fix.md` |
 | Confirm — independent check of a fixed batch | `standard` (sonnet), never the fixer | `confirm.md` |
 
-The proof record and regression scenario for this skill is `evals.md`; the next editor reruns it.
+

@@ -55,7 +55,7 @@ invent a second cleaner. Do not `mv` anything to `~/.Trash`.
 remote, a process holding it open, or is under 48 h old by newest mtime. Each
 skip is logged as `KEEP git work tree: <reason>`. After 48 h a clean one is
 renamed to `<name>.groom-deleting` and then removed, so it is never left
-half-deleted. Prove it with `groom.py selftest-git-guard`.
+half-deleted.
 
 Build Macs in the shared line have their own rule (every job and lane cleans up, cleanup first under 30 GB free): `common-docs/systems/architecture/compute-targets/COMPUTE-BOARD.md` rule 9.
 

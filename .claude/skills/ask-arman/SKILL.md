@@ -67,7 +67,9 @@ real data, an account only he holds, or his eyes on a real screen.
    mechanism: bring the mechanism.
 4. **Do the champions agree?** ([champions](/policies/champions.md)) Do what they do, name
    who, list it as "decided — override by number".
-5. **A human step?** His account, his screen, money, a credential → one guided session in chat
+5. **A key, token or password?** Search the Vault first, his personal one included, and use what you
+   find ([Vault rule 28](/systems/utilities/vault/FEATURE.md#rules)). It is a human step only when that finds nothing.
+   **Another human step?** His account, his screen, money → one guided session in chat
    ([rule 11](/policies/talk-to-arman-like-a-person.md)), not a question.
 
 The one exception: Arman saying "grill me" on HIS OWN plan. Then challenge his assumptions too,

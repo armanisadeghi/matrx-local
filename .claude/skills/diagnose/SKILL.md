@@ -22,8 +22,7 @@ name the command that shows this bug red, you are guessing.** Read the owning re
 the area's FEATURE.md first. Credential values never enter output.
 
 Siblings: scheduled queue patrol → `persistence-repair-patrol` (aidream, matrx-frontend, common-docs);
-wiring capture for an error class → `error-capture` (aidream, matrx-frontend); test quality →
-`forcing-function-tests`.
+wiring capture for an error class → `error-capture` (aidream, matrx-frontend).
 
 ## 0. Start from what the platform already captured
 
@@ -55,7 +54,7 @@ One command, already run with its output shown, that:
 - gives the same verdict every run (a flake: a pinned, high reproduction rate);
 - runs in seconds, unattended.
 
-Ways to build it, roughly in order: a failing test at a seam that reaches the bug · a script or
+Ways to build it, roughly in order: a throwaway script in `tmp/` or
 curl against a running server (dev-login / pre-authorized test accounts) · replay a captured
 payload or trace · a browser tool driving the real surface and asserting DOM/console/network · a
 differential run (last-good vs first-bad SHA, two configs, two users/orgs) · `git bisect run` when a
@@ -75,8 +74,7 @@ get deleted; they never count as closure.
 
 Watch the loop go red and confirm it is the user's failure, not a neighbouring one. Cut inputs,
 callers, config, data, and steps **one at a time**, re-running after each. Stop when removing any
-remaining element turns the loop green. The minimal repro shrinks the hypothesis space and becomes
-the guard.
+remaining element turns the loop green. The minimal repro shrinks the hypothesis space.
 
 ## 3. Localize the boundary before theorizing
 
@@ -111,14 +109,14 @@ nothing; one quoted this rule back and then listed five bare suspects.)
 Performance: logs mislead. Baseline measurement (same machine, known noise), then bisect; show the
 regression reproduces before hunting it in the tree.
 
-## 5. Fix the class, guard at the correct seam
+## 5. Fix the class
 
 With the cause confirmed: census siblings (grep the pattern, not the instance) and fix at the origin
-or the shared layer. Turn the minimal repro into a guard **at a seam that reproduces the real bug
-pattern**. If the only seam is too shallow (one caller where the bug needs the chain, a stub that
-owns the logic under test), a test there is false confidence — the missing seam is itself a finding:
-fix it or record it. Watch the guard fail, fix, watch it pass, then re-run the original
-un-minimised loop. Test quality: `forcing-function-tests`. Every fix commit carries an `Escape:` line saying why no test went red (its §8b).
+or the shared layer, so the whole kind of failure cannot happen again (a shared piece, a type, a
+database rule). Re-run the original un-minimised loop, then delete the throwaway script. Write what
+you learned in the feature's doc. Then find which of the 13 test sets should have caught it, why it
+did not, and send that set's manager the change you propose ([tests](/policies/tests.md) §6). Never
+add or restore a test, check, guard, probe or anything else that judges whether something is right.
 
 A retry, longer timeout, sleep, catch-and-default, or fallback without a proven cause is a symptom
 patch. When the investigation proves an external or timing cause, the handling announces itself
@@ -139,18 +137,19 @@ consequential design choice, packaged with evidence and a recommendation — nev
 - Reading code to build a story before the loop exists
 - More than one change per run
 - A sleep, retry, or wider timeout as the fix
-- "Tests pass" offered as closure
+- A green command offered as closure without using the thing
 - A diagnosis or ledger entry offered as the deliverable (finding it makes it yours)
 
 ## Done
 
-- [ ] Original loop green; guard failed then passed at a correct seam, or the missing seam is recorded
+- [ ] Original loop green
 - [ ] Siblings censused, each fixed or tracked
 - [ ] A previously silent failure is now captured structurally
 - [ ] Every `[DBG-…]` line and throwaway harness removed (grep)
 - [ ] Commit message states the confirmed cause and the hypotheses ruled out
-- [ ] Every touched type boundary is checked without suppressing introduced errors; meaningful
-  behavior tests prove the repaired path; introduced regressions are fixed
+- [ ] Every touched type boundary is type-checked without suppressing introduced errors; introduced
+  regressions are fixed
+- [ ] The feature's doc records the lesson; no test, check or guard added
 - [ ] Changed UI is exercised on the live site (after the release carrying the change, signed in as the agent member; admin pages as admin@admin.com); localhost only for a rapid fix-and-look loop while editing
 - [ ] Independent review is obtained when the change's risk or scope requires it
 

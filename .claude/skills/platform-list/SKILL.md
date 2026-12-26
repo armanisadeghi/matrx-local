@@ -61,7 +61,7 @@ A row and its file are deleted, together, in exactly two cases:
 Deletion is complete: the row, the file, and nothing else. No "deleted" line, no archive folder, no history
 file, no copy in a plan or handoff or register, no summary of what was here. The bundle log says only that the
 Platform List changed, never which item. Building any place that remembers what was on this list is
-forbidden, whoever asks. `check.py` in the folder enforces the shape; the docs lint runs it.
+forbidden, whoever asks.
 
 ## Owner line, one per tool
 

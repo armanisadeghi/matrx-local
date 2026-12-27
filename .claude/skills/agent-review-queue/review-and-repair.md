@@ -61,6 +61,17 @@ do it yourself without asking Arman. Preserve source edits and application data.
 On exit close only this run's tabs and restore changed viewport settings. Do not stop a healthy
 shared preview merely for cleanup.
 
+When the browser is `cloud_browser`:
+
+- Sign in on `www.aimatrx.com/login`, then answer the authenticator at
+  `www.aimatrx.com/auth/admin-verify?redirectTo=%2Fdesk`. On `manage.` the authenticator is refused
+  (`unsafe_destination`). Its answer may say `still_challenged` when it worked: try the page.
+- A signed-in browser keeps its desktop size: a screenshot asked for at 375 px came back at 1440 px. It has no
+  right-click and no keyboard shortcuts. Leave rows that need any of these to a reviewer who has them.
+- Older rows describe a header "Agents popover" and one confirm card per change. Now use the page's side chat. Changes
+  apply at once; cards come with chat menu + > Run settings > Agent actions > Always ask first.
+- After a change lands, press the chat's Undo and compare the open page with the saved record.
+
 Follow the browser selection rule above and prove the admin session before claiming a review row. While
 recovering access, continue safe prerequisite repair; do not label routine authentication
 failure a terminal blocker.

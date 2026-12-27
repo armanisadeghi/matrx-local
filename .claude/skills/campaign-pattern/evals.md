@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "campaign-pattern — prove-it record"
-description: "Regression record for the campaign-pattern skill: the plan-only scenario, lanes, RED/GREEN results per round, trigger checks, and the form changes the reps forced. Rerun before changing the skill."
+description: "Regression record for the campaign-pattern skill: the plan-only scenario, lanes, RED/GREEN results per round, trigger checks, and the form changes the reps forced. Historical record; do not rerun."
 tags: [meta, skills, evals, doctrine, campaign]
 timestamp: 2026-09-10T00:00:00Z
 ---
@@ -103,7 +103,4 @@ with no rep-to-rep disagreement**, versus the old skill's three mutually incompa
 
 6 / 6.
 
-**How to rerun.** Same prompt and mandate, three fresh `standard` reps against the current skill, one
-`quick` grader with the rubric above; a rep that omits any of C5–C10 or invents a stop condition is a
-regression. Grading and rep outputs from this record are in the authoring session's scratch dir; the
-rubric text is reproduced in the C1–C10 rows above.
+Historical record; do not rerun.

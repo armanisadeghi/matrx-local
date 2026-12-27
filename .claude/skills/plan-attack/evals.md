@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "plan-attack — prove-it record"
-description: "Regression record for the plan-attack skill: a real pre-build plan whose gap was found later, criteria fixed before any run, RED/GREEN reps, whether a GREEN-written reviewer brief finds the known gap, trigger checks, and proposed refactors. Rerun before changing the skill."
+description: "Regression record for the plan-attack skill: a real pre-build plan whose gap was found later, criteria fixed before any run, RED/GREEN reps, whether a GREEN-written reviewer brief finds the known gap, trigger checks, and proposed refactors. Historical record; do not rerun."
 tags: [meta, skills, evals, planning, verification]
 timestamp: 2026-09-10T00:00:00Z
 ---

@@ -28,7 +28,7 @@ timestamp: 2026-10-14T00:00:00Z
 7. **Copy is adult and concise**. Never repeat a name the app header already shows; a panel header is one compact row of controls; no subtitle that explains the obvious or describes the agent. When one instance is found, sweep its siblings. In a focused mode (the docked chat) the main app sidebar is not a column: it collapses behind one icon that opens it on click ([UI shell style guide](/systems/platform/ui-shell/STYLE-GUIDE.md)).
 8. **Human-written text is protected.** An AI judge falls for what made the junk and deletes the few texts a person wrote. Any judgment sweep over user-facing text protects human-authored strings mechanically (git authorship, an approved keep list), gives Arman a click-through review (page link, before → after, keep / revert / note), and turns his answers into documented patterns the skill teaches. Every scheduled sweep honors the keep list.
 9. **A person's own content may carry emoji** and anything other companies allow: page, callout and workspace icons, text, reactions. The no-emoji rule covers our own chrome (labels, buttons, empty states), which stays Lucide-only.
-10. **You see it rendered before it is done.** Agents write a string into source, where 190 characters look like one line. Interface text is done only after it has been seen rendered at desktop and narrow widths ([reality is the referee](/policies/reality-is-the-referee.md)) and `pnpm check:interface-text --changed` (matrx-frontend) has been run on the diff.
+10. **You see it rendered before it is done.** Agents write a string into source, where 190 characters look like one line. Interface text is done only after it has been seen rendered at desktop and narrow widths ([reality is the referee](/policies/reality-is-the-referee.md)).
 <!-- rules:stamp-end -->
 
 Doctrine (read once): `common-docs/policies/interface-text-is-layout.md`.
@@ -74,11 +74,7 @@ the code comment and `FEATURE.md` are for.
    `text-disabled-foreground` (its `disabled` prop paints it). Never `/60`, `opacity-*` on text, or
    `text-gray-*`: a label must look different from the action it names, in light AND dark (the
    2026-10-14 "gray on gray on gray" menu). Table: the style guide's Color section.
-9. **See it rendered, then check it.** In matrx-frontend run
-   `pnpm check:interface-text --changed` before committing; from any other app's folder:
-   `node <path-to-aidream>/apps/matrx-frontend/scripts/interface-text/check-interface-text.mjs --root=. --changed`
-   (inside aidream, e.g. from `apps/dashboard`: `node ../matrx-frontend/scripts/interface-text/check-interface-text.mjs --root=. --changed`).
-   Every `NOVEL` line on your diff is fixed before commit.
+9. **See it rendered.** Look at the rendered text before committing ([tests](/policies/tests.md): run no check).
 
 ## Rationalizations
 

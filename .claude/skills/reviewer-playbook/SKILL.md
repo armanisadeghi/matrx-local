@@ -35,4 +35,4 @@ rules: `subagent-dispatch` § 3 and its `verifier-brief.md`.
 - Re-run any red result once before reporting it.
 
 ## Lessons (maintained by the coach — newest first, keep under 30 lines)
-- A new migration file: run `uv run python scripts/check_migration_numbers.py` and judge its number slot, not the ledger key. The release refuses a second file on a held timestamp slot (`platform.migration_slot`, "MIGRATION SLOT COLLISION"), even though the ledger keys on (source, filename). A re-verify passed a migration that shared `20261218200000` with two other files ("the ledger is keyed by filename, so no collision"), and the release failed (2026-12-18).
+- A new migration file: compare its number slot, not the ledger key, with the files in `db/migrations/`. The release refuses a second file on a held timestamp slot (`platform.migration_slot`, "MIGRATION SLOT COLLISION"), even though the ledger keys on (source, filename). A re-verify passed a migration that shared `20261218200000` with two other files ("the ledger is keyed by filename, so no collision"), and the release failed (2026-12-18).

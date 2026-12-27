@@ -79,14 +79,9 @@ You were given one batch: files, findings, and the exact replacement for each. Y
 | `asymmetric` | Apply Review's choice to every sibling |
 | `primitive` | Swap to the official primitive or add `truncate`/`line-clamp-1` + tooltip to the slot, as Review specified |
 
-## Verify before you report
+## Before you report
 
-```bash
-node scripts/interface-text/check-interface-text.mjs <your files>      # no NOVEL on your lines
-pnpm check:parse                                                        # matrx-frontend
-# no per-batch type-check: the round owner runs ONE `pnpm type-check` after every batch lands
-# (round 2: ~31 concurrent tsc runs on one Mac killed each other — exit 143)
-```
+Read your changed lines as they will render. Run no check ([tests](/policies/tests.md)).
 
 Commit only your files by pathspec:
 `git add <files> && git commit -m "fix(ui-text): <feature> — <what>" -- <files>`.

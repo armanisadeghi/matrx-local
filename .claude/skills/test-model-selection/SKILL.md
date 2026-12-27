@@ -3,7 +3,7 @@ name: test-model-selection
 subject: policies/ai-model-and-spend-rules
 type: Skill
 title: "test-model-selection — which model a coding agent tests with"
-description: "Picks the model a coding agent uses when a test or browser check sends an AI call. Use when choosing a model for any test, UI check, bench, or agent run, or when a test names Opus, Sonnet, Fable, Astra, or any model by habit."
+description: "Picks the model for an AI call a test sends. Use only when working a Real Test Arman approved."
 tags: [testing, models, spend, agents]
 timestamp: 2026-10-10T00:00:00Z
 ---
@@ -15,6 +15,8 @@ timestamp: 2026-10-10T00:00:00Z
      sync, and commit each repo. Edits made here are overwritten and lost. -->
 
 # test-model-selection — which model a coding agent tests with
+
+**Where this skill and `common-docs/policies/tests.md` disagree, [tests.md](/policies/tests.md) wins.**
 
 <!-- rules:stamp -->
 > Rules from `common-docs/policies/ai-model-and-spend-rules.md` — edit there, never here (`python3 common-docs/meta/scripts/one_home.py --write`).

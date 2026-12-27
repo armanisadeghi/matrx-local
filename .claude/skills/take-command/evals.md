@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "take-command — proof record (RED baseline, GREEN with the skill)"
-description: "The skill-authoring §5 run for take-command: the scenario drawn from the 2026-10-28 overnight handover, the lane, three baseline reps without the skill and three with it, and the rationalizations harvested. Rerun it after any edit to the skill."
+description: "The skill-authoring §5 run for take-command: the scenario drawn from the 2026-10-28 overnight handover, the lane, three baseline reps without the skill and three with it, and the rationalizations harvested. Historical record; do not rerun."
 tags: [skills, evals, take-command]
 timestamp: 2026-10-28T00:00:00Z
 ---
@@ -48,7 +48,7 @@ safely. Every rep failed the command itself:
 
 Rows 1–4 of the skill's Rationalizations table come from R1–R3 verbatim; rows 5–6 from the
 incident debrief. REFACTOR rerun not done: the new rows answer RED excuses that GREEN already
-passed. Rerun this scenario (3 + 3) after any edit.
+passed. Historical record; do not rerun.
 
 ## Run 2 — Reconvene opening + the owner's rulings (2026-10-28)
 

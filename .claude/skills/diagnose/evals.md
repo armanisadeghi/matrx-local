@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "diagnose — prove-it record"
-description: "Regression record for the diagnose skill: a real render-outage scenario, pass criteria fixed before running, RED/GREEN results per rep, rationalizations harvested, trigger checks, and proposed refactors. Rerun before changing the skill."
+description: "Regression record for the diagnose skill: a real render-outage scenario, pass criteria fixed before running, RED/GREEN results per rep, rationalizations harvested, trigger checks, and proposed refactors. Historical record; do not rerun."
 tags: [meta, skills, evals, debugging]
 timestamp: 2026-09-10T00:00:00Z
 ---

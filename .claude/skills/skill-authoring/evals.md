@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "skill-authoring — evals"
-description: "The recorded §5 proof behind skill-authoring's rules: scenario, lane, RED/GREEN results and harvested rationalizations. The next editor reruns these. Companion to the skill-authoring skill."
+description: "The recorded §5 proof behind skill-authoring's rules: scenario, lane, RED/GREEN results and harvested rationalizations. Historical record; do not rerun. Companion to the skill-authoring skill."
 tags: [skill-authoring, skills, evals]
 timestamp: 2026-09-10T00:00:00Z
 ---

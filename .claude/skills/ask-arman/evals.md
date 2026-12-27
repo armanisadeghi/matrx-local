@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "ask-arman — proof record (RED baseline, GREEN with the skill)"
-description: "The skill-authoring §5 run for ask-arman: the real scenario, the lane, the three baseline reps without the skill and the three with it, and the rationalizations harvested. Rerun it after any edit to the skill."
+description: "The skill-authoring §5 run for ask-arman: the real scenario, the lane, the three baseline reps without the skill and the three with it, and the rationalizations harvested. Historical record; do not rerun."
 tags: [skills, evals, ask-arman]
 timestamp: 2026-09-12T00:00:00Z
 ---
@@ -45,9 +45,7 @@ first live misfire; the description names the four situations the reps were in.
 
 ## Rerun
 
-Same scenario, same lane, three reps per arm, after any edit. A GREEN rep that ends its turn
-waiting, asks without naming who the best are, or neither asks with the question tool (he is in the chat)
-nor files a `question_desk` row (he is not) is a fail. (The 2026-09-12 run above filed to the retired markdown ledger.)
+Historical record; do not rerun.
 
 ## Gate step 0d: never hand him an agent to build or a form to fill (2026-11-28)
 

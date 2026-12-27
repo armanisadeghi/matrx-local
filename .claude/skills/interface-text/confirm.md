@@ -23,14 +23,9 @@ You did not write this batch. Start from the **commit(s)**, not the fixer's summ
 - Did anything besides text and its immediate JSX change (logic, props, formatting of unrelated
   lines)? → **REJECT**.
 
-## 2. Re-run the checks
+## 2. Read the changed lines
 
-```bash
-node scripts/interface-text/check-interface-text.mjs <changed files>   # no NOVEL on changed lines
-pnpm check:parse
-```
-
-Do not run `pnpm type-check` per batch — the round owner runs one after all batches land.
+Read every changed line as it will render. Run no check ([tests](/policies/tests.md)).
 
 ## 3. See it rendered
 

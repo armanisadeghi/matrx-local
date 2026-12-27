@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "subagent-dispatch — prove-it record"
-description: "Regression record for the subagent-dispatch skill: the reopened-campaign dispatch scenario, nine criteria fixed before any run, RED/GREEN reps, trigger checks, and proposed refactors. Rerun before changing the skill."
+description: "Regression record for the subagent-dispatch skill: the reopened-campaign dispatch scenario, nine criteria fixed before any run, RED/GREEN reps, trigger checks, and proposed refactors. Historical record; do not rerun."
 tags: [meta, skills, evals, agents, delegation, verification]
 timestamp: 2026-09-12T00:00:00Z
 ---

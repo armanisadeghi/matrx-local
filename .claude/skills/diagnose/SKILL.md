@@ -114,9 +114,7 @@ regression reproduces before hunting it in the tree.
 With the cause confirmed: census siblings (grep the pattern, not the instance) and fix at the origin
 or the shared layer, so the whole kind of failure cannot happen again (a shared piece, a type, a
 database rule). Re-run the original un-minimised loop, then delete the throwaway script. Write what
-you learned in the feature's doc. Then find which of the 13 test sets should have caught it, why it
-did not, and send that set's manager the change you propose ([tests](/policies/tests.md) §6). Never
-add or restore a test, check, guard, probe or anything else that judges whether something is right.
+you learned in the feature's doc. Then close the gap that let it through: skill [testing](/skills/testing/SKILL.md) part A, from step 3.
 
 A retry, longer timeout, sleep, catch-and-default, or fallback without a proven cause is a symptom
 patch. When the investigation proves an external or timing cause, the handling announces itself
@@ -149,7 +147,7 @@ consequential design choice, packaged with evidence and a recommendation — nev
 - [ ] Commit message states the confirmed cause and the hypotheses ruled out
 - [ ] Every touched type boundary is type-checked without suppressing introduced errors; introduced
   regressions are fixed
-- [ ] The feature's doc records the lesson; no test, check or guard added
+- [ ] The feature's doc records the lesson; the gap in our tests is closed (skill `testing`, part A)
 - [ ] Changed UI is exercised on the live site (after the release carrying the change, signed in as the agent member; admin pages as admin@admin.com); localhost only for a rapid fix-and-look loop while editing
 - [ ] Independent review is obtained when the change's risk or scope requires it
 

@@ -3,7 +3,7 @@ name: test-model-selection
 subject: policies/ai-model-and-spend-rules
 type: Skill
 title: "test-model-selection — which model a coding agent tests with"
-description: "Picks the model for an AI call a test sends. Use only when working a Real Test Arman approved."
+description: "Picks the model for an AI call a test sends. Use when a test or grading run makes an AI call."
 tags: [testing, models, spend, agents]
 timestamp: 2026-10-10T00:00:00Z
 ---

@@ -47,7 +47,7 @@ Never print environment variables. For names use `bash -c 'compgen -e'`; `env | 
 ## Do
 1. Build exactly the brief — no extras, no parallel implementations (search for what exists first).
 2. Defect class found inside the brief → root cause (`diagnose`), census limited to the brief's scope;
-   add no test, check or guard ([tests](/policies/tests.md)). Outside the brief → one line in the report.
+   tests by the skill [testing](/skills/testing/SKILL.md). Outside the brief → one line in the report.
 3. Evidence per claim (verify-live-state §4) — fresh, run by you, this session.
 4. Self-review your diff against the brief (Missing / Extra) before reporting.
 5. Commit + push as each unit lands. Never run a release script. Never dispatch a reviewer of your own work.

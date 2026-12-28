@@ -63,7 +63,7 @@ Templates: [implementer-brief.md](implementer-brief.md) · [verifier-brief.md](v
   spec/vision sections BY PATH (never "read the whole plan"); interfaces and decisions from earlier
   tasks it cannot know; your resolution of any ambiguity you noticed; exclusive file ownership; the
   report-file path. Pasted session history is a defect.
-- **An interface brief names the rules and the catalogue.** Any brief that builds or changes a screen carries `common-docs/policies/one-ui-system.md` and `apps/shared/design-system/CATALOG.md` BY PATH, and requires before/after screenshots; a brief that converts or touches interface already there also carries: Before converting interface that was already there, read `apps/shared/design-system/standard.json` and [Something does not follow the rules](/policies/one-ui-system.md#something-does-not-follow-the-rules-raise-the-standard): protected pieces are never converted. a worker that gets only the brief never reads the root files.
+- **An interface brief names the process, the rules and the catalogue.** Any brief that builds or changes a screen carries the skill [best-in-class-ui](/skills/best-in-class-ui/SKILL.md), the task's words in full and no deadline that skips one of its steps, plus `common-docs/policies/one-ui-system.md` and `apps/shared/design-system/CATALOG.md` BY PATH, and requires before/after screenshots; a brief that converts or touches interface already there also carries: Before converting interface that was already there, read `apps/shared/design-system/standard.json` and [Something does not follow the rules](/policies/one-ui-system.md#something-does-not-follow-the-rules-raise-the-standard): protected pieces are never converted. a worker that gets only the brief never reads the root files.
 - **Artifacts as files.** Briefs, reports, and review packages go in a scratch dir (`mktemp -d` or the
   session scratchpad); agents exchange paths. Whatever an agent prints back stays in your context —
   hold returns to the ≤15-line contract (§2).
@@ -135,7 +135,7 @@ and the binding constraints copied verbatim from spec/DECISIONS.
   Missing · Extra · Misunderstood; ⚠ cannot-verify items that YOU resolve before flipping.
 - **Verdict B — doctrine/quality, from the diff:** reuse-first (a second implementation?), no-legacy
   (shim, fallback, dead twin?), platform primitive vs feature-local, nothing-silent, opinions → knobs,
-  the whole class fixed in the code, no test, check or guard added ([tests](/policies/tests.md)).
+  the whole class fixed in the code, the gap in our tests closed (skill [testing](/skills/testing/SKILL.md)).
 - 🚨 **Two verdicts, always, in every review and every re-verify — never one merged checklist.** A
   passing while B fails, or the reverse, is common; separate verdicts are the only thing that stops
   one masking the other. A single list headed "findings by severity" is a merged verdict even when it

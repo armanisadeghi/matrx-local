@@ -74,7 +74,7 @@ Done when: that agent's finds are on the list and migrated or ruled out with a r
 ## 6. Close the door
 
 Delete each old copy, or make it unreachable in the code (one shared piece, a type, a database rule).
-Never add or restore a test, check or guard ([tests](/policies/tests.md)).
+Tests: skill [testing](/skills/testing/SKILL.md).
 
 Done when: no old copy is left to call.
 

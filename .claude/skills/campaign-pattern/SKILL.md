@@ -148,7 +148,7 @@ needed (*"you are focused on the wrong things"*), and otherwise did not interfer
    - **Closing verifier + production sweep** — the held targets re-proven on the deployed SHA.
    - **The owner's own hands** — on the deployed surface; his phone catches what no agent can.
 4. **Fix the class** (law 3, [the laws](/policies/the-nine-laws.md)): `diagnose` before any fix,
-   no new test, check or guard ([tests](/policies/tests.md)).
+   tests by the skill [testing](/skills/testing/SKILL.md).
    **Type errors at any gate** (frontend `pnpm type-check`, `@ai-matrx/*`
    `pnpm typecheck`, dashboard `tsc`) are a fan-out under the frontend
    `type-safety` skill: one file per small agent, they never run `tsc`,

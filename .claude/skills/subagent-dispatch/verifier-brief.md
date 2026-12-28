@@ -42,7 +42,7 @@ Misunderstood · ⚠ Cannot verify (what the owner must check).
 ## Verdict B — doctrine/quality from the diff
 Reuse-first (a second implementation of something we own?) · no-legacy (shim, fallback, dead twin,
 deprecated path left alive?) · platform primitive vs feature-local · nothing fails silently · opinions
-hardcoded instead of knobs · the whole class fixed in the code with no new test, check or guard. **When the diff touches paid provider calls or model spend,
+hardcoded instead of knobs · the whole class fixed in the code and the gap in our tests closed by skill `testing`. **When the diff touches paid provider calls or model spend,
 review metering as its own concern:** every paid call passes the spend gate; nothing spends before an
 approval it needs; a retry never charges twice; a billed failure is still recorded; the cost shown equals the
 cost recorded. **State what the change does NOT add** (a migration, a dependency, a new access path) so a

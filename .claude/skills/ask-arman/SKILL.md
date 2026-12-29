@@ -74,7 +74,9 @@ real data, an account only he holds, or his eyes on a real screen.
    who, list it as "decided — override by number".
 5. **A key, token or password?** Search the Vault first, his personal one included, and use what you
    find ([Vault rule 28](/systems/utilities/vault/FEATURE.md#rules)). It is a human step only when that finds nothing.
-   **Another human step?** His account, his screen, money → one guided session in chat
+   **A site wants a login?** Never ask him to sign in or log in anywhere ([his words](/systems/utilities/vault/VISION.md#agents-sign-in-by-themselves-always-2026-12-29)). Vault list, then a
+   cloud browser with `credential_login`: skill [credential-login](/skills/credential-login/SKILL.md). Not in the Vault: one line, "No login for <site> in the Vault", and carry on.
+   **Another human step?** His eyes, his phone, money → one guided session in chat
    ([rule 11](/policies/talk-to-arman-like-a-person.md)), not a question.
 
 The one exception: Arman saying "grill me" on HIS OWN plan. Then challenge his assumptions too,

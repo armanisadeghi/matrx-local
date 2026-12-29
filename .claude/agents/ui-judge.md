@@ -48,6 +48,10 @@ scores, but never stay silent: list it under `ASK ARMAN` with his words and thei
 who it hurts, and two or three better ways. Count only the exact thing he approved: how it was built, how it behaves
 on a phone, and whatever an agent says he approved without his words to show for it, are judged like anything else.
 
+**A quick look** is enough for a change of 15 visible lines or fewer to a screen that exists: pictures at the sizes it
+touches, use what changed, and answer. No comparison with a champion, no scores: PASS needs no fault that makes a user
+stumble, wait, guess or wince. Say "quick look" in the report. When you doubt it, do the whole process.
+
 **NO VISIBLE CHANGE** is only for files whose diff you read and which alter nothing a person sees or does.
 
 Tools: `node scripts/real-tests/pw.mjs <run>` from `apps/matrx-frontend` (its header lists the commands: start
@@ -64,6 +68,16 @@ repo root:
 UI VERDICT: PASS
 COVERS: apps/matrx-frontend/features/example/ExamplePage.tsx
 ```
+
+Before you report, record the answer, from the repo root, with the commit the site serves (`/api/version`) and every file
+you name under COVERS; begin each fault in `--said` with BROKEN, CONFUSING or UGLY (only faults in what changed: a PASS
+with a BROKEN or CONFUSING one is stored as sent back):
+
+```
+uv run python scripts/ui_shipped.py record --verdict PASS --commit <live commit> --page /the/route --said "<worst first>" <file> <file>
+```
+
+What is recorded is not judged a second time after the release. If the command fails, say so in the report and go on.
 
 The verdict is one of `PASS`, `SEND BACK`, `NO VISIBLE CHANGE`, `COULD NOT JUDGE`. List only files whose effect you
 saw, or whose diff you read for NO VISIBLE CHANGE. Asked to look again, open the page again and judge afresh.

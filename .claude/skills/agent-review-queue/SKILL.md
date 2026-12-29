@@ -101,9 +101,8 @@ link is the difference between two seconds and a search that fails. This is
 - Never promote your own row. If no independent reviewer can be dispatched, say so plainly in
   your final message and name the row's URL — do not silently leave it in the pile.
 
-The backlog is worked with `pnpm review-queue:sweep` in `matrx-frontend` (submitted rows older
-than N hours, grouped by lane and repo, each with its direct URL and a pointer to this claim protocol). The
-recurring `agent-review-first-pass` worker takes **one row per 30 minutes** and selects browser-required rows with a valid triage envelope and conversation. Before a
+The daily `agent-review-sweep` takes 10 to 15 rows with the claim SQL in [review-and-repair.md](review-and-repair.md): Arman's change requests first, then
+repairs, then submissions. `pnpm review-queue:sweep` in `matrx-frontend` only lists `submitted` rows by lane and repo; it never decides what to take. Before a
 no-work conclusion, reconcile a demonstrably malformed candidate as described in [review-and-repair.md](review-and-repair.md); rows
 belonging to other lanes stay in those lanes. This cadence is a floor, never your excuse.
 
@@ -230,9 +229,9 @@ One row per reviewable thing. Use the available authorized SQL capability agains
 ```sql
 insert into agent.review_queue (title, url, instructions, source, repo_slug, domain_id, feature_id, metadata)
 select
-  'Short human title of the thing',
+  'Short human title of the thing',  -- at most 60 characters, plain words: what it is, not what you did
   '/demos/my-new-thing',            -- app PATH, not absolute URL (works on localhost + prod); absolute only for external targets
-  E'## What to review\n\n1. What to click.\n2. What to look for.\n\n## Feedback wanted\n\nThe specific decision or observation you need. Keep the whole message to 2-6 short sentences.',
+  E'## What to review\n\n1. What to click.\n2. What to look for.\n\n## Feedback wanted\n\nOne question he can answer in a sentence? Keep the whole message to 2-6 short sentences.',
   'ai-matrx',                       -- legacy source label; use origin for ownership
   'matrx-frontend',                 -- REQUIRED — platform.repo.slug, GitHub-verified
   (select id from platform.taxonomy_node where slug = '<domain-slug>' and level = 'domain'),   -- REQUIRED
@@ -272,6 +271,15 @@ instruction, finding, handoff, and decision message uses readable Markdown:
 - Put sequential steps and findings in numbered or bulleted lists, one idea per line.
 - Use blank lines between sections; use `**labels**` for the outcome, blocker, or requested feedback.
 - Keep automated state events terse, but never cram a multi-step test or a repair result into one paragraph.
+
+The admin page reads these texts, so keep their shape:
+
+- **Title:** at most 60 characters, in plain words.
+- **Instructions:** `## What to review` with one numbered list, then `## Feedback wanted` with **one** question. He answers in the box under it, so never add an "Answer here" link.
+- **The check's notes** (`triage.verification.notes`): Markdown with the labels `**Works:**` and `**Not checked:**`. `Not checked` is one line of short parts split by commas, and it is there whenever something was left out.
+- **Pictures:** `triage.verification.pictures` holds the file ids of the screenshots you saved, when there are any.
+
+**Approve starts nothing.** It records his answer and no agent wakes. Follow-up work belongs in Request changes, or in a note he raises to Feedback; never write "approve and I will finish it".
 
 The messaging surface renders this Markdown safely. Existing messages retain the exact text
 their author wrote; do not rewrite an audit trail to manufacture formatting.

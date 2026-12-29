@@ -16,7 +16,7 @@ timestamp: 2026-09-20T00:00:00Z
 
 # git-disaster-recovery
 
-**This should never run twice.** The real system is a release every 30 minutes:
+**This should never run twice.** The real system is a release about once an hour:
 pull, merge, run the release script, under a minute. At our pace every 30
 minutes is a day of work, so a checkout that skips releases for a day is a
 quarter behind and every remote agent is writing against stale code. This
@@ -241,7 +241,7 @@ schema-shaped output only. It is not a license to wipe hand-written methods.
 Pull, merge, run the release script. If the release script halts on
 anything other than a failed build or a failed live health check, that is a
 bug in the gate: get past it, keep merging, and fix the class. Then the
-ordinary loop: pull first, commit, resolve, release, every 30 minutes.
+ordinary loop: pull first, commit, resolve, release, about once an hour.
 
 One halt seen twice in one day: a down-migration sitting at the top level of
 the migrations folder. The release sweep reads it as pending forward work and

@@ -23,7 +23,7 @@ section you need, not the whole file.
 ## Setup (once, before any test step)
 1. Site: the LIVE site, https://www.aimatrx.com (server `https://server.app.matrxserver.com`).
    Checks and sign-offs never run on localhost (Arman, 2026-10-18); live has every pushed change
-   within one release, about 30 minutes, so a change not yet released is tested after it ships.
+   within one release, about an hour, so a change not yet released is tested after it ships.
    Only when the brief calls the walk a rapid fix-and-look loop on UI being changed right now:
    in matrx-frontend run `pnpm preview:status`, reuse the running server or `pnpm preview:start`,
    open only the hostname it prints (never bare `localhost`), never start a second dev server.

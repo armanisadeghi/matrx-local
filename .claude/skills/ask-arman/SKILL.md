@@ -56,6 +56,11 @@ real data, an account only he holds, or his eyes on a real screen.
 0b. **Does any answer change what he will see?** If not, decide and record it.
 0c. **Is it "who pays for this?"** Never ask. The person or organization the work is for pays; the platform only when no one can be named ([spend rules §6](/policies/ai-model-and-spend-rules.md)).
 0d. **Is it an agent for him to create, build, bind or test, or a form asking him for values?** Never hand him that. Create the agent, get it working and prove it yourself (the route: [agents make mandates](/policies/agents-never-author-agents.md)); hand it to him only once it holds real data he can test, as something he can read and use. A form that asks for the agent's own inputs is not that ([his words, 2026-11-28](/policies/VISION.md#talk-to-arman-like-a-person)).
+0e. **Is it to restart, resume or switch on something that stopped, is paused or is off** (a check, a test, a schedule, an automation)? Never ask that. Find out why it stopped, from its runs.
+   A guard, a limit or a fault stopped it: fix the cause, prove it with one run by hand, switch it back on, tell him in one line; his yes from before still holds
+   ([schedules](/policies/no-unapproved-schedules.md#the-other-half-an-approval-may-not-be-silently-revoked-added-2026-09-11)). He, or the clean-up of old tests, switched it off: leave it off.
+   It is a check or a test: it must first pass the ten rules of [tests § 0](/policies/tests.md), and whoever leads the tests decides whether it is repaired, folded into a better one or dropped.
+   What reaches him is a finished plan with those answers, never "restart X?". Name it by what it does for him, not by its internal name.
 1. **A fact?** Code, the DB, a doc or the web settles it: look it up (a `quick` lane if tedious).
 2. **Already ruled or delegated?** Grep the SUBJECT nouns across the owning node's
    `DECISIONS.md` and `VISION.md`, the vocabulary lexicon, [conflicts](/operations/conflicts.md),

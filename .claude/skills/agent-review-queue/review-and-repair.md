@@ -160,6 +160,16 @@ the observed owner/state and appending the reason. Age alone is not abandonment;
 TTL/reaper guaranteed by this SQL. Do not steal a live claim. If no candidate can safely proceed,
 repair the demonstrated routing/tooling defect and record the remaining exact constraint.
 
+**The order is this SQL's, for every worker.** Arman's own change requests (`human_changes_requested`) go first, then
+agent-requested repairs, then submissions. A schedule's prompt, a batch size or `pnpm review-queue:sweep` (which lists
+only `submitted` rows) never changes that: run this claim once per row until your batch is full, and take what it
+returns. Found 2026-12-29: the daily sweep's prompt said "claim `submitted` rows oldest-first", so ten of Arman's
+requests waited from August and September while it checked 12 to 14 submissions a day.
+
+A returned request is a repair first: read his message in the thread and do what it says before any re-check.
+
+The admin page's "In line" is this same rule, in `agent.review_queue_list`. Change both together.
+
 Claim one row atomically and append the claim event to its existing conversation. Replace the
 placeholder with the unique per-run owner computed above. Keep `metadata.origin.agent_label`
 as the stable campaign/lane slug; it is not the assignment owner:
@@ -171,14 +181,24 @@ with candidate as materialized (
   where queue.status in (
       'human_changes_requested',
       'agent_changes_requested',
-      'submitted'
+      'submitted',
+      'agent_review'
     )
     and queue.conversation_id is not null
-    and queue.metadata->'triage'->>'lane' <> 'human_required'
-    and queue.metadata->'triage'->'required_tools' @> '["browser"]'::jsonb
-    and not (queue.metadata->'triage'->'required_tools' @> '["human_input"]'::jsonb)
-    -- `awaiting_review` on a row that is not `ready_for_human` is a repair handed back for review.
-    and queue.metadata->'triage'->'assignment'->>'state' in ('ready', 'awaiting_review')
+    and coalesce(queue.metadata->'triage'->>'lane', '') <> 'human_required'
+    and not coalesce(queue.metadata->'triage'->'required_tools' @> '["human_input"]'::jsonb, false)
+    and case
+      -- Arman's own request. A claim always moves the row to `agent_review`, so an assignment still on it is left over
+      -- from before he answered, and a row with no triage at all is taken too. Only `blocked` keeps it out.
+      when queue.status = 'human_changes_requested'
+        then coalesce(queue.metadata->'triage'->'assignment'->>'state', '') <> 'blocked'
+      else queue.metadata->'triage'->>'lane' is not null
+        and queue.metadata->'triage'->'required_tools' @> '["browser"]'::jsonb
+        -- `awaiting_review` on a row that is not `ready_for_human` is a repair handed back for review.
+        -- A row at `agent_review` is taken only when its claim was let go (`ready`).
+        and (queue.metadata->'triage'->'assignment'->>'state' = 'ready'
+          or (queue.status <> 'agent_review' and queue.metadata->'triage'->'assignment'->>'state' = 'awaiting_review'))
+    end
     -- A run never re-claims a row it just returned: FAIL leaves the owner in place and
     -- changes-requested rows rank first, so without this line the next claim grabs it back.
     and coalesce(queue.metadata->'triage'->'assignment'->>'owner', '') <> '<stable agent/task label>'
@@ -203,7 +223,16 @@ with candidate as materialized (
       jsonb_set(
         jsonb_set(
           jsonb_set(
-            jsonb_set(queue.metadata, '{triage,assignment,state}', '"claimed"'::jsonb),
+            jsonb_set(
+              -- A request on a row nobody classified gets a plain envelope, or the claim would have nowhere to stand.
+              case when queue.metadata->'triage' is not null then queue.metadata
+                else queue.metadata || jsonb_build_object('triage', jsonb_build_object(
+                  'version', 1, 'lane', 'browser_ui',
+                  'required_tools', jsonb_build_array('browser', 'frontend_code', 'authenticated_session'),
+                  'workstreams', jsonb_build_array('verification'), 'priority', 'normal',
+                  'assignment', jsonb_build_object('mode', 'coordinator', 'state', 'ready'),
+                  'verification', jsonb_build_object('browser_breakpoints', jsonb_build_array('desktop', 'mobile')))) end,
+              '{triage,assignment,state}', '"claimed"'::jsonb),
             '{triage,assignment,owner}', to_jsonb('<stable agent/task label>'::text)
           ),
           '{triage,assignment,claimed_at}', to_jsonb(now())

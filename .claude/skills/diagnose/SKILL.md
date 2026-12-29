@@ -24,6 +24,8 @@ the area's FEATURE.md first. Credential values never enter output.
 Siblings: scheduled queue patrol → `persistence-repair-patrol` (aidream, matrx-frontend, common-docs);
 wiring capture for an error class → `error-capture` (aidream, matrx-frontend).
 
+**First, before you look for the cause:** start the look, a second agent that asks why no test caught this ([testing](/skills/testing/SKILL.md) part A, step 0). It runs beside you.
+
 ## 0. Start from what the platform already captured
 
 Reports, ledgers, and other agents' findings are leads — reproduce them against current state
@@ -147,7 +149,7 @@ consequential design choice, packaged with evidence and a recommendation — nev
 - [ ] Commit message states the confirmed cause and the hypotheses ruled out
 - [ ] Every touched type boundary is type-checked without suppressing introduced errors; introduced
   regressions are fixed
-- [ ] The feature's doc records the lesson; the gap in our tests is closed (skill `testing`, part A)
+- [ ] The feature's doc records the lesson; the test change that closes the gap is proposed (skill `testing`, part A)
 - [ ] Changed UI is exercised on the live site (after the release carrying the change, signed in as the agent member; admin pages as admin@admin.com); localhost only for a rapid fix-and-look loop while editing
 - [ ] Independent review is obtained when the change's risk or scope requires it
 

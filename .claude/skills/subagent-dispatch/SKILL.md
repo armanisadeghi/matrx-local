@@ -135,7 +135,7 @@ and the binding constraints copied verbatim from spec/DECISIONS.
   Missing · Extra · Misunderstood; ⚠ cannot-verify items that YOU resolve before flipping.
 - **Verdict B — doctrine/quality, from the diff:** reuse-first (a second implementation?), no-legacy
   (shim, fallback, dead twin?), platform primitive vs feature-local, nothing-silent, opinions → knobs,
-  the whole class fixed in the code, the gap in our tests closed (skill [testing](/skills/testing/SKILL.md)).
+  the whole class fixed in the code, the test change that closes the gap proposed, not made (skill [testing](/skills/testing/SKILL.md)).
 - 🚨 **Two verdicts, always, in every review and every re-verify — never one merged checklist.** A
   passing while B fails, or the reverse, is common; separate verdicts are the only thing that stops
   one masking the other. A single list headed "findings by severity" is a merged verdict even when it

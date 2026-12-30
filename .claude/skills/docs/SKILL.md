@@ -106,6 +106,9 @@ Done when: the target path is a node folder and no other file covers the subject
 4. Cut what a frontier model already knows and what a command or file read reveals.
 5. Never lose a rule: tightening keeps every invariant, path and pointer. Removing a rule is
    something you say out loud in your report.
+6. A plan, design or decision for a new feature, a new kind of change to records, or anything agents do for or
+   with other people: check it against [FOUNDATIONS](/projects/ai-first-foundations/FOUNDATIONS.md) (sections 4, 6 and
+   12). Where it contradicts them, tell Arman at once; never edit that file or work around it.
 
 Done when: the doc reads as one voice and every claim in it is currently true.
 

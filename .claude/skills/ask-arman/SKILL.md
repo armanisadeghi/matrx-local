@@ -2,8 +2,8 @@
 name: ask-arman
 subject: platform/question-desk
 type: Skill
-title: "ask-arman — recommend first, the homework gate, the interview, the Question Desk"
-description: "How any question reaches Arman: recommend instead of asking, the homework gate, the question tool (never while he listens by voice), open vision questions, interview rounds, the Question Desk. Use when about to ask him anything, on 'grill me' or 'stress-test this', ending a turn on a question, writing 'needs Arman's decision', or on /ask-arman. NOT for a step only he can perform (use a guided session)."
+title: "ask-arman — discover, plan, tell, grill; the homework gate; the card; the Question Desk"
+description: "How any question reaches Arman: when to ask, what a question card must hold, the summary that comes first, interview rounds, the Question Desk. Use when about to ask him anything, on 'grill me' or 'stress-test this', ending a turn on a question, writing 'needs Arman's decision', or on /ask-arman. NOT for a step only he can perform (use a guided session)."
 tags: [questions, decisions, arman, interview, discipline, operations]
 timestamp: 2026-11-17T00:00:00Z
 ---
@@ -14,31 +14,33 @@ timestamp: 2026-11-17T00:00:00Z
      common-docs/meta/scripts/sync_skills.py. Edit the canonical, run the
      sync, and commit each repo. Edits made here are overwritten and lost. -->
 
-# ask-arman — recommend first, the gate, the interview, the desk
+# ask-arman — the four stages, the gate, the card, the desk
 
 <!-- Interview mechanics (§1 draft-and-prune, §3 rounds) adapted from Matt Pocock's `grilling`, via the former grilling skill. -->
 
 Part of a project? The rulebook is [ai-dream-coding-projects](/skills/ai-dream-coding-projects/SKILL.md);
 this skill is how every question in it is asked. How every sentence to him is shaped:
 [talk to Arman like a person](/policies/talk-to-arman-like-a-person.md). His words behind §0:
-[VISION.md § ai-dream-coding-projects](/policies/VISION.md#ai-dream-coding-projects) (2026-11-17).
+[VISION.md § ai-dream-coding-projects](/policies/VISION.md#ai-dream-coding-projects) (2026-12-30).
 
-## 0. Recommend; don't ask
+## 0. The four stages: discover, plan, tell, grill
 
+*(His words, 2026-12-30: [VISION § ai-dream-coding-projects](/policies/VISION.md#ai-dream-coding-projects). They replace the older rules that sent vision questions to
+plain chat and kept recommendations out of question cards.)* Work bigger than a side task goes through these in order. Skipping one is what makes him angry.
+
+1. **Discover.** Before you design anything, ask what he wants and the facts only he has. No design decisions. A preference question says so: "Only a preference: it still goes
+   through the plan and comes back to you as a recommendation."
+2. **Plan, alone.** Work out the whole thing, have it attacked against his words of today and before, fix it. Decide everything that is yours. Tell him nothing half-done.
+3. **Tell.** One message with **no question tool in it**, because he cannot listen to anything that came before an open card. Short, complete, readable aloud, no file to open: what he
+   will have, how it works, what you decided and why, which of his past rulings it would change. End with: "Tell me when you're ready for the questions."
+4. **Grill.** Question tool only, as many rounds as it takes, until nothing is left to chance. Then he says go, and there are **no more questions, however long the work runs**.
+
+He is already in the chat with a small matter: skip to §2 with that one question.
+
+- **"Approve my plan?" is not a question.** Ask each ruling it would change, and each thing only he can settle, as its own card.
+- **Never a bad option.** Every option is one you would build. When the best players all do one thing, say so and do it; do not offer the others as equals.
+- **Nothing is approved by silence**, by travel, or by a skipped card.
 - **A design piece that is better than the system is filed, not asked.** File it in `apps/shared/design-system/standard.json` ([one-ui-system](/policies/one-ui-system.md#something-does-not-follow-the-rules-raise-the-standard)).
-- **A recommendation is never a question.** When he asks you to help figure something out ("which
-  platform should we use?"), answer with your recommendation and its reason, written out in the
-  message. Never hand him a menu of options, and never put your pick in a question as "option A
-  (Recommended)" instead of saying it.
-- **A real question** is one he knows the answer to and you believe he knows: his intent, his taste,
-  what he meant, a ruling only he can make. Those go through the question tool (§2) with good
-  multiple-choice answers.
-- **Open vision questions are the most valuable ones.** Ask them often, in plain chat, with no
-  options and no recommendation: "When this is fully grown, what is it?" Let him talk.
-- **Voice.** When he has said he is listening by voice, never use the question tool in that
-  message: he cannot hear your message until the question is answered, and the message is what he
-  needs to answer it. Ask in plain words, short and easy to listen to. When it is unclear whether
-  he is on voice, you may ask once.
 
 ## 1. The homework gate — run in order, record each result
 
@@ -74,34 +76,33 @@ real data, an account only he holds, or his eyes on a real screen.
    who, list it as "decided — override by number".
 5. **A key, token or password?** Search the Vault first, his personal one included, and use what you
    find ([Vault rule 28](/systems/utilities/vault/FEATURE.md#rules)). It is a human step only when that finds nothing.
-   **A site wants a login?** Never ask him to sign in or log in anywhere ([his words](/systems/utilities/vault/VISION.md#agents-sign-in-by-themselves-always-2026-12-29)). Vault list, then a
-   cloud browser with `credential_login`: skill [credential-login](/skills/credential-login/SKILL.md). Not in the Vault: one line, "No login for <site> in the Vault", and carry on.
+   **A site wants a login?** Ask him only when both roads failed, and say what you tried ([his words](/systems/utilities/vault/VISION.md#agents-sign-in-by-themselves-always-2026-12-29)). The Vault login
+   in a browser on this Mac, then the cloud browser: skill [credential-login](/skills/credential-login/SKILL.md). Not in the Vault: one line, "No login for <site> in the Vault", and carry on.
    **Another human step?** His eyes, his phone, money → one guided session in chat
    ([rule 11](/policies/talk-to-arman-like-a-person.md)), not a question.
 
 The one exception: Arman saying "grill me" on HIS OWN plan. Then challenge his assumptions too,
 still never ask facts.
 
-## 2. Ask it in chat with the question tool
+## 2. The card
 
-A question that survives §1 is his to answer, and asking it is the right move, not a failure.
+A question that survives §1 is his to answer, and asking it is the right move, not a failure. Always the question tool (`AskUserQuestion`; `ask_person` in an AI Matrx session). He answers cards by
+voice or typing, but cannot hear them, so each card stands alone. He sees nothing else while it is open.
 
-1. Unless §0's voice rule applies, use the question tool (`AskUserQuestion`) in the chat he is in.
-   Never bury a question in a long message, and never send it only to the Question Desk while he is
-   talking with you.
-2. **He sees only the questions** while the tool is open, so each question carries all the context
-   he needs: the thing in plain words, one line of background, what he ruled before (or "never
-   ruled"); each option's description says its effect and what the best companies do. A question
-   about a screen carries the page's full link ([rule 22](/policies/talk-to-arman-like-a-person.md)).
-   Where you hold a recommendation on a real question, it is written in the message text, and that
-   option may also carry "(Recommended)" (Arman, 2026-11-17); never only the label.
-3. Options differ in approach, never just in magnitude. Up to four quick questions may share one
-   call; a complex one goes alone.
-4. Keep building everything that does not depend on the answer. Say that a skipped question stays
-   open and comes back later; nothing ships with your recommendation unless he says so for that
-   question. Record his answer verbatim in the owning `VISION.md` the same turn.
-5. No question tool in your harness, or he is not in this conversation (a scheduled or background
-   run) → file it on the Question Desk (§4) and keep working.
+**Every card holds, in plain words:**
+1. **What it is:** a fact only he has, his preference, or something that needs his yes.
+2. **The situation** in a sentence or two, with real numbers, and what he said before with its date.
+3. **What the best do:** "Google Drive does it this way, Dropbox that way", or "all the best do this". A quick check first; never from a guess.
+4. **Your recommendation and why.** The recommended option is marked.
+5. **What each option means for him:** what he would see, gain and lose.
+
+- Up to four cards a call; number them across rounds. A choice he has to see gets a preview or the page's full link.
+- He often answers beyond the options. What he writes wins over what he ticks: read it whole, and let it change the next round.
+- **Open a card only while he is talking with you.** An open card freezes the session. Otherwise file it (§4) and carry on.
+- **Never repeat a question.** Asked once, it is on the list. Nothing else to do: stop your background jobs and helpers, say one line with the link, and end.
+- Record every answer verbatim in the owning `VISION.md` the same turn, and close every other open question it also answers.
+- **He approved something as it is** ("perfect", "I love it", "don't touch these", a yes to a before and after): right after his words are in the vision, run
+  `python3 scripts/approved.py mark <id> --words "..." --date ... --where "<VISION.md path> § <heading>" --page <url> --files <the files that draw it>` and push the register with them. A bare "Yes" is quoted together with the question he answered. Every agent that touches it later is then told.
 
 ## 3. Interview rounds (a plan, scope, spec or vision needs many rulings)
 
@@ -111,7 +112,7 @@ A question that survives §1 is his to answer, and asking it is the right move, 
   can step away while you explore, say so. Queue the rest by how much of the tree each answer unblocks.
 - **Number continuously across rounds** (round 2 starts at Q5), so "5 yes" is never ambiguous.
 - **Question shape:** **Q<n> — <title>.** 2–3 plain sentences of background (no doc references,
-  codenames, item IDs or emojis), then the question in one sentence. About a flow, surface or
+  codenames, item IDs or emojis), then the question in one sentence, in the shape of §2. About a flow, surface or
   behavior: attach the clickable URL and where to look, or a mermaid diagram of what actually
   happens, or a throwaway prototype labelled PROTOTYPE. A question he cannot answer from what you
   gave him is a defect in the question, and often a sign the path itself is broken, which is the real finding.
@@ -176,18 +177,20 @@ read it verbatim, apply it, reverse the default where it differs.
 
 | Excuse | Reality |
 |---|---|
-| "I'll give him the options and let him pick" | He asked for help deciding. Recommend (§0). |
-| "My pick is option A, marked Recommended" | Say it in the message. A picker is not a recommendation. |
+| "I'll give him the options and let him pick" | That offloads your work on him. Work it out, then ask with facts and a recommendation (§2). |
+| "The plan is written; I'll ask him to approve it" | He cannot read it in git and an okay settles nothing. Tell it, then grill him (§0). |
+| "I'll add my five questions in the text" | Use the question tool, after the summary (§0). |
 | "This needs Arman's decision" | Gate tests 1–4 were not run. |
 | "It's blocked on him" | Only a one-way door blocks. |
 | "He skipped it, so my recommendation ships" | A skipped question stays open unless he says so for that question. |
-| "I'll use the question tool, it's faster" | Not while he is listening by voice. |
 | "Asking him looks like I didn't do my homework" | After §1, not asking is the failure. |
 
 ## Red flags
 
 - A menu of options in reply to "which should we use?".
-- The question tool in a message to someone who said they are listening.
+- The question tool in the same message as an update he should listen to.
+- A design decision in your first round of questions.
+- A card with no facts, no "what the best do" and no recommendation.
 - "Let me check with Arman before I…" before grepping `DECISIONS.md`.
 - "Blocked" in your status with no one-way door.
 - A question containing a file path, a code, or "see" (a page it is about carries its full link instead).

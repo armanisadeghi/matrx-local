@@ -97,8 +97,8 @@ has a new owner.
 
 ## Phase 1 — The triage interview: ask, then start in the same turn
 
-- **Ask in plain chat as a numbered list — never a blocking question tool.** A tool that waits for an
-  answer cannot time out, and the human may already be asleep.
+- **While he is talking with you, use the question tool** ([ask-arman §2](/skills/ask-arman/SKILL.md)). Once he has left, never open a card: it
+  freezes the session until he is back. File the question and carry on.
 - **Every question carries your recommended answer**, built from Phase 0. "Defaults" answers all.
 - **Silence ships a default only when the human has explicitly said so** ("I'm away, run it", "go with your
   defaults"). Without those words, a skipped or unanswered question stays open and comes back

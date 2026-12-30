@@ -28,7 +28,7 @@ This isn't greenfield. It's an addition to something live, so the surrounding sy
 
 ## Step 1 — Interview: nail the spec before touching code
 
-If the invocation already includes a description, treat it as the overview and interview only for the gaps. Ask per [ask-arman](/skills/ask-arman/SKILL.md): recommendations written in the message, real multiple-choice questions through the question tool, none while he is listening by voice, vision questions open in plain chat.
+If the invocation already includes a description, treat it as the overview and interview only for the gaps. Ask per [ask-arman](/skills/ask-arman/SKILL.md).
 
 Interview per [ask-arman](/skills/ask-arman/SKILL.md) §1 and §3 (prune, frontier rounds, a recommendation on every closed question; a skipped question stays open). Specific here: round 1 holds only what exploration cannot answer. Send it, and **start exploring in the same turn**; do not wait for the answers. Say "exploring now — you can step away." Questions that come out of exploration join the next round. Stop when the frontier is empty.
 

@@ -297,6 +297,12 @@ the measurement. Then apply the Steve Jobs bar (`policies/champions.md`): if a c
 (Airtable, Linear, Notion) would not ship that screen, it is a FAIL even though it functions. A
 PASS message names what was measured against what.
 
+**Walk every place the request covers, not only the one the row links (Arman, 2026-09-21).** When a
+request says "anywhere", "every" or "all", first list each place from the code: search for every
+caller of the shared component and every menu, dialog, panel and phone view that shows the same
+thing. Test each one. The PASS message names every place tested; one place missing the behaviour is
+a FAIL, and a place left untested is named as untested.
+
 On **PASS**, append a concise evidence message and move the item to the human inbox in one
 statement. The evidence text must name the interaction tested, result, target, and relevant
 breakpoints or data/API checks. The identity below is the actual independent reviewer and

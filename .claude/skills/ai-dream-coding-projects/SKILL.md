@@ -183,13 +183,15 @@ large project is split once, carefully, into lanes that any agent can run from i
 
 ## 4. Grill me
 
+**Four stages, in this order** (his words, 2026-12-30; [ask-arman §0](/skills/ask-arman/SKILL.md)): **discover** what I want, with no design decisions; **plan** alone and have it attacked;
+**tell** me in one message I can listen to, never "read it in git"; then **grill** me with the question tool until nothing is left. After I say go, no more questions.
+
 - Ask as many questions as you need until you have the full vision.
 - Start with what I've already said. Then think about what I may not have said and ask me about that.
 - **Don't force big decisions on the spot.** Always give me a way to not address something right now when I know it's not as important to handle yet. I don't want the vision messed up because you forced a quick answer when I wanted to wait and do it right.
 - **A question I skip stays open.** It never defaults to your recommendation unless I say so for that question. Write it down as open and bring it back later.
 - Keep asking until you genuinely understand it.
-- Open-ended vision questions get the most out of me. Ask them in plain chat.
-- Never ask me a question in place of giving me your recommendation (§15).
+- Every question goes through the question tool, and every card holds the facts, what the best products do, and your recommendation.
 - How every question is asked, gated and recorded: [ask-arman](/skills/ask-arman/SKILL.md).
 
 **What to find out before the vision is written** *(agent-added 2026-11-18 from his words: "agents are still not really working hard to get all of the facts from me")*. Cover every one, from what he has said or by asking. Skip none because it seems obvious:
@@ -251,6 +253,7 @@ Only an agent that did not build the work counts: the vision check (`VISION-CHEC
 *(Agent-added 2026-12-25 from his words that day, same VISION.md section, pending his review: "we need to focus on doing adversarial reviews as often as possible to ensure mistakes are caught and we should have plans attacked and improved as well.")* An attacker is an agent that did not do the work. Its job is to prove the work wrong.
 
 - **Plans.** Before you build from a plan, split a project into lanes or change these rules, have it attacked ([plan-attack](/skills/plan-attack/SKILL.md) says how) and improve it with what holds up. While the attack runs, do only work the plan cannot change. A plan already marked `Attacked` is attacked again only where it changed.
+- **Against the foundations.** *(Agent-added 2026-12-29 from his 2026-11-18 words, "agents need to go back and ask: are we doing something that contradicts what was said in this document? If so, someone needs to come to me immediately", pending his review.)* A plan for a new feature, a new kind of change to records, or anything agents do for or with other people is checked against [FOUNDATIONS](/projects/ai-first-foundations/FOUNDATIONS.md): the sorting rule (§4), the principles (§6) and the feature checklist (§12). Something that contradicts it comes to me before you build it. An earlier rule still stands for everything outside that project.
 - **Finished work.** Have every finished piece attacked before you call it done: code, data, docs, doc clean-ups, merges and closes ([subagent-dispatch](/skills/subagent-dispatch/SKILL.md) §3). The attacker uses it on the live site; docs are read on main. After a clean-up, merge or close it compares before and after for anything lost: my words, open lines, decisions, links. On a close, the vision check (§7) still judges whether the vision is met.
 - **When in doubt, attack.** Skip only what has nothing to get wrong: a typo, a repaired link, a mark or card update, archived test data. Small pieces finished together can share one attacker.
 - **Findings.** Confirm each one, fix what is real, and have a serious fix attacked again, within the limits in subagent-dispatch §4.
@@ -336,11 +339,9 @@ Every turn, while you work on a project (added 2026-11-18, approved by Arman):
 
 - I often work by voice and listen to your replies on my phone. I usually make it clear when I'm on voice. If it isn't clear, you can ask whether I'd prefer voice or normal right now.
 - **Coding agents:** your replies get hidden among tool calls. Give me short updates that are easy to listen to.
-- When you want me to listen to something, don't use the question tool in the same message. When I've told you I'm listening by voice, don't use it at all: I can't hear your message until I answer, and the message is what I need to answer.
-- "The question tool" is whatever your harness offers: `AskUserQuestion` in Claude Code, `ask_person` in an AI Matrx session where it is offered. With none, ask in plain chat.
-- When you use the question tool, I only see the questions, so put all the context I need inside each question.
-- Use the question tool for questions that are clearly multiple choice and that I know the answer to. For my vision, just talk to me.
-- **Never ask me a question in place of a recommendation.** If I ask you to help me figure something out, tell me your recommendation and why, written out. Don't hand me four options, and don't hide your pick as option A in a question.
+- When you want me to listen to something, don't use the question tool in the same message: I can't hear what came before an open card. End with "tell me when you're ready for the questions", then use the tool.
+- Every question goes through the question tool, one that stands alone ([ask-arman §2](/skills/ask-arman/SKILL.md)). I answer cards by voice.
+- **Never ask me to do your job.** Work it out, then bring facts, what the best do, and your recommendation.
 - From time to time, give me one concise update with no questions, so I can listen and answer by voice.
 - **Links I can open on my phone.** A doc or file you name: its GitHub link on main, after it is pushed, `https://github.com/AI-Matrix-Engine/aidream/blob/main/common-docs/<path>` (another repo or folder: same form). A live page: its full address on `https://www.aimatrx.com` (admin on `https://manage.aimatrx.com`). Never a machine path (`/Users/…`, `/tmp/…`, `~/…`). Inside the docs themselves, links stay bundle-relative (`/skills/…`), as the [docs](/skills/docs/SKILL.md) rules say.
 
@@ -419,7 +420,7 @@ A how-to skill that disagrees with this rulebook is wrong: fix it to match, and 
 | Stuck lanes shown at session start | Nothing shows them. Holding no lane: run `project_board.py --stuck` once at the start (§3d). |
 | Past conversations ([user-ground-truth](/skills/user-ground-truth/SKILL.md)) | AI Matrx chats are in the platform database (`chat.conversation`, `chat.message`), read with the `sql` tool. Claude Code transcripts on his Mac and claude.ai sessions cannot be reached from here: say so, and ask him for the words or a Mac lane if they matter. |
 | Background Haiku/Sonnet agents | The `agent` tool (`run_in_background: true`); its report comes back by itself. |
-| The question tool | `ask_person` where offered, else plain chat (§15). |
+| The question tool | `ask_person` where offered (§15). |
 | Chrome extension, Matrx Local | Not reachable. Use `cloud_browser` for web pages and `page_check` to open a page as the person. |
 | `gh`, `pnpm`, `mtx`, `ship.sh` | `gh`, `pnpm` and `mtx` are not on the box yet; work that needs them is a "Arman's Mac" line (§3b) until they are. Follow the box's own rules for `ship.sh` and `sync-main.py` in a shared checkout. |
 | Filing a defect | A platform defect: `platform_submit_request`. A box or tool obstacle: also a line on the cloud-development page. |

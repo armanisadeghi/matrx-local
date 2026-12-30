@@ -35,7 +35,11 @@ When any part of the app needs a provider API key, exactly this order applies:
   2. **Platform Credential Vault** (``_vault_keys``) — a key the same user
      saved once anywhere (web app, extension, here) and that aidream released
      to this signed-in session. Fills gaps only; it can never shadow a local
-     key.
+     key. Search and download providers only (``NOT_AI_PROVIDERS``): a key
+     saved in a vault says nothing about AI (owner ruling 2026-12-23), so an
+     AI provider's Vault key is never read here. The person copies it to this
+     device on purpose (``POST /settings/api-keys/vault/import``), and then
+     it is tier 1.
   3. **.env / shell environment** — developer-only, per CLAUDE.md
      § Security & configuration posture rule 1. matrx-ai falls back to
      ``os.environ`` when this resolver returns None.
@@ -58,8 +62,8 @@ from typing import TYPE_CHECKING
 from app.common.system_logger import get_logger
 from app.services.ai.provider_grants import (
     ENV_VAR_TO_PROVIDER,
+    NOT_AI_PROVIDERS,
     PROVIDER_GRANTS,
-    VALID_PROVIDERS,
 )
 
 if TYPE_CHECKING:
@@ -320,14 +324,12 @@ async def delete_user_key(provider: str) -> None:
 # ---------------------------------------------------------------------------
 
 
-async def refresh_vault_keys(
-    *, include_local: bool = False
-) -> "VaultProviderSnapshot":
+async def refresh_vault_keys() -> "VaultProviderSnapshot":
     """Refresh the Vault-supplied key tier for the signed-in user.
 
-    Only providers with NO local key have their plaintext pulled down (pass
-    ``include_local=True`` to resolve every candidate) — a secret the desktop
-    already owns is never fetched a second time.
+    Only the providers in ``NOT_AI_PROVIDERS`` with NO local key have their
+    plaintext pulled down: an AI provider's Vault key is never asked for, and
+    a secret the desktop already owns is never fetched a second time.
 
     Offline-safe and never raises: an unavailable Vault comes back as a
     snapshot state, and the previous Vault values are DISCARDED rather than
@@ -339,7 +341,7 @@ async def refresh_vault_keys(
     async with _vault_refresh_lock:
         if not _user_keys_loaded:
             await load_user_keys_into_env()
-        wanted = None if include_local else set(VALID_PROVIDERS) - set(_user_keys)
+        wanted = set(NOT_AI_PROVIDERS) - set(_user_keys)
         from app.services.sync_client import get_sync_client
 
         owner = await get_sync_client().user_id()
@@ -361,14 +363,15 @@ async def refresh_vault_keys(
             _clear_vault_tier()
             return snapshot
 
+        supplied = {p: key for p, key in snapshot.values.items() if p in NOT_AI_PROVIDERS}
         origins = {
             c.provider: c.item_name
             for c in snapshot.candidates
-            if c.provider in snapshot.values
+            if c.provider in supplied
         }
         previous = set(_vault_keys)
         _vault_keys.clear()
-        _vault_keys.update(snapshot.values)
+        _vault_keys.update(supplied)
         _vault_origins.clear()
         _vault_origins.update(origins)
         for provider in previous - set(_vault_keys):

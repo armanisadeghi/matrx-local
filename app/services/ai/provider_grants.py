@@ -42,6 +42,10 @@ VALID_PROVIDERS: frozenset[str] = frozenset(PROVIDER_GRANTS)
 CHAT_PROVIDERS: frozenset[str] = frozenset(
     key for key, spec in PROVIDER_GRANTS.items() if spec.supports_chat
 )
+# Providers whose key pays for no AI: a search and two download sites. Every other provider's key pays for a
+# model, so a copy saved in the platform Vault is never used on its own (``key_manager``, tier 2). A provider
+# added later counts as AI until it is named here.
+NOT_AI_PROVIDERS: frozenset[str] = frozenset({"brave", "civitai", "huggingface"})
 ENDPOINT_TO_PROVIDER: dict[str, str] = {
     endpoint: key
     for key, spec in PROVIDER_GRANTS.items()

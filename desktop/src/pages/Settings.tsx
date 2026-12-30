@@ -2290,8 +2290,7 @@ export function Settings({
                     custom image models and LoRA styles. Keys you enter here are
                     stored on this machine only and are never uploaded to AI
                     Matrx. Leave a key blank if you don't have one — that
-                    provider will be unavailable, unless your AI Matrx Vault
-                    holds one (see below).
+                    provider will be unavailable.
                   </p>
                   <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
                     Keys are base64-encoded in local storage. Do not enter keys
@@ -2302,9 +2301,8 @@ export function Settings({
               </Card>
 
               {/* ── AI Matrx Vault as a key source ─────────────── */}
-              {/* Additive: the local store above is unchanged and remains the
-                  offline path. The engine resolves local first, Vault second —
-                  a Vault value can never shadow a key saved on this machine. */}
+              {/* The engine uses a Vault key by itself only for search and
+                  downloads. An AI key is used after Save locally (key_manager.py). */}
               <Card>
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
@@ -2329,10 +2327,7 @@ export function Settings({
                     </Button>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Keys you saved once in AI Matrx — on the web, in the browser
-                    extension, or here — are used automatically when this device
-                    has none of its own. A key saved on this machine always
-                    wins.
+                    AI keys: only after Save locally. Search and downloads: automatic.
                   </p>
                 </CardHeader>
                 <CardContent className="pt-0 space-y-2">
@@ -2434,7 +2429,7 @@ export function Settings({
                               }
                               title={
                                 entry.available
-                                  ? "Copy this Vault key into local storage so it also works offline"
+                                  ? "Copy this Vault key to this device and use it here"
                                   : "This credential is sealed or not revealable to you — AI Matrx will not release its value"
                               }
                             >

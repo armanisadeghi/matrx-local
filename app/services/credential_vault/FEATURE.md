@@ -32,7 +32,11 @@ of the app needs a provider API key:
 1. **Local key store** (`ApiKeysRepo` → `_user_keys`) — the user's own key
    saved on THIS machine. Offline-first; works with no network and no session.
 2. **Credential Vault** (`_vault_keys`) — released by aidream for the
-   signed-in user. Fills gaps ONLY.
+   signed-in user. Fills gaps ONLY, and only for `NOT_AI_PROVIDERS`
+   (`provider_grants.py`: Brave, Civitai, Hugging Face). A key saved in a vault
+   says nothing about AI (owner ruling 2026-12-23; aidream's switch is
+   `ai.own_keys`), so an AI provider's Vault key is never asked for. The person
+   copies it here on purpose (`/settings/api-keys/vault/import`); then it is tier 1.
 3. **`.env` / shell** — developer-only (CLAUDE.md § Security posture rule 1);
    matrx-ai falls through to `os.environ` when the resolver returns None.
 
@@ -44,8 +48,8 @@ leaving the resolver and the env shim disagreeing.
 
 Because the order lives in `key_manager`, `get_cached_user_keys()` returns the
 **effective** snapshot, so every existing consumer — scraper (Brave),
-media-gen (Civitai / Hugging Face), key validation, `/chat/ai-status` — gets
-Vault keys with no change of its own. `get_local_user_keys()` is the
+media-gen (Civitai / Hugging Face), key validation, `/chat/ai-status` — reads
+the same answer. `get_local_user_keys()` is the
 "saved here" view; `get_vault_key_origins()` names the item behind each
 Vault-supplied key.
 
@@ -76,7 +80,7 @@ Vault-supplied key.
   the provider's own env aliases, or a conventional single-secret name, or is
   the item's lone field with no foreign alias. Otherwise the item is skipped.
 - **Only what is needed is decrypted.** `refresh_vault_keys()` resolves
-  plaintext only for providers with no local key. A secret the desktop already
+  plaintext only for `NOT_AI_PROVIDERS` with no local key. A secret the desktop already
   owns is never fetched again.
 - **The person's own items only.** `principal_type=user`. Organization-owned items are
   deliberately not pulled onto a personal machine — that is a sharing decision

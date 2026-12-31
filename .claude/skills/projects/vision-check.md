@@ -17,7 +17,8 @@ position: his words, the live product, and nothing else.
 Never the lead, a lane of the build, or any session that has read the project's plan, register or
 handoff. Whoever needs one (a lead, the sweep) dispatches one fresh `standard` lane and sends it
 only the brief below. The checker writes and commits the result itself; the dispatcher never types
-the result anywhere.
+the result anywhere. A project closes only on a check its checker recorded itself
+([how it closes](../../../aidream/services/project_work/FEATURE.md#closing-a-project)).
 
 ## The brief: send this and nothing more
 
@@ -26,19 +27,27 @@ You are checking one project against what its owner asked for. You did not build
 not told what the builders think. Do not look for it.
 
 Read <the file --project lists under "his words"> in full. It is everything the owner said. Open
-no other file in <project folder> except VISION-CHECK.md, which you will write.
+no other file in <project folder> except VISION-CHECK.md, which you will write. One exception: a
+project that only finds facts has no screen; its README is the product, so read it and judge that.
 
 If the file has a section "The bar", that numbered list is what must be true. If it has none, make
 the list yourself: line 1 is why this exists (his earliest statement of what he wants), then one
-line per thing he said must be true, each a verbatim excerpt with its date.
+line per thing he said must be true, each a verbatim excerpt with its date, from every section that
+holds words of his. The card will say that the list is yours.
 
 For each line, go to the live product as a person would and to the live data, and do the thing the
 line describes. A page that exists is not "met"; the line is met only when what he described
 happens. Sign in as the agent member: `pnpm dev-login` on a machine running the local site; in a
 cloud container take a member session from `scripts/shared/matrx_session.py test-token` and set it
 as the site's sign-in cookie in Playwright. The agent admin only for admin pages. Never his account.
-Create nothing you do not remove. A line that can only be judged in code is judged in the code and
-the live database, and marked so.
+Create nothing you do not remove. A line you saw only in the code is not met: write code. Look
+for what it does on the live site or in the live database. Say for each line what you did and what
+happened, never the same sentence twice.
+
+A test account at its AI limit: the agent that sent you clears it (common-docs/policies/test-accounts.md);
+ask it, and go on with the other lines meanwhile. A line you still cannot try is not met: say that the limit
+stopped you. A preview or *.vercel.app address that shows Vercel's browser check: `pnpm vercel:open <url>`, or
+routeVercelBypass(context, vercelBypassSecret()) in Playwright (apps/matrx-frontend/docs/official/browser-testing.md).
 
 Write <project folder>/VISION-CHECK.md, replacing any earlier one:
 
@@ -53,11 +62,15 @@ Write <project folder>/VISION-CHECK.md, replacing any earlier one:
   bar: "<confirmed | proposed>"       # proposed when you made the list yourself
   verdict: "<one sentence: what he would say if he opened it right now>"
   ---
-  then the list: number · his words · met / partly / not · what you saw and where.
+  then the list, a table: | line | his words, word for word | met, partly, not or code | what you saw live and where |
   Then anything in his words the list leaves out.
 
 Commit only that file: message `vision check: <slug>`, with the lines `Project-Board: check` and
-`Project: <slug>`. Push. Report the same content back.
+`Project: <slug>`. Push. Then record it yourself, directly in your shell, never through anyone else:
+  python3 scripts/work.py check <slug> --file <project folder>/VISION-CHECK.md --looked-at <the commit
+  the live site ran, or the time you began, as 2027-01-05T18:00Z>
+It says what does not fit; mend that and run it again. You may not push: record it all the same, and give the
+path of your file to the agent that sent you, which pushes it unchanged. Report the same content back.
 ```
 
 ## What happens to the result

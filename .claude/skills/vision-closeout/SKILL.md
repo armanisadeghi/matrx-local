@@ -128,3 +128,30 @@ My time is valuable. When I've made a decision, it must reach every place it aff
 - The official vision links back to my original words.
 - The result is shorter and clearer than what you started with.
 - Anything still open is listed for me, and nothing open was changed.
+
+## 12. An Exit interview
+
+*(Agent-added 2026-12-30 from his answer that a finished project closes by itself and "the closing part stays open".)*
+Closed projects wait in the project **Exit interviews**: `python3 scripts/work.py interview` lists them, `interview <project>` gives one.
+They wait until he has some minutes. Never ask him whether the project is done, and never remind him of the list.
+
+**Before he is there, all of it.** He speaks for minutes because you read for longer.
+
+1. `python3 scripts/his_words.py <the vision>` prints his words numbered, each with what he said on the same elsewhere. The matches are
+   candidates: read both places in full before you call two statements the same or opposed.
+2. Read the larger vision it names, and the rulings since the project closed. When the card names an earlier check that found less, lines described in the same words,
+   or passages marked as not his, look at those yourself first and tell him what is true.
+3. Sort every number under a theme, 3 to 6 themes. A number under no theme is a miss: count them.
+4. Give each theme one proposal: **stays** where it is; **moves** to a named section, word for word; **already there** (the same words stand in both
+   places, one goes); **was for that work only** (instructions to an agent, answers to a question that is over); **he must choose** (two statements of his disagree).
+5. Keep in the piece's note (`work.py note`): the themes with their numbers, the proposals, the questions.
+
+**With him.**
+
+1. One short message he can listen to, with no question in it: what the project was for in his words, what is live, what was left out and why, how
+   many questions follow.
+2. Then the questions, one at a time, at most one for each theme, his contradictions first. Each quotes his words with their dates, says what happens to them on a
+   yes, and gives your recommendation. Wording that cannot change the meaning is never a question (section 4).
+3. Note each answer before the next question, so he can stop after any of them. What he did not answer stays as it is.
+4. File what he said yes to, everywhere it applies (sections 6 and 9), and show him the result in one message. An agent that did not hold the talk
+   compares what was filed with his answers, then `done`.

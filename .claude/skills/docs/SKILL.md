@@ -151,6 +151,21 @@ closest node's `VISION.md` (create it with `type: Vision`, `authority: owner` if
 the source line is cut. An agent's paraphrase attributed to him is deleted. Never rewrite,
 trim or "fix" existing VISION content. You never set `authority: owner` on your own writing.
 
+**How a page marks his words** (new entries; the project list shows only words marked like this as his):
+
+```markdown
+## <subject> (YYYY-MM-DD)
+
+Asked whether the shed may be blue:
+
+> "Yes, but only the door."
+```
+
+- Each statement of his is a `>` quotation of its own, inside one pair of quotation marks. In a long one, every line starts with `>`.
+- Nothing of yours stands in the `>` block: the question, who passed it on and what was done go above or below it, without `>`.
+- An option he picked, which somebody else worded: `> He picked: "<the option>"`.
+- The day is in the heading.
+
 **A ruling heard in chat** goes there the same turn, verbatim and dated, and the rule it sets goes
 into the home's rules block (§9) in the same commit. A Claude memory note may hold one line and the
 home's path, never the ruling itself: memory is one machine's, the repos are everyone's.
